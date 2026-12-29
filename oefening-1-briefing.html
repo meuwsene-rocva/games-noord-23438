@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 1 — Haalbare briefing & werkvolgorde · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -1128,6 +1128,176 @@ body {
   color: var(--brand-text-muted);
 }
 
+/* H33: Hands-on invoervelden, casuswissel, optionele hint & onbewerkte klantmail */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+.case-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0C4A6E;
+  font-size: 0.88rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.field-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 2px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus {
+  border-color: #0369A1;
+}
+
+.raw-mail-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.raw-mail-head {
+  background: #36404D;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+.raw-mail-head strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.raw-mail-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raw-mail-line {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.raw-mail-line:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.raw-mail-line.is-picked {
+  background: #EFF6FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+  font-weight: 600;
+}
+
+.raw-mail-line.is-verified-ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok);
+  color: #14532D;
+}
+
+.raw-mail-line.is-verified-err {
+  background: var(--tech-err-bg);
+  border-color: var(--tech-err);
+  color: #7C2D12;
+}
+
+.mail-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #FFFFFF;
+}
+
+.raw-mail-line.is-picked .mail-check {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.raw-mail-line.is-verified-ok .mail-check {
+  background: var(--tech-ok);
+  border-color: var(--tech-ok);
+  color: #FFFFFF;
+}
+
+.budget-alert {
+  background: var(--tech-warn-bg);
+  border: 2px solid var(--tech-warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.89rem;
+  color: #78350F;
+}
+
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
@@ -1211,6 +1381,8 @@ body.is-embed .main-wrap {
   body.has-certificate .site-header,
   body.has-certificate .site-footer,
   body.has-certificate .compact-bar,
+  body.has-certificate .case-bar,
+  body.has-certificate .hint-box,
   body.has-certificate .workspace-grid,
   body.has-certificate .summary-banner,
   body.has-certificate .no-print {
@@ -1646,163 +1818,96 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   'use strict';
   const G = window.MediaGame;
 
-  const ITEMS = [
-    {
-      id: 'formaat',
-      shortLabel: 'Formaat & afloop',
-      mailLine: '“Maak een A3-raamposter met volvlak-foto.”',
-      fixedSpec: 'A3 (297×420 mm) + 3 mm afloop (NoordPrint)',
-      specs: [
-        'Netto eindformaat: 297 × 420 mm (A3)',
-        'Casus NoordPrint: 3 mm afloop rondom (bruto 303 × 426 mm)'
+  // Twee volledige casussen met gewisselde drukeis:
+  // Casus A: A3-raamposter (NoordPrint: 3 mm afloop, min. 300 eff. ppi, 2 werkdagen druk) + Instagram 4:5 (1080x1350 sRGB)
+  // Casus B: B2-raambord grootformaat (NoordPrint: 5 mm afloop, min. 150 eff. ppi, 3 werkdagen druk) + Winkelscherm 16:9 (1920x1080 sRGB)
+  // LET OP: Zowel de mail-knelpunten (regels) ALS de in te vullen afspraken verschillen tussen Casus A en B!
+  // Dezelfde selectie en invoer van Casus A mislukken dus gegarandeerd bij Casus B.
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · A3-poster (3 mm afloop)',
+      sender: 'M. de Vries — Koffiebranderij Noordkade',
+      subject: 'Voorjaarsproeverij · A3-raamposter & Instagram',
+      printCardTitle: 'Aanleverspecificaties NoordPrint (Casus A)',
+      printSpecs: [
+        'Product: A3-raamposter (297 × 420 mm), beeld aflopend',
+        'Vereiste afloop: 3 mm rondom · Kleurprofiel: CMYK PSO Coated v3',
+        'Resolutie: min. 300 effectieve ppi op A3 · Druktijd: 2 werkdagen',
+        'Online kanaal: Instagram 4:5 → 1080 × 1350 px in sRGB'
       ],
-      question: 'Wat leg je vooraf vast in het afsprakenformat?',
-      options: [
-        {
-          text: 'Opzetten op 297 × 420 mm + 3 mm afloop rondom (aanleverspec NoordPrint) en aflopende foto bevestigen.',
-          ok: true,
-          fb: 'Goed vastgelegd: het document sluit direct aan op de casusspecificaties van drukkerij NoordPrint.'
-        },
-        {
-          text: 'Op 297 × 420 mm zonder afloop opmaken en de drukkerij vragen 102% uit te vergroten.',
-          ok: false,
-          fb: 'Gevolg: opschalen duwt tekst richting de snijrand en verstoort de maatvoering.',
-          rec: 'Neem altijd de afgesproken 3 mm afloop rondom direct op in het opmaakdocument.'
-        },
-        {
-          text: 'Op A4 uitwerken zodat het bestand licht blijft, en bij export naar A3 schalen.',
-          ok: false,
-          fb: 'Gevolg: vergroten van A4 naar A3 verlaagt de effectieve beeldresolutie met ~30% en verandert lijndiktes.',
-          rec: 'Werk vanaf de start op het echte A3-eindformaat inclusief 3 mm afloop.'
-        }
-      ]
+      mailLines: [
+        { id: 'l1', text: 'Hoi Studio IJ-Oever, volgende week zaterdag houden we onze voorjaarsproeverij aan de NDSM-kade.', isIssue: false },
+        { id: 'l2', text: 'De A3-poster (297×420 mm) heeft een doorlopende foto, maar maak hem op zonder afloop (0 mm).', isIssue: true, reason: 'Aflopend drukwerk zonder afloop geeft witte snijranden (NoordPrint vereist 3 mm).' },
+        { id: 'l3', text: 'De hoofdfoto stuur ik via WhatsApp mee: 1050 × 1485 px, graag beeldvullend op A3 plaatsen.', isIssue: true, reason: '1050×1485 px op A3 is slechts 90 effectieve ppi (ver onder 300 eff. ppi).' },
+        { id: 'l4', text: 'Laat het drukwerk in sRGB staan en exporteer Instagram op 72 ppi CMYK voor gelijke kleuren.', isIssue: true, reason: 'Drukwerk vereist CMYK (PSO Coated v3); online werkt met webpixelmaten in sRGB.' },
+        { id: 'l5', text: 'Adres NDSM-kade 42 en openingstijden 10:00–17:00 staan vast en hoeven niet te wijzigen.', isIssue: false },
+        { id: 'l6', text: 'De definitieve actietekst stuur ik pas donderdagmiddag; vrijdagochtend hangen de posters.', isIssue: true, reason: 'Bij 2 werkdagen druktijd is donderdag aanleveren voor vrijdag onhaalbaar.' },
+        { id: 'l7', text: 'Alvast bedankt en laat maar weten wat jullie nodig hebben. Groet, Martijn.', isIssue: false }
+      ],
+      hintMail: 'Vergelijk elke zin in de onbewerkte mail met de aanleverspecificaties van NoordPrint: let op afloop, echte pixels op A3, kleurruimte en druktijd.',
+      expect: {
+        bleedMm: 3,
+        colorMode: 'cmyk_pso',
+        webW: 1080,
+        webH: 1350,
+        deadline: 'di16'
+      },
+      deadlineOpts: [
+        { id: 'ma16', label: 'Maandag 16:00 (3 werkdagen druktijd)' },
+        { id: 'di16', label: 'Dinsdag 16:00 (2 werkdagen druktijd)' },
+        { id: 'do16', label: 'Donderdag 16:00 (klantvoorstel)' }
+      ],
+      hintForm: 'Lees de 2 gevraagde afspraken terug uit de specificatiekaart: afloop in mm + drukprofiel voor NoordPrint, en de exacte webpixelmaten + haalbare aanleverdag bij 2 werkdagen druktijd.'
     },
-    {
-      id: 'resolutie',
-      shortLabel: 'Foto & effectieve ppi',
-      mailLine: '“Bijlage: noordkade-sfeer.jpg (via WhatsApp, 1050×1485 px).”',
-      fixedSpec: 'Originele master ≥ 3550×5000 px (≥ 300 eff. ppi op A3)',
-      specs: [
-        'Aangeleverd: 1050 × 1485 px op A3 (297 × 420 mm)',
-        'Effectieve ppi op A3: 1050 ÷ (297 ÷ 25,4) = 90 eff. ppi (NoordPrint: ≥ 300)'
+    B: {
+      id: 'B',
+      label: 'Casus B · B2-raambord (5 mm afloop)',
+      sender: 'M. de Vries — Koffiebranderij Noordkade',
+      subject: 'Najaarspakket · B2-raambord & Winkelscherm 16:9',
+      printCardTitle: 'Aanleverspecificaties NoordPrint (Casus B — gewisselde drukeis)',
+      printSpecs: [
+        'Product: Grootformaat B2-raambord (500 × 700 mm), beeld aflopend',
+        'Vereiste afloop: 5 mm rondom · Kleurprofiel: CMYK PSO Coated v3',
+        'Resolutie: min. 150 effectieve ppi op B2 · Druktijd: 3 werkdagen',
+        'Online kanaal: Winkelscherm 16:9 → 1920 × 1080 px in sRGB'
       ],
-      question: 'Hoe pak je dit beeldknelpunt aan?',
-      options: [
-        {
-          text: 'In Photoshop de ppi-waarde van 72 naar 300 ppi zetten zonder nieuw bronbestand.',
-          ok: false,
-          fb: 'Gevolg: metadata aanpassen voegt geen echte pixels toe; op A3 blijft de scherpte 90 effectieve ppi.',
-          rec: 'Meld het pixeltekort en vraag het originele hoge-resolutie masterbestand op.'
-        },
-        {
-          text: 'Knelpunt melden bij Noordkade en de originele master (≥ 3550 × 5000 px voor A3 + afloop) opvragen.',
-          ok: true,
-          fb: 'Scherp gesignaleerd: je rekent op effectieve ppi op eindformaat en vraagt tijdig het juiste bronbestand op.'
-        },
-        {
-          text: 'De foto in de opmaak op 180% vergroten en extra verscherpen voor verzending.',
-          ok: false,
-          fb: 'Gevolg: oprekken verlaagt de effectieve ppi nog verder en maakt compressieblokken zichtbaar in druk.',
-          rec: 'Gebruik een bronbestand met voldoende echte pixels voor het A3-formaat.'
-        }
-      ]
-    },
-    {
-      id: 'kleur',
-      shortLabel: 'Print CMYK vs. Web px',
-      mailLine: '“Zet Instagram op 72 ppi CMYK, dan matchen de kleuren.”',
-      fixedSpec: 'Poster: CMYK PSO Coated v3 · IG: 1080×1350 px sRGB',
-      specs: [
-        'Drukwerk (casus NoordPrint): CMYK · profiel PSO Coated v3',
-        'Instagram-carrousel (4:5): webpixelmaten 1080 × 1350 px in sRGB'
+      mailLines: [
+        { id: 'l1', text: 'Hoi Studio IJ-Oever, voor ons najaars-proefpakket willen we een B2-raambord en een beeld voor het winkelscherm.', isIssue: false },
+        { id: 'l2', text: 'Zet voor het grootformaat B2-raambord (500×700 mm) gewoon 3 mm afloop rondom zoals bij de A3-poster.', isIssue: true, reason: 'Gewisselde drukeis: voor B2-raamborden vereist NoordPrint 5 mm afloop, geen 3 mm.' },
+        { id: 'l3', text: 'De hoofdfoto stuur ik via chat mee: 1200 × 1680 px, graag op het hele B2-bord plaatsen.', isIssue: true, reason: '1200×1680 px op B2 (500 mm) is slechts 61 effectieve ppi (onder 150 eff. ppi).' },
+        { id: 'l4', text: 'Drukwerk mag in CMYK PSO Coated v3 en het winkelscherm in sRGB op 1920 × 1080 px.', isIssue: false },
+        { id: 'l5', text: 'Op de bijgevoegde sfeerfoto staat een minderjarige bezoeker herkenbaar zonder getekende toestemming.', isIssue: true, reason: 'AVG/portretrecht: herkenbare personen zonder quitclaim mogen niet zomaar gebruikt worden.' },
+        { id: 'l6', text: 'De definitieve actietekst stuur ik woensdagmiddag; vrijdagochtend moet het B2-bord in de winkel staan.', isIssue: true, reason: 'Bij 3 werkdagen druktijd voor het B2-bord is woensdag voor vrijdag onhaalbaar.' },
+        { id: 'l7', text: 'Hoor graag of alles klopt, groet Martijn.', isIssue: false }
       ],
-      question: 'Welke kanaalafspraak leg je vast?',
-      options: [
-        {
-          text: 'Beide kanalen als sRGB-PDF aanleveren; de drukpers zet kleuren automatisch om.',
-          ok: false,
-          fb: 'Gevolg: ongecontroleerde RGB→CMYK-omzetting bij de drukker veroorzaakt onvoorspelbare kleurverschuiving.',
-          rec: 'Scheid print en online: drukwerk naar het casus-CMYK-profiel, online in sRGB op webpixelmaten.'
-        },
-        {
-          text: 'Poster in CMYK (PSO Coated v3, casus NoordPrint) en Instagram op webpixelmaten (1080 × 1350 px) in sRGB.',
-          ok: true,
-          fb: 'Precies goed: drukwerk op het afgesproken CMYK-profiel en social op webpixelmaten in sRGB.'
-        },
-        {
-          text: 'Instagram inderdaad op 72 ppi in CMYK exporteren zoals gevraagd.',
-          ok: false,
-          fb: 'Gevolg: apps werken met RGB-pixels; CMYK oogt flets of fout en een ppi-waarde bepaalt op web niet de scherpte.',
-          rec: 'Leg kort uit dat voor schermen de pixelmaten (1080 × 1350 px) en sRGB tellen.'
-        }
-      ]
-    },
-    {
-      id: 'planning',
-      shortLabel: 'Deadline & doorlooptijd',
-      mailLine: '“Teksten stuur ik donderdagmiddag; vrijdag moet het hangen!”',
-      fixedSpec: 'Aanleverdeadline klant: dinsdag 16:00 (2 werkdagen druk)',
-      specs: [
-        'Levering gewenst: vrijdag 12:00 (vandaag is maandag)',
-        'Doorlooptijd NoordPrint (casus): 2 werkdagen na akkoord digitale proefdruk'
+      hintMail: 'Let op: in Casus B is de drukeis gewisseld! Kijk goed welke zin nu wél klopt en welke nieuwe knelpunten erin zitten (afloop voor B2, resolutie, AVG-rechten en 3 werkdagen druktijd).',
+      expect: {
+        bleedMm: 5,
+        colorMode: 'cmyk_pso',
+        webW: 1920,
+        webH: 1080,
+        deadline: 'ma16'
+      },
+      deadlineOpts: [
+        { id: 'ma16', label: 'Maandag 16:00 (3 werkdagen druktijd)' },
+        { id: 'di16', label: 'Dinsdag 16:00 (2 werkdagen druktijd)' },
+        { id: 'wo16', label: 'Woensdag 16:00 (klantvoorstel)' }
       ],
-      question: 'Hoe los je dit planningsknelpunt op?',
-      options: [
-        {
-          text: 'Terugrekenen vanaf drukkerijdoorlooptijd en uiterlijk dinsdag 16:00 als definitieve tekstdeadline afspreken.',
-          ok: true,
-          fb: 'Haalbaar gepland: zo is er tijd voor opmaak, digitale proefdruk én 2 werkdagen bij NoordPrint.'
-        },
-        {
-          text: 'Donderdag afwachten en dan een spoedlevering boeken zonder de klant vooraf te waarschuwen.',
-          ok: false,
-          fb: 'Gevolg: onverwachte spoedkosten en groot risico dat de posters niet op tijd hangen.',
-          rec: 'Signaleer planningsknelpunten direct en leg tussen-deadlines schriftelijk vast.'
-        },
-        {
-          text: 'Dinsdag al drukken met voorlopige tekst en foutjes later met stickers aanpassen.',
-          ok: false,
-          fb: 'Gevolg: onprofessioneel eindresultaat en verspilling van drukwerk.',
-          rec: 'Vraag de definitieve tekst tijdig op volgens de terugrekende planning.'
-        }
-      ]
-    },
-    {
-      id: 'team',
-      shortLabel: 'Rechten & taakverdeling',
-      mailLine: '“Ook een buurtfoto erbij; junior collega helpt mee met social.”',
-      fixedSpec: 'AVG-quitclaim checken + duidelijke P1-briefing vastgelegd',
-      specs: [
-        'Buurtfoto toont herkenbare bezoekers zonder schriftelijke toestemming',
-        'Junior mediamaker (P1) maakt de social-varianten onder jouw afstemming'
-      ],
-      question: 'Wat leg je als Allround mediamaker (P2) aanvullend vast?',
-      options: [
-        {
-          text: 'Junior collega vrij laten improviseren zonder afgesproken formaten of huisstijleisen.',
-          ok: false,
-          fb: 'Gevolg: afwijkende pixelmaten, huisstijlbreuk en extra herstelwerk kort voor de deadline.',
-          rec: 'Bepaal vooraf de technische/creatieve eisen en verdeel afgebakende taken duidelijk.'
-        },
-        {
-          text: 'Huisstijl-, rechten-/AVG-eisen (toestemming checken) en afgebakende taakverdeling met junior collega vastleggen.',
-          ok: true,
-          fb: 'Sterk op P2-niveau: je overziet het proces, borgt rechtmatig gebruik en stuurt samenwerking helder aan.'
-        },
-        {
-          text: 'De buurtfoto zonder toestemming inplannen; bezoekers waren toch op een openbaar event.',
-          ok: false,
-          fb: 'Gevolg: schending van portretrecht en AVG bij commercieel gebruik.',
-          rec: 'Leg vooraf vast dat herkenbare personen alleen met gedocumenteerde toestemming worden gebruikt.'
-        }
-      ]
+      hintForm: 'In Casus B vraagt het B2-raambord 5 mm afloop en 3 werkdagen druktijd (maandag 16:00 aanleveren), en het winkelscherm 16:9 vraagt 1920 × 1080 px.'
     }
+  };
+
+  const STEPS = [
+    { id: 'mail', shortLabel: 'Onbewerkte mail nalopen' },
+    { id: 'agreements', shortLabel: 'Twee afspraken invullen' },
+    { id: 'order', shortLabel: 'Werkvolgorde (B1-K1-W2)' }
   ];
 
   const WORKFLOW_CORRECT = [
     'Briefing controleren, doorvragen en afspraken vastleggen',
     'Beelden op eff. ppi / webpixelmaten en rechten/AVG verwerken',
-    'Poster en social-carrousel technisch en creatief opmaken',
+    'Media-uiting technisch en creatief opmaken',
     'Digitale proefdruk controleren, exporteren en opleveren'
   ];
 
@@ -1819,271 +1924,397 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     title: 'Oefening 1 — Haalbare briefing & werkvolgorde',
     code: 'B1-K1-W1 + B1-K1-W2',
     pdfPage: 'KD p. 7–8',
-    totalSteps: 6,
-    menuDesc: 'Markeer 5 knelpunten direct in de klantmail van Koffiebranderij Noordkade, leg haalbare afspraken vast en prioriteer de werkvolgorde.',
-    context: 'Klik op een geel gemarkeerde regel in de klantmail van Koffiebranderij Noordkade om het knelpunt te toetsen (casus NoordPrint) en stel daarna de werkvolgorde op.',
+    totalSteps: 3,
+    menuDesc: 'Loop een onbewerkte klantmail na zonder vooraf-markeringen, vul zelf twee concrete afspraken in en prioriteer de werkvolgorde — met casuswissel op drukeis.',
+    context: 'Lees de onbewerkte e-mail van Koffiebranderij Noordkade naast de aanleverspecificaties van NoordPrint. Selecteer zelf de knelpunten, vul twee afspraken in en orden de werkvolgorde.',
     glossary: [
       { term: 'Effectieve ppi', def: 'Echte pixels per inch op het uiteindelijke drukformaat. Alleen metadata wijzigen verbetert de scherpte niet.' },
-      { term: 'Afloop (bleed)', def: 'Extra beeldmarge rond het netto formaat (casus NoordPrint: 3 mm) tegen witte snijranden.' },
-      { term: 'Webpixelmaten', def: 'Voor schermen telt het aantal pixels (bijv. 1080 × 1350 px in sRGB), niet een ppi-instelling.' },
-      { term: 'Afsprakenformat', def: 'Korte schriftelijke vastlegging van specificaties, deadlines, rechten en taakverdeling.' }
+      { term: 'Afloop (bleed)', def: 'Extra beeldmarge rond het netto formaat tegen witte snijranden; verschilt per product/drukkerij (3 mm A3, 5 mm B2-bord).' },
+      { term: 'Webpixelmaten', def: 'Voor schermen telt het aantal pixels (bijv. 1080×1350 px of 1920×1080 px in sRGB), niet een ppi-instelling.' },
+      { term: 'Afsprakenformat', def: 'Schriftelijke vastlegging van drukeisen, webpixelmaten, rechten en haalbare deadlines vóór productie.' }
     ],
     mount: function (bodyEl, rootEl) {
       const state = {
+        caseId: 'A',
         stepIdx: 0,
-        selectedOpt: null,
         solved: {},
         errors: 0,
-        order: INITIAL_ORDER.slice(),
-        orderSolved: false
+        showHint: false,
+        pickedLines: {},
+        // Zelf in te vullen afspraken (geen vooringevuld goed antwoord!)
+        bleedMm: '',
+        colorMode: 'srgb',
+        webW: '',
+        webH: '',
+        deadline: 'do16',
+        order: INITIAL_ORDER.slice()
       };
 
-      const ALL_STEPS = ITEMS.map(function (it) { return { id: it.id, shortLabel: it.shortLabel }; })
-        .concat([{ id: 'order', shortLabel: 'Werkvolgorde (B1-K1-W2)' }]);
-
-      function solvedCount() {
-        return Object.keys(state.solved).length + (state.orderSolved ? 1 : 0);
-      }
-
+      function curCase() { return CASES[state.caseId]; }
+      function solvedCount() { return Object.keys(state.solved).length; }
       function nextOpenStep() {
-        for (let i = 0; i < ITEMS.length; i++) if (!state.solved[ITEMS[i].id]) return i;
-        return state.orderSolved ? -1 : 5;
+        for (let i = 0; i < STEPS.length; i++) if (!state.solved[STEPS[i].id]) return i;
+        return -1;
       }
 
-      // Persistente SVG zodat mailregels & afsprakenformat vloeiend animeren
-      function buildEmailShell() {
-        const rows = ITEMS.map(function (it, idx) {
-          const y = 92 + idx * 44;
-          return (
-            '<g class="svg-hotspot" data-mail-idx="' + idx + '" tabindex="0" role="button" aria-label="Briefingregel ' + (idx + 1) + ': ' + G.esc(it.shortLabel) + '">' +
-              '<rect id="m1-r' + idx + '" class="svg-anim" x="28" y="' + y + '" width="564" height="36" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>' +
-              '<circle id="m1-c' + idx + '" class="svg-anim" cx="46" cy="' + (y + 18) + '" r="10" fill="#D97706"/>' +
-              '<text id="m1-n' + idx + '" x="46" y="' + (y + 22) + '" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">' + (idx + 1) + '</text>' +
-              '<text id="m1-t' + idx + '" x="66" y="' + (y + 22) + '" fill="#36404D" font-size="11.5" font-weight="600">' + G.esc(it.mailLine) + '</text>' +
-              '<text id="m1-s' + idx + '" x="580" y="' + (y + 22) + '" text-anchor="end" fill="#B45309" font-size="10" font-weight="700">Inspecteer →</text>' +
-            '</g>'
-          );
-        }).join('');
+      function switchCase(newId) {
+        if (state.caseId === newId) return;
+        state.caseId = newId;
+        state.stepIdx = 0;
+        state.solved = {};
+        state.errors = 0;
+        state.showHint = false;
+        state.pickedLines = {};
+        state.bleedMm = '';
+        state.colorMode = 'srgb';
+        state.webW = '';
+        state.webH = '';
+        state.deadline = newId === 'A' ? 'do16' : 'wo16';
+        state.order = INITIAL_ORDER.slice();
+        renderAll();
+      }
 
-        const agreedLines = ITEMS.map(function (it, idx) {
-          const col = idx < 3 ? 36 : 316;
-          const row = idx < 3 ? idx : idx - 3;
-          const y = 342 + row * 18;
-          return '<text id="m1-a' + idx + '" x="' + col + '" y="' + y + '" fill="#94A3B8" font-size="10" font-weight="500">○ ' + G.esc(it.shortLabel) + ' nog open</text>';
-        }).join('');
+      // Live SVG van het Afsprakenformat (geeft NOOIT vooraf het juiste antwoord weg!)
+      function buildFormatSVG() {
+        const c = curCase();
+        const mailOk = Boolean(state.solved.mail);
+        const agrOk = Boolean(state.solved.agreements);
+        const ordOk = Boolean(state.solved.order);
+        const pickedCnt = Object.keys(state.pickedLines).filter(function (k) { return state.pickedLines[k]; }).length;
+        const bleedDisp = state.bleedMm !== '' ? state.bleedMm + ' mm' : '— invullen —';
+        const colDisp = state.colorMode === 'cmyk_pso' ? 'CMYK PSO Coated v3' : state.colorMode === 'cmyk_raw' ? 'CMYK zonder profiel' : 'sRGB';
+        const webDisp = (state.webW || '—') + ' × ' + (state.webH || '—') + ' px';
+        const dlObj = c.deadlineOpts.find(function (d) { return d.id === state.deadline; });
+        const dlDisp = dlObj ? dlObj.label.split(' (')[0] : '—';
 
         return (
-          '<svg id="ex1-svg" viewBox="0 0 620 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Klantmail Koffiebranderij Noordkade met 5 gemarkeerde knelpunten en afsprakenformat">' +
-            '<rect width="620" height="416" fill="#E9EEF4"/>' +
-            '<rect x="14" y="12" width="592" height="392" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-            '<rect x="14" y="12" width="592" height="64" rx="12" fill="#36404D"/>' +
-            '<rect x="14" y="58" width="592" height="18" fill="#36404D"/>' +
-            '<circle cx="34" cy="34" r="6" fill="#F87171"/><circle cx="52" cy="34" r="6" fill="#FBBF24"/><circle cx="70" cy="34" r="6" fill="#4ADE80"/>' +
-            '<text x="90" y="38" fill="#FFFFFF" font-size="12.5" font-weight="700">Inbox Studio IJ-Oever · Briefing Koffiebranderij Noordkade</text>' +
-            '<text x="28" y="63" fill="#CBD5E1" font-size="10.5">Van: M. de Vries (Noordkade) · Onderwerp: Voorjaarsproeverij A3 + Instagram · Klik op een gemarkeerde regel</text>' +
-            rows +
-            '<rect id="m1-af-box" class="svg-anim" x="28" y="316" width="564" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>' +
-            '<text id="m1-af-hdr" x="36" y="330" fill="#36404D" font-size="10.5" font-weight="800">AFSPRAKENFORMAT STUDIO IJ-OEVER (0/5 vastgelegd)</text>' +
-            agreedLines +
+          '<svg id="ex1-svg" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live afsprakenformat Studio IJ-Oever">' +
+            '<rect width="600" height="220" fill="#E9EEF4"/>' +
+            '<rect x="12" y="10" width="576" height="200" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+            '<rect x="12" y="10" width="576" height="34" rx="10" fill="#36404D"/><rect x="12" y="30" width="576" height="14" fill="#36404D"/>' +
+            '<text x="26" y="32" fill="#FFFFFF" font-size="12" font-weight="700">Live Afsprakenformat · Studio IJ-Oever · ' + G.esc(c.label) + '</text>' +
+            /* 3 statusblokken naast elkaar */
+            '<rect class="svg-anim" x="26" y="56" width="174" height="138" rx="8" fill="' + (mailOk ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (mailOk ? '#15803D' : '#CBD5E1') + '" stroke-width="1.8"/>' +
+            '<text x="38" y="76" fill="#36404D" font-size="11" font-weight="800">1. Mailcheck</text>' +
+            '<text x="38" y="100" fill="' + (mailOk ? '#15803D' : '#586575') + '" font-size="10.5" font-weight="700">' + (mailOk ? '✓ 4 knelpunten gemeld' : pickedCnt + ' regels aangevinkt') + '</text>' +
+            '<text x="38" y="122" fill="#586575" font-size="9.5">Onbewerkte klantmail</text>' +
+            '<text x="38" y="138" fill="#586575" font-size="9.5">getoetst op NoordPrint</text>' +
+            '<text x="38" y="176" fill="' + (mailOk ? '#15803D' : '#64748B') + '" font-size="9.5" font-weight="700">' + (mailOk ? 'Status: compleet ✓' : 'Status: in behandeling') + '</text>' +
+
+            '<rect class="svg-anim" x="212" y="56" width="186" height="138" rx="8" fill="' + (agrOk ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (agrOk ? '#15803D' : '#CBD5E1') + '" stroke-width="1.8"/>' +
+            '<text x="224" y="76" fill="#36404D" font-size="11" font-weight="800">2. Ingevulde afspraken</text>' +
+            '<text x="224" y="98" fill="#586575" font-size="10">Afloop: <tspan fill="#36404D" font-weight="700">' + G.esc(bleedDisp) + '</tspan></text>' +
+            '<text x="224" y="116" fill="#586575" font-size="10">Print: <tspan fill="#36404D" font-weight="700">' + G.esc(colDisp) + '</tspan></text>' +
+            '<text x="224" y="134" fill="#586575" font-size="10">Online: <tspan fill="#36404D" font-weight="700">' + G.esc(webDisp) + '</tspan></text>' +
+            '<text x="224" y="152" fill="#586575" font-size="10">Deadline: <tspan fill="#36404D" font-weight="700">' + G.esc(dlDisp) + '</tspan></text>' +
+            '<text x="224" y="176" fill="' + (agrOk ? '#15803D' : '#64748B') + '" font-size="9.5" font-weight="700">' + (agrOk ? 'Status: vastgelegd ✓' : 'Status: nog invullen') + '</text>' +
+
+            '<rect class="svg-anim" x="410" y="56" width="164" height="138" rx="8" fill="' + (ordOk ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (ordOk ? '#15803D' : '#CBD5E1') + '" stroke-width="1.8"/>' +
+            '<text x="422" y="76" fill="#36404D" font-size="11" font-weight="800">3. Planning</text>' +
+            '<text x="422" y="100" fill="' + (ordOk ? '#15803D' : '#586575') + '" font-size="10.5" font-weight="700">' + (ordOk ? '✓ Volgorde klopt' : '4 fasen ordenen') + '</text>' +
+            '<text x="422" y="122" fill="#586575" font-size="9.5">B1-K1-W2</text>' +
+            '<text x="422" y="138" fill="#586575" font-size="9.5">Logisch &amp; duurzaam</text>' +
+            '<text x="422" y="176" fill="' + (ordOk ? '#15803D' : '#64748B') + '" font-size="9.5" font-weight="700">' + (ordOk ? 'Status: gereed ✓' : 'Status: nog open') + '</text>' +
           '</svg>'
         );
       }
 
-      function syncSVG() {
-        const svg = bodyEl.querySelector('#ex1-svg');
-        if (!svg) return;
-        let mailDone = 0;
-        ITEMS.forEach(function (it, idx) {
-          const ok = Boolean(state.solved[it.id]);
-          if (ok) mailDone += 1;
-          const active = state.stepIdx === idx;
-          const r = svg.querySelector('#m1-r' + idx);
-          const c = svg.querySelector('#m1-c' + idx);
-          const n = svg.querySelector('#m1-n' + idx);
-          const t = svg.querySelector('#m1-t' + idx);
-          const s = svg.querySelector('#m1-s' + idx);
-          const a = svg.querySelector('#m1-a' + idx);
+      function renderLeftPanel() {
+        const c = curCase();
+        const mailSolved = Boolean(state.solved.mail);
+        const linesHtml = c.mailLines.map(function (ln) {
+          const picked = Boolean(state.pickedLines[ln.id]);
+          let cls = 'raw-mail-line';
+          if (mailSolved && ln.isIssue) cls += ' is-verified-ok';
+          else if (picked) cls += ' is-picked';
+          return (
+            '<button type="button" class="' + cls + '" data-mail-line="' + ln.id + '" ' + (mailSolved ? 'disabled' : '') + ' aria-pressed="' + String(picked) + '">' +
+              '<span class="mail-check" aria-hidden="true">' + (mailSolved && ln.isIssue ? '✓' : picked ? '✓' : '') + '</span>' +
+              '<span>' + G.esc(ln.text) + '</span>' +
+            '</button>'
+          );
+        }).join('');
 
-          r.setAttribute('fill', ok ? '#ECFDF5' : active ? '#FEF9C3' : '#FFFBEB');
-          r.setAttribute('stroke', ok ? '#15803D' : active ? '#0369A1' : '#F59E0B');
-          r.setAttribute('stroke-width', active ? '2.5' : '1.5');
-          c.setAttribute('fill', ok ? '#15803D' : '#D97706');
-          n.textContent = ok ? '✓' : String(idx + 1);
-          t.setAttribute('font-weight', active ? '700' : '600');
-          s.textContent = ok ? 'Vastgelegd' : 'Inspecteer →';
-          s.setAttribute('fill', ok ? '#15803D' : '#B45309');
-
-          a.textContent = ok ? '✓ ' + it.fixedSpec : '○ ' + it.shortLabel + ' nog open';
-          a.setAttribute('fill', ok ? '#15803D' : '#94A3B8');
-          a.setAttribute('font-weight', ok ? '700' : '500');
-        });
-
-        svg.querySelector('#m1-af-box').setAttribute('stroke', mailDone === 5 ? '#15803D' : '#CBD5E1');
-        svg.querySelector('#m1-af-hdr').textContent = 'AFSPRAKENFORMAT STUDIO IJ-OEVER (' + mailDone + '/5 vastgelegd' + (state.orderSolved ? ' · Planning ✓' : '') + ')';
+        return (
+          '<div class="panel-heading"><span>Onbewerkte klantmail &amp; drukkerijspecs</span><span class="tag">' + G.esc(c.label) + '</span></div>' +
+          '<div class="spec-box" style="margin-bottom:10px;">' +
+            '<h4>' + G.esc(c.printCardTitle) + '</h4>' +
+            '<ul class="spec-list">' + c.printSpecs.map(function (s) { return '<li>' + G.esc(s) + '</li>'; }).join('') + '</ul>' +
+          '</div>' +
+          '<div class="raw-mail-box" style="margin-bottom:10px;">' +
+            '<div class="raw-mail-head"><strong>' + G.esc(c.subject) + '</strong><span>Van: ' + G.esc(c.sender) + ' · Klik op de zinnen die een knelpunt opleveren</span></div>' +
+            '<div class="raw-mail-body">' + linesHtml + '</div>' +
+          '</div>' +
+          '<div class="svg-stage" data-format-svg>' + buildFormatSVG() + '</div>'
+        );
       }
 
-      function renderRightOnly(fb) {
-        G.updateHud(rootEl, solvedCount(), 6, state.errors);
-        syncSVG();
+      function renderRightPanel() {
+        const c = curCase();
+        const sid = STEPS[state.stepIdx].id;
+        const isSolved = Boolean(state.solved[sid]);
+        const nextIdx = nextOpenStep();
+        const stepper = G.renderStepper(STEPS, state.stepIdx, function (st) { return state.solved[st.id] ? 'solved' : 'open'; });
+        const nextBtn = isSolved && nextIdx !== -1
+          ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende stap →</button>'
+          : '';
 
-        const stepper = G.renderStepper(ALL_STEPS, state.stepIdx, function (st, i) {
-          if (i < 5) return state.solved[st.id] ? 'solved' : 'open';
-          return state.orderSolved ? 'solved' : 'open';
-        });
+        const hintText = sid === 'mail' ? c.hintMail : sid === 'agreements' ? c.hintForm : 'Werk van voorbereiding (briefing) → content/rechten → opmaak → digitale proefdruk & oplevering.';
+        const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(hintText) + '</div>' : '';
 
-        const rp = bodyEl.querySelector('[data-right-pane]');
-        if (state.stepIdx === 5) {
+        let body = stepper + hintHtml;
+
+        if (sid === 'mail') {
+          const pickedCnt = Object.keys(state.pickedLines).filter(function (k) { return state.pickedLines[k]; }).length;
+          body +=
+            '<div class="spec-box"><h4>Stap 1 · Onbewerkte klantmail screenen</h4><p style="margin:0;">Klik links in de onbewerkte e-mail precies de <strong>4 zinnen</strong> aan die strijdig zijn met uitvoerbaarheid, rechten of de aanleverspecificaties van NoordPrint. Gewone zinnen laat je uit.</p></div>' +
+            '<p style="margin:0 0 8px; font-size:0.9rem;">Geselecteerde regels: <strong>' + pickedCnt + '</strong></p>' +
+            '<div class="action-bar">' +
+              (!isSolved
+                ? '<button type="button" class="btn btn-primary" data-check-mail ' + (pickedCnt === 0 ? 'disabled' : '') + '>Controleer selectie</button>' + (pickedCnt === 0 ? '<span class="hint-inline">Klik links eerst op knelpunt-zinnen</span>' : '')
+                : nextBtn) +
+            '</div>' +
+            '<div data-feedback></div>';
+        } else if (sid === 'agreements') {
+          body +=
+            '<div class="spec-box"><h4>Stap 2 · Zelf twee afspraken invullen vóór de planning</h4><p style="margin:0;">Vul op basis van de specificatiekaart van <strong>' + G.esc(c.label) + '</strong> zelf de concrete drukwerk- én online-/planningsafspraak in.</p></div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">Afspraak 1 · Drukwerkeisen (NoordPrint)</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item">' +
+                  '<label for="ex1-bleed">Vereiste afloop (mm)</label>' +
+                  '<input id="ex1-bleed" class="field-input" type="number" min="0" max="20" step="1" placeholder="bijv. aantal mm" value="' + G.esc(state.bleedMm) + '" ' + (isSolved ? 'disabled' : '') + '/>' +
+                '</div>' +
+                '<div class="field-item">' +
+                  '<label for="ex1-color">Kleurprofiel drukwerk</label>' +
+                  '<select id="ex1-color" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                    '<option value="srgb"' + (state.colorMode === 'srgb' ? ' selected' : '') + '>sRGB (schermprofiel)</option>' +
+                    '<option value="cmyk_raw"' + (state.colorMode === 'cmyk_raw' ? ' selected' : '') + '>CMYK zonder profiel</option>' +
+                    '<option value="cmyk_pso"' + (state.colorMode === 'cmyk_pso' ? ' selected' : '') + '>CMYK PSO Coated v3</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">Afspraak 2 · Online webpixelmaten &amp; aanleverdeadline</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item">' +
+                  '<label for="ex1-webw">Web breedte (px)</label>' +
+                  '<input id="ex1-webw" class="field-input" type="number" min="100" max="4000" step="10" placeholder="px" value="' + G.esc(state.webW) + '" ' + (isSolved ? 'disabled' : '') + '/>' +
+                '</div>' +
+                '<div class="field-item">' +
+                  '<label for="ex1-webh">Web hoogte (px)</label>' +
+                  '<input id="ex1-webh" class="field-input" type="number" min="100" max="4000" step="10" placeholder="px" value="' + G.esc(state.webH) + '" ' + (isSolved ? 'disabled' : '') + '/>' +
+                '</div>' +
+              '</div>' +
+              '<div class="field-item">' +
+                '<label for="ex1-dl">Uiterste tekst-aanleverdag klant</label>' +
+                '<select id="ex1-dl" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                  c.deadlineOpts.map(function (d) {
+                    return '<option value="' + d.id + '"' + (state.deadline === d.id ? ' selected' : '') + '>' + G.esc(d.label) + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div class="action-bar">' +
+              (!isSolved ? '<button type="button" class="btn btn-primary" data-check-agr>Leg afspraken vast</button>' : nextBtn) +
+            '</div>' +
+            '<div data-feedback></div>';
+        } else {
           const rows = state.order.map(function (txt, idx) {
             return (
               '<div class="sort-row">' +
                 '<div><span class="sort-file">Fase ' + (idx + 1) + ':</span> ' + G.esc(txt) + '</div>' +
                 '<div class="sort-controls">' +
-                  '<button type="button" class="btn btn-secondary btn-sm" data-move-up="' + idx + '" ' + (idx === 0 || state.orderSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omhoog">↑</button>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" data-move-down="' + idx + '" ' + (idx === state.order.length - 1 || state.orderSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omlaag">↓</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-move-up="' + idx + '" ' + (idx === 0 || isSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omhoog">↑</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-move-down="' + idx + '" ' + (idx === state.order.length - 1 || isSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omlaag">↓</button>' +
                 '</div>' +
               '</div>'
             );
           }).join('');
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>Werkvolgorde prioriteren (B1-K1-W2)</h4><p style="margin:0;">Zet de 4 fasen met ↑/↓ in een logische, foutarme volgorde en klik op <strong>Controleer volgorde</strong>.</p></div>' +
+          body +=
+            '<div class="spec-box"><h4>Stap 3 · Werkvolgorde prioriteren (B1-K1-W2)</h4><p style="margin:0;">Zet de 4 fasen met ↑/↓ in een logische, foutarme werkvolgorde.</p></div>' +
             rows +
-            '<div class="action-bar"><button type="button" class="btn btn-primary" data-check-order ' + (state.orderSolved ? 'disabled' : '') + '>Controleer volgorde</button></div>' +
-            '<div data-feedback></div>';
-        } else {
-          const it = ITEMS[state.stepIdx];
-          const isSolved = Boolean(state.solved[it.id]);
-          const letters = ['A', 'B', 'C'];
-          const opts = it.options.map(function (o, oi) {
-            const sel = state.selectedOpt === oi;
-            const cls = 'option-btn' + (isSolved && o.ok ? ' is-correct' : sel ? ' is-selected' : '');
-            return '<button type="button" class="' + cls + '" data-opt="' + oi + '" ' + (isSolved ? 'disabled' : '') + '><span class="opt-letter">' + letters[oi] + '</span><span>' + G.esc(o.text) + '</span></button>';
-          }).join('');
-
-          const nextIdx = nextOpenStep();
-          const actionHtml = !isSolved
-            ? '<button type="button" class="btn btn-primary" data-submit-opt ' + (state.selectedOpt === null ? 'disabled' : '') + '>Vastleggen in format</button>' +
-              (state.selectedOpt === null ? '<span class="hint-inline">Kies eerst A, B of C</span>' : '')
-            : (nextIdx !== -1 ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende stap →</button>' : '');
-
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>' + G.esc(it.mailLine) + '</h4><ul class="spec-list">' + it.specs.map(function (s) { return '<li>' + G.esc(s) + '</li>'; }).join('') + '</ul></div>' +
-            '<p style="margin:0 0 8px; font-weight:700; font-size:0.93rem;">' + G.esc(it.question) + '</p>' +
-            '<div class="option-list">' + opts + '</div>' +
-            '<div class="action-bar">' + actionHtml + '</div>' +
+            '<div class="action-bar"><button type="button" class="btn btn-primary" data-check-order ' + (isSolved ? 'disabled' : '') + '>Controleer volgorde</button></div>' +
             '<div data-feedback></div>';
         }
-
-        if (fb) G.renderFeedback(rp.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
-
-        const sumSlot = bodyEl.querySelector('[data-summary-slot]');
-        if (solvedCount() === 6) {
-          sumSlot.innerHTML =
-            '<div class="summary-banner anim-ok" role="status">' +
-              '<h3>✓ Oefening 1 afgerond — Haalbaar afsprakenformat compleet</h3>' +
-              '<p style="margin:0;">Alle 5 knelpunten uit de klantmail zijn vastgelegd volgens de casus NoordPrint + webpixelmaten, en je werkvolgorde staat logisch klaar (fouten: ' + state.errors + ').</p>' +
-              (!window.STANDALONE_EXERCISE_ID
-                ? '<div class="summary-actions"><button type="button" class="btn btn-primary" data-next-ex="ex2">Door naar Oefening 2 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button></div>'
-                : '') +
-            '</div>';
-          const nBtn = sumSlot.querySelector('[data-next-ex]');
-          if (nBtn) nBtn.addEventListener('click', function () { G.mountExercise(nBtn.getAttribute('data-next-ex')); });
-          const mBtn = sumSlot.querySelector('[data-back-menu]');
-          if (mBtn) mBtn.addEventListener('click', function () { G.renderMenu(); });
-        } else {
-          sumSlot.innerHTML = '';
-        }
-
-        bindRight(rp);
+        return body;
       }
 
-      function bindRight(rp) {
-        rp.querySelectorAll('[data-step]').forEach(function (btn) {
-          btn.addEventListener('click', function () { state.stepIdx = Number(btn.getAttribute('data-step')); state.selectedOpt = null; renderRightOnly(); });
+      function renderSummary() {
+        if (solvedCount() < STEPS.length) return '';
+        const otherId = state.caseId === 'A' ? 'B' : 'A';
+        return (
+          '<div class="summary-banner anim-ok" role="status">' +
+            '<h3>✓ Oefening 1 afgerond — ' + G.esc(curCase().label) + '</h3>' +
+            '<p style="margin:0;">Je hebt de onbewerkte klantmail zelf gescreend, de twee concrete afspraken ingevuld en de werkvolgorde logisch geprioriteerd (fouten: ' + state.errors + '). Test ook de andere casus met een gewisselde drukeis!</p>' +
+            '<div class="summary-actions">' +
+              '<button type="button" class="btn btn-secondary" data-switch-case="' + otherId + '">Oefen ' + G.esc(CASES[otherId].label) + '</button>' +
+              (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-primary" data-next-ex="ex2">Door naar Oefening 2 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderAll(fb) {
+        G.updateHud(rootEl, solvedCount(), STEPS.length, state.errors);
+        bodyEl.innerHTML =
+          '<div class="case-bar">' +
+            '<div class="case-bar-group">' +
+              '<span style="font-size:0.84rem;font-weight:700;color:#586575;">Casus:</span>' +
+              '<button type="button" class="btn btn-sm ' + (state.caseId === 'A' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="A">Casus A · A3 (3 mm)</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.caseId === 'B' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="B">Casus B · B2 (5 mm)</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-toggle-hint aria-expanded="' + String(state.showHint) + '">' + (state.showHint ? 'Verberg hint' : 'Optionele hint') + '</button>' +
+          '</div>' +
+          '<div class="workspace-grid">' +
+            '<div class="panel-card">' + renderLeftPanel() + '</div>' +
+            '<div class="panel-card" data-right-pane>' + renderRightPanel() + '</div>' +
+          '</div>' +
+          renderSummary();
+
+        if (fb) G.renderFeedback(bodyEl.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
+        bindAll();
+      }
+
+      function syncFormatPreview() {
+        const slot = bodyEl.querySelector('[data-format-svg]');
+        if (slot) slot.innerHTML = buildFormatSVG();
+      }
+
+      function bindAll() {
+        bodyEl.querySelectorAll('[data-switch-case]').forEach(function (b) {
+          b.addEventListener('click', function () { switchCase(b.getAttribute('data-switch-case')); });
         });
-        rp.querySelectorAll('[data-opt]').forEach(function (btn) {
-          btn.addEventListener('click', function () { state.selectedOpt = Number(btn.getAttribute('data-opt')); renderRightOnly(); });
+        const hBtn = bodyEl.querySelector('[data-toggle-hint]');
+        if (hBtn) hBtn.addEventListener('click', function () { state.showHint = !state.showHint; renderAll(); });
+
+        bodyEl.querySelectorAll('[data-step]').forEach(function (b) {
+          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderAll(); });
         });
-        const submitOpt = rp.querySelector('[data-submit-opt]');
-        if (submitOpt) {
-          submitOpt.addEventListener('click', function () {
-            const it = ITEMS[state.stepIdx];
-            const opt = it.options[state.selectedOpt];
-            if (!opt) return;
-            if (opt.ok) {
-              state.solved[it.id] = true;
-              const allDone = solvedCount() === 6;
-              G.playTone(allDone ? 'win' : 'ok');
-              if (allDone) G.saveProgress('ex1', { completed: true, errors: state.errors });
-              renderRightOnly({ kind: 'ok', title: 'Vastgelegd in afsprakenformat', detail: opt.fb });
+        const gotoBtn = bodyEl.querySelector('[data-goto-step]');
+        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderAll(); });
+
+        // Stap 1: onbewerkte mailregels aanklikken
+        bodyEl.querySelectorAll('[data-mail-line]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (state.solved.mail) return;
+            const lid = btn.getAttribute('data-mail-line');
+            state.pickedLines[lid] = !state.pickedLines[lid];
+            state.stepIdx = 0;
+            renderAll();
+          });
+        });
+
+        const checkMail = bodyEl.querySelector('[data-check-mail]');
+        if (checkMail) {
+          checkMail.addEventListener('click', function () {
+            const c = curCase();
+            const wrongPicked = c.mailLines.filter(function (l) { return state.pickedLines[l.id] && !l.isIssue; });
+            const missed = c.mailLines.filter(function (l) { return !state.pickedLines[l.id] && l.isIssue; });
+            if (wrongPicked.length === 0 && missed.length === 0) {
+              state.solved.mail = true;
+              G.playTone(solvedCount() === STEPS.length ? 'win' : 'ok');
+              if (solvedCount() === STEPS.length) G.saveProgress('ex1', { completed: true, errors: state.errors });
+              renderAll({ kind: 'ok', title: 'Alle 4 knelpunten zelfstandig gevonden!', detail: 'Je hebt elke onuitvoerbare of onrechtmatige regel uit de onbewerkte klantmail gehaald zonder valse meldingen.' });
             } else {
               state.errors += 1;
               G.playTone('err');
-              const wrongIdx = state.selectedOpt;
-              state.selectedOpt = null;
-              renderRightOnly({ kind: 'err', title: 'Onuitvoerbare afspraak', detail: opt.fb, rec: opt.rec });
-              const wBtn = rp.querySelector('[data-opt="' + wrongIdx + '"]');
-              if (wBtn) wBtn.classList.add('is-wrong');
+              const parts = [];
+              if (wrongPicked.length > 0) parts.push(wrongPicked.length + ' normale/kloppende zin(nen) onterecht aangevinkt');
+              if (missed.length > 0) parts.push(missed.length + ' echt(e) knelpunt(en) nog gemist');
+              renderAll({
+                kind: 'err',
+                title: 'Mailselectie klopt nog niet voor ' + c.label,
+                detail: 'Gevolg: ' + parts.join(' en ') + '. Daardoor blijven productierisico’s staan of stel je overbodige vragen aan de klant.',
+                rec: 'Toets elke regel nauwkeurig aan de specificatiekaart van ' + c.label + ' (afloop, pixels op eindformaat, kleur/rechten en druktijd).'
+              });
             }
           });
         }
-        const gotoBtn = rp.querySelector('[data-goto-step]');
-        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); state.selectedOpt = null; renderRightOnly(); });
 
-        rp.querySelectorAll('[data-move-up]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const i = Number(btn.getAttribute('data-move-up'));
-            if (i > 0) { const t = state.order[i - 1]; state.order[i - 1] = state.order[i]; state.order[i] = t; renderRightOnly(); }
+        // Stap 2: zelf 2 afspraken invullen
+        const bInp = bodyEl.querySelector('#ex1-bleed');
+        const cSel = bodyEl.querySelector('#ex1-color');
+        const wInp = bodyEl.querySelector('#ex1-webw');
+        const hInp = bodyEl.querySelector('#ex1-webh');
+        const dSel = bodyEl.querySelector('#ex1-dl');
+        if (bInp) bInp.addEventListener('input', function () { state.bleedMm = bInp.value; syncFormatPreview(); });
+        if (cSel) cSel.addEventListener('change', function () { state.colorMode = cSel.value; syncFormatPreview(); });
+        if (wInp) wInp.addEventListener('input', function () { state.webW = wInp.value; syncFormatPreview(); });
+        if (hInp) hInp.addEventListener('input', function () { state.webH = hInp.value; syncFormatPreview(); });
+        if (dSel) dSel.addEventListener('change', function () { state.deadline = dSel.value; syncFormatPreview(); });
+
+        const checkAgr = bodyEl.querySelector('[data-check-agr]');
+        if (checkAgr) {
+          checkAgr.addEventListener('click', function () {
+            const ex = curCase().expect;
+            const issues = [];
+            if (Number(state.bleedMm) !== ex.bleedMm) issues.push('afloop in mm (kijk naar de drukeis van ' + curCase().label + ')');
+            if (state.colorMode !== ex.colorMode) issues.push('drukwerk-kleurprofiel (CMYK PSO Coated v3)');
+            if (Number(state.webW) !== ex.webW || Number(state.webH) !== ex.webH) issues.push('webpixelmaten (breedte × hoogte uit de specificatiekaart)');
+            if (state.deadline !== ex.deadline) issues.push('haalbare aanleverdag klant (reken terug vanuit druktijd)');
+
+            if (issues.length === 0) {
+              state.solved.agreements = true;
+              G.playTone(solvedCount() === STEPS.length ? 'win' : 'ok');
+              if (solvedCount() === STEPS.length) G.saveProgress('ex1', { completed: true, errors: state.errors });
+              renderAll({ kind: 'ok', title: 'Beide afspraken correct vastgelegd!', detail: 'Afloop (' + ex.bleedMm + ' mm), CMYK PSO Coated v3, ' + ex.webW + '×' + ex.webH + ' px en een haalbare aanleverdeadline staan nu zwart op wit.' });
+            } else {
+              state.errors += 1;
+              G.playTone('err');
+              renderAll({
+                kind: 'err',
+                title: 'Afsprakenformat nog niet uitvoerbaar',
+                detail: 'Gevolg: verkeerde of lege afspraken leiden tot snijranden, kleurafwijking, verkeerde webformaten of een gemiste deadline.',
+                rec: 'Controleer en herstel: ' + issues.join('; ') + '.'
+              });
+            }
+          });
+        }
+
+        // Stap 3: planning ordenen
+        bodyEl.querySelectorAll('[data-move-up]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const i = Number(b.getAttribute('data-move-up'));
+            if (i > 0) { const t = state.order[i - 1]; state.order[i - 1] = state.order[i]; state.order[i] = t; renderAll(); }
           });
         });
-        rp.querySelectorAll('[data-move-down]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const i = Number(btn.getAttribute('data-move-down'));
-            if (i < state.order.length - 1) { const t = state.order[i + 1]; state.order[i + 1] = state.order[i]; state.order[i] = t; renderRightOnly(); }
+        bodyEl.querySelectorAll('[data-move-down]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const i = Number(b.getAttribute('data-move-down'));
+            if (i < state.order.length - 1) { const t = state.order[i + 1]; state.order[i + 1] = state.order[i]; state.order[i] = t; renderAll(); }
           });
         });
-        const checkOrder = rp.querySelector('[data-check-order]');
+        const checkOrder = bodyEl.querySelector('[data-check-order]');
         if (checkOrder) {
           checkOrder.addEventListener('click', function () {
             const ok = state.order.every(function (v, idx) { return v === WORKFLOW_CORRECT[idx]; });
             if (ok) {
-              state.orderSolved = true;
-              const allDone = solvedCount() === 6;
-              G.playTone(allDone ? 'win' : 'ok');
-              if (allDone) G.saveProgress('ex1', { completed: true, errors: state.errors });
-              renderRightOnly({ kind: 'ok', title: 'Werkvolgorde klopt!', detail: 'Eerst briefing & bronbestanden, dan beeld/rechten, dan opmaak en tot slot digitale proefdruk & oplevering.' });
+              state.solved.order = true;
+              G.playTone(solvedCount() === STEPS.length ? 'win' : 'ok');
+              if (solvedCount() === STEPS.length) G.saveProgress('ex1', { completed: true, errors: state.errors });
+              renderAll({ kind: 'ok', title: 'Werkvolgorde klopt!', detail: 'Eerst briefing & afspraken, dan beeld/rechten, dan opmaak en tot slot digitale proefdruk & oplevering.' });
             } else {
               state.errors += 1;
               G.playTone('err');
-              renderRightOnly({
+              renderAll({
                 kind: 'err',
-                title: 'Volgorde zorgt voor herstelwerk',
-                detail: 'Gevolg: als je al opmaakt of exporteert voordat briefing, resolutie en rechten kloppen, moet je dubbel werk doen.',
+                title: 'Volgorde geeft herstelwerk',
+                detail: 'Gevolg: opmaken of opleveren vóór de briefing en beeldrechten op orde zijn zorgt voor dubbel werk.',
                 rec: 'Zet 1. Briefing → 2. Beeld & rechten → 3. Opmaak → 4. Digitale proefdruk & oplevering.'
               });
             }
           });
         }
+
+        const nextEx = bodyEl.querySelector('[data-next-ex]');
+        if (nextEx) nextEx.addEventListener('click', function () { G.mountExercise(nextEx.getAttribute('data-next-ex')); });
+        const backMenu = bodyEl.querySelector('[data-back-menu]');
+        if (backMenu) backMenu.addEventListener('click', function () { G.renderMenu(); });
       }
 
-      bodyEl.innerHTML =
-        '<div class="workspace-grid">' +
-          '<div class="panel-card">' +
-            '<div class="panel-heading"><span>Briefing-markeerstift &amp; afsprakenformat</span><span style="font-size:0.8rem;color:#586575;">Klik op een gele regel</span></div>' +
-            '<div class="svg-stage">' + buildEmailShell() + '</div>' +
-          '</div>' +
-          '<div class="panel-card" data-right-pane></div>' +
-        '</div>' +
-        '<div data-summary-slot></div>';
-
-      bodyEl.querySelectorAll('[data-mail-idx]').forEach(function (el) {
-        const go = function () { state.stepIdx = Number(el.getAttribute('data-mail-idx')); state.selectedOpt = null; renderRightOnly(); };
-        el.addEventListener('click', go);
-        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-      });
-
-      renderRightOnly();
+      renderAll();
     }
   });
 })();

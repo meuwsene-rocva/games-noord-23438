@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 4 — Klantadvies & creatieve opmaak · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -1128,6 +1128,176 @@ body {
   color: var(--brand-text-muted);
 }
 
+/* H33: Hands-on invoervelden, casuswissel, optionele hint & onbewerkte klantmail */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+.case-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0C4A6E;
+  font-size: 0.88rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.field-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 2px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus {
+  border-color: #0369A1;
+}
+
+.raw-mail-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.raw-mail-head {
+  background: #36404D;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+.raw-mail-head strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.raw-mail-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raw-mail-line {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.raw-mail-line:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.raw-mail-line.is-picked {
+  background: #EFF6FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+  font-weight: 600;
+}
+
+.raw-mail-line.is-verified-ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok);
+  color: #14532D;
+}
+
+.raw-mail-line.is-verified-err {
+  background: var(--tech-err-bg);
+  border-color: var(--tech-err);
+  color: #7C2D12;
+}
+
+.mail-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #FFFFFF;
+}
+
+.raw-mail-line.is-picked .mail-check {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.raw-mail-line.is-verified-ok .mail-check {
+  background: var(--tech-ok);
+  border-color: var(--tech-ok);
+  color: #FFFFFF;
+}
+
+.budget-alert {
+  background: var(--tech-warn-bg);
+  border: 2px solid var(--tech-warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.89rem;
+  color: #78350F;
+}
+
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
@@ -1211,6 +1381,8 @@ body.is-embed .main-wrap {
   body.has-certificate .site-header,
   body.has-certificate .site-footer,
   body.has-certificate .compact-bar,
+  body.has-certificate .case-bar,
+  body.has-certificate .hint-box,
   body.has-certificate .workspace-grid,
   body.has-certificate .summary-banner,
   body.has-certificate .no-print {
@@ -1646,77 +1818,78 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   'use strict';
   const G = window.MediaGame;
 
-  const STEPS = [
-    {
-      id: 'material',
-      group: 'Advies (P2-K1-W1)',
-      shortLabel: 'Papier & duurzaamheid',
-      desc: 'Budget: € 450. Noordkade wil een warme, duurzame uitstraling maar vroeg impulsief om glanzend kunststof laminaat.',
-      choices: [
-        { id: 'laminaat', label: 'Glanslaminaat (€ 680 · slecht recyclebaar)' },
-        { id: 'fsc', label: '170 g/m² FSC mat ongestreken (€ 390)', ok: true },
-        { id: 'dun', label: '80 g/m² kopieerpapier (€ 240 · krult)' }
-      ],
-      okFb: 'Sterk advies: FSC mat past bij de warme koffiesfeer, recyclet goed en blijft ruim binnen het € 450 budget.',
-      errFb: 'Gevolg: glanslaminaat overschrijdt het budget (€ 680) en botst met duurzaamheid; 80 g/m² oogt goedkoop en krult achter het raam.',
-      errRec: 'Kies 170 g/m² FSC mat ongestreken papier (€ 390) voor de beste balans in uitstraling, duurzaamheid en budget.'
+  // Onafhankelijke instellingen: de student combineert zelf papier × oplage/kanaal × kleur × typografie × beeldaccent.
+  // Geen voorgebakken 3-voorstellen en geen antwoord weggegeven via labeltekst of lengte!
+  const PAPERS = [
+    { id: 'silk', label: 'Zijdeglans 170 g/m² (€ 250)', price: 250, sust: 74, short: 'Zijdeglans 170 g/m²', texture: 'silk' },
+    { id: 'fsc', label: 'FSC mat 170 g/m² (€ 220)', price: 220, sust: 90, short: 'FSC mat 170 g/m²', texture: 'mat' },
+    { id: 'lam', label: 'Kunststof glanslaminaat (€ 390)', price: 390, sust: 25, short: 'Kunststof glanslaminaat', texture: 'lam' },
+    { id: 'kraft', label: 'Gerecycled kraft 200 g/m² (€ 190)', price: 190, sust: 100, short: 'Gerecycled kraft 200 g/m²', texture: 'kraft' }
+  ];
+
+  const CHANNELS = [
+    { id: 'c150', label: '150 buurtposters + IG 4:5 (€ 230)', price: 230, sust: 76, hasSocial: true, qty: 150, short: '150 posters + IG 1080×1350' },
+    { id: 'c75', label: '75 buurtposters + IG 4:5 (€ 170)', price: 170, sust: 88, hasSocial: true, qty: 75, short: '75 posters + IG 1080×1350' },
+    { id: 'c500', label: '500 stadsposters print (€ 360)', price: 360, sust: 30, hasSocial: false, qty: 500, short: '500 posters (geen social)' },
+    { id: 'c40', label: '40 raamposters + IG 4:5 (€ 145)', price: 145, sust: 94, hasSocial: true, qty: 40, short: '40 posters + IG 1080×1350' }
+  ];
+
+  const PALETTES = [
+    { id: 'low', label: 'Middengrijs op Bruin', bg: '#4A382C', ink: '#8C7D73', acc: '#6D5B4E', ratio: '2,6:1', ok: false, isDark: true },
+    { id: 'cream', label: 'Warm Crème & Espresso', bg: '#FAF4EC', ink: '#3B2314', acc: '#C85A32', ratio: '11,4:1', ok: true, isDark: false },
+    { id: 'neon', label: 'Neongeel & Magenta', bg: '#F4FF4D', ink: '#FF00AA', acc: '#00D4FF', ratio: '1,8:1', ok: false, isDark: false },
+    { id: 'dark', label: 'Donker Espresso & Crème', bg: '#2B1810', ink: '#FAF4EC', acc: '#E07A4F', ratio: '13,8:1', ok: true, isDark: true }
+  ];
+
+  const TYPOS = [
+    { id: 'caps', label: 'Gelijk corps hoofdletters', ok: false },
+    { id: 'left', label: 'Links op grid (3 niveaus)', ok: true },
+    { id: 'mix5', label: 'Vijf sierfonts gemixt', ok: false },
+    { id: 'center', label: 'Gecentreerd (3 niveaus)', ok: true }
+  ];
+
+  const ACCENTS = [
+    { id: 'ai_clean', label: 'AI-koffietak (gecontroleerd)', ok: true },
+    { id: 'ai_raw', label: 'Ruwe AI-output met tekst', ok: false },
+    { id: 'photo_only', label: 'Pure typografie + eigen foto', ok: true }
+  ];
+
+  // Twee casussen met verschillende budgetten en een gewijzigd klantbudget in Stap 3!
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Voorjaarsproeverij',
+      step1Budget: 450,
+      step1Sust: 80,
+      step1MinQty: 40,
+      step3Budget: 375,
+      step3Sust: 88,
+      step3MinQty: 40,
+      budgetMsg: 'Update Koffiebranderij Noordkade: Het budget is verlaagd van € 450 naar € 375 en de duurzaamheidsnorm stijgt naar min. 88%. Stel papier/oplage én (indien gewenst) je ontwerp bij binnen de nieuwe kaders!',
+      hint1: 'Combineer een duurzaam papier (FSC mat of gerecycled kraft) met een gerichte poster-oplage + Instagram-carrousel zodat je binnen € 450 en op min. 80% duurzaamheid blijft.',
+      hint2: 'Kies een huisstijlpalet met hoog contrast (min. 4,5:1), een duidelijke 3-laags typografie (links of gecentreerd) en een gecontroleerd beeldaccent zonder AI-artefacten.',
+      hint3: 'Bij max. € 375 en min. 88% duurzaamheid zijn o.a. Gerecycled kraft + 75 posters (€ 360, 94%) én FSC mat + 40 posters (€ 365, 92%) haalbaar — beide met een zichtbaar ander resultaat.'
     },
-    {
-      id: 'channel',
-      group: 'Advies (P2-K1-W1)',
-      shortLabel: 'Oplage & kanaalmix',
-      desc: 'Hoe zet je het budget en de doorlooptijd (NoordPrint: 2 werkdagen) het slimst in voor buurtbewoners in Amsterdam-Noord?',
-      choices: [
-        { id: 'mix', label: '75 buurtposters + IG-carrousel (1080×1350 sRGB)', ok: true },
-        { id: '500', label: '500 posters in hele stad (hoge restvoorraad)' },
-        { id: 'pdf_ig', label: 'Zelfde A3 druk-PDF direct op Instagram zetten' }
-      ],
-      okFb: 'Overtuigend crossmediaal voorstel: weinig papierverspilling, binnen budget én maximaal bereik bij de jonge doelgroep.',
-      errFb: 'Gevolg: 500 posters geeft onnodige verspilling; een A3 druk-PDF werkt niet op Instagram.',
-      errRec: 'Combineer 75 gerichte buurtposters met een 4:5 Instagram-carrousel op webpixelmaten (1080 × 1350 px sRGB).'
-    },
-    {
-      id: 'color',
-      group: 'Creatief (P2-K1-W2)',
-      shortLabel: 'Huisstijl & contrast',
-      desc: 'Test de kleurpaletten live op de poster links en let op de contrastmeter én de huisstijl van Noordkade.',
-      choices: [
-        { id: 'neon', label: 'Neon + lichtgeel op wit (contrast 1,8:1)' },
-        { id: 'brand', label: 'Crème + koffiebruin + terracotta (11,4:1 AAA)', ok: true },
-        { id: 'low', label: 'Middengrijs op donkerbruin (contrast 2,6:1)' }
-      ],
-      okFb: 'Hoog leescontrast (11,4:1 AAA) én direct herkenbaar als de warme huisstijl van Koffiebranderij Noordkade.',
-      errFb: 'Gevolg: een contrast onder 4,5:1 maakt de poster vanaf de stoep slecht leesbaar en neon breekt de huisstijl.',
-      errRec: 'Kies het huisstijlpalet (crème achtergrond, diep koffiebruine tekst, terracotta accent).'
-    },
-    {
-      id: 'typo',
-      group: 'Creatief (P2-K1-W2)',
-      shortLabel: 'Typografie & hiërarchie',
-      desc: 'Vergelijk de tekstindeling live op de poster en Instagram-slide.',
-      choices: [
-        { id: 'flat', label: 'Alles even groot in HOOFDLETTERS' },
-        { id: 'hier', label: 'Sterke kop → datum → actieknop + witruimte', ok: true },
-        { id: 'fonts5', label: 'Vijf sierfonts door elkaar voor variatie' }
-      ],
-      okFb: 'Duidelijke leesvolgorde: het oog gaat direct van het beeld naar de kop, datum en oproep tot actie.',
-      errFb: 'Gevolg: zonder grootteverschil of met 5 sierfonts raakt de kijker het overzicht kwijt en verzwakt de boodschap.',
-      errRec: 'Breng een rustige 3-laags hiërarchie aan (kop, subkop/datum, detail) met voldoende witruimte.'
-    },
-    {
-      id: 'ai',
-      group: 'Creatief (P2-K1-W2)',
-      shortLabel: 'Generatieve AI toetsen',
-      desc: 'Je wilt met generatieve AI een sfeerelement voor slide 2 maken. Beoordeel de drie opties op kwaliteit, eerlijkheid en rechten.',
-      choices: [
-        { id: 'raw_ai', label: 'Ruwe AI-output met tekstfout ("K0FF!E") en nepproduct' },
-        { id: 'clean_ai', label: 'Tekstvrij AI-koffietak accent naast echte foto', ok: true },
-        { id: 'copy_art', label: 'Bekende illustrator 1-op-1 laten natekenen door AI' }
-      ],
-      okFb: 'Vakbekwaam AI-gebruik: ondersteunend sfeerelement gecontroleerd op artefacten, eerlijke productfoto en geen rechteninbreuk.',
-      errFb: 'Gevolg: AI-artefacten en nepproducten schaden geloofwaardigheid; een bekende stijl/werk kopiëren geeft auteursrechtrisico.',
-      errRec: 'Gebruik AI alleen voor een gecontroleerd, tekstvrij stijlelement binnen de huisstijl naast echte productfotografie.'
+    B: {
+      id: 'B',
+      label: 'Casus B · Najaars-proefpakket (min. 75 posters)',
+      step1Budget: 420,
+      step1Sust: 85,
+      step1MinQty: 75,
+      step3Budget: 365,
+      step3Sust: 90,
+      step3MinQty: 75,
+      budgetMsg: 'Update Koffiebranderij Noordkade (Casus B): Het budget daalt naar € 365, de duurzaamheidsnorm wordt min. 90%, maar er blijven minimaal 75 buurtposters + Instagram nodig. Stel je combinatie bij!',
+      hint1: 'Let op de extra eis in Casus B: minimaal 75 posters + Instagram binnen € 420 en min. 85% duurzaamheid.',
+      hint2: 'Zowel Warm Crème & Espresso als Donker Espresso & Crème halen de huisstijl- en contrastnorm (≥ 4,5:1).',
+      hint3: 'Met min. 75 posters en max. € 365 is Gerecycled kraft (€ 190) + 75 buurtposters + IG (€ 170) = € 360 (94% duurzaamheid) haalbaar — combineer vrij met jouw creatieve voorkeur.'
     }
+  };
+
+  const STEPS = [
+    { id: 'advice', shortLabel: '1. Advies combineren' },
+    { id: 'creative', shortLabel: '2. Ontwerp combineren' },
+    { id: 'rebudget', shortLabel: '3. Bijstellen na nieuw budget' }
   ];
 
   G.registerExercise({
@@ -1725,78 +1898,117 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     title: 'Oefening 4 — Klantadvies & creatieve opmaak',
     code: 'P2-K1-W1 + P2-K1-W2',
     pdfPage: 'KD p. 14–15',
-    totalSteps: 5,
-    menuDesc: 'Stel live een duurzaam advies binnen budget samen en zie jouw kleur-, contrast-, typografie- en AI-keuzes vloeiend meebewegen op de poster en Instagram-slide.',
-    context: 'Klik op een optie om het effect direct live op de poster, Instagram-slide en adviesmeters te testen. Tevreden? Klik op Keuze toepassen.',
+    totalSteps: 3,
+    menuDesc: 'Combineer zelf papier, oplage/kanaal, kleurpalet, typografie en beeldaccent (meerdere haalbare uitkomsten) en stel je voorstel bij na een gewijzigd klantbudget.',
+    context: 'Combineer in 3 fasen materiaal, oplage, kleur, typografie en beeldaccent. Meerdere combinaties zijn haalbaar en geven een zichtbaar ander resultaat; in stap 3 wijzigt het klantbudget.',
     glossary: [
-      { term: 'FSC-papier', def: 'Papier uit verantwoord beheerde bossen; goed recyclebaar in tegenstelling tot kunststof laminaat.' },
-      { term: 'Contrastverhouding', def: 'Helderheidsverschil tussen tekst en achtergrond (≥ 4,5:1 voor goede leesbaarheid, 11,4:1 is AAA).' },
-      { term: 'Typografische hiërarchie', def: 'Helder verschil in grootte en gewicht tussen kop, subkop en detailregel met voldoende witruimte.' },
-      { term: 'Generatieve AI', def: 'Hulpmiddel voor sfeer/concepten; altijd controleren op beeldartefacten, eerlijkheid en auteursrecht.' }
+      { term: 'FSC & gerecycled kraft', def: 'Duurzame papiersoorten zonder kunststof laminaat, elk met een eigen uitstraling, textuur en kostprijs.' },
+      { term: 'Contrastverhouding', def: 'Helderheidsverschil tussen tekst en achtergrond (≥ 4,5:1 voor leesbaarheid; zowel licht als donker thema kan slagen).' },
+      { term: 'Typografische hiërarchie', def: 'Duidelijk verschil tussen kop, subkop en detailregel (zowel links op grid als gecentreerd klassiek).' },
+      { term: 'Budget bijstellen', def: 'Wanneer het klantbudget daalt, zoek je een nieuwe combinatie die binnen kosten, duurzaamheid en huisstijl blijft.' }
     ],
     mount: function (bodyEl, rootEl) {
       const state = {
+        caseId: 'A',
         stepIdx: 0,
         solved: {},
         errors: 0,
-        // Rustige realistische startstaat ('draft' i.p.v. direct fel neongeel in stap 1-2!)
-        draft: { material: 'laminaat', channel: '500', color: 'draft', typo: 'flat', ai: 'raw_ai' }
+        showHint: false,
+        paper: 'silk',
+        channel: 'c150',
+        palette: 'low',
+        typo: 'caps',
+        accent: 'ai_raw'
       };
 
+      function curCase() { return CASES[state.caseId]; }
       function solvedCount() { return Object.keys(state.solved).length; }
-      function nextOpenStep() {
-        for (let i = 0; i < STEPS.length; i++) if (!state.solved[STEPS[i].id]) return i;
-        return -1;
+      function getPaper() { return PAPERS.find(function (p) { return p.id === state.paper; }); }
+      function getChannel() { return CHANNELS.find(function (c) { return c.id === state.channel; }); }
+      function getPalette() { return PALETTES.find(function (p) { return p.id === state.palette; }); }
+      function getTypo() { return TYPOS.find(function (t) { return t.id === state.typo; }); }
+      function getAccent() { return ACCENTS.find(function (a) { return a.id === state.accent; }); }
+
+      function activeBudgetCap() {
+        return state.stepIdx === 2 || state.solved.creative ? curCase().step3Budget : curCase().step1Budget;
+      }
+      function activeSustMin() {
+        return state.stepIdx === 2 || state.solved.creative ? curCase().step3Sust : curCase().step1Sust;
+      }
+      function activeMinQty() {
+        return state.stepIdx === 2 || state.solved.creative ? curCase().step3MinQty : curCase().step1MinQty;
       }
 
-      // Persistente SVG zodat meters, achtergrondkleuren en badges vloeiend animeren!
+      function switchCase(newId) {
+        if (state.caseId === newId) return;
+        state.caseId = newId;
+        state.stepIdx = 0;
+        state.solved = {};
+        state.errors = 0;
+        state.showHint = false;
+        state.paper = 'silk';
+        state.channel = 'c150';
+        state.palette = 'low';
+        state.typo = 'caps';
+        state.accent = 'ai_raw';
+        renderRightOnly();
+      }
+
       function buildLiveSVGShell() {
-        const shortLabels = ['Papier & FSC', 'Oplage & kanaal', 'Huisstijl', 'Typografie', 'AI-toets'];
         return (
-          '<svg id="ex4-svg" viewBox="0 0 600 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live creatieve composer voor A3 poster, Instagram slide en adviesmeters">' +
-            '<rect width="600" height="392" fill="#E9EEF4"/>' +
-            /* 3 live adviesmeters */
-            '<rect x="14" y="12" width="572" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-            '<text id="e4-m1-t" x="30" y="35" fill="#36404D" font-size="10.5" font-weight="700">Budget &amp; Planning: 30%</text>' +
-            '<rect x="30" y="42" width="152" height="10" rx="5" fill="#E2E8F0"/>' +
-            '<rect id="e4-m1-b" class="svg-anim" x="30" y="42" width="46" height="10" rx="5" fill="#C2410C"/>' +
-            '<text id="e4-m2-t" x="222" y="35" fill="#36404D" font-size="10.5" font-weight="700">Duurzaamheid: 25%</text>' +
-            '<rect x="222" y="42" width="152" height="10" rx="5" fill="#E2E8F0"/>' +
-            '<rect id="e4-m2-b" class="svg-anim" x="222" y="42" width="38" height="10" rx="5" fill="#C2410C"/>' +
-            '<text id="e4-m3-t" x="414" y="35" fill="#36404D" font-size="10.5" font-weight="700">Huisstijl &amp; Contrast: 25%</text>' +
-            '<rect x="414" y="42" width="152" height="10" rx="5" fill="#E2E8F0"/>' +
-            '<rect id="e4-m3-b" class="svg-anim" x="414" y="42" width="38" height="10" rx="5" fill="#C2410C"/>' +
+          '<svg id="ex4-svg" viewBox="0 0 600 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live advies- en ontwerpcomposer voor A3 poster en Instagram slide">' +
+            '<rect width="600" height="404" fill="#E9EEF4"/>' +
+            /* 3 live meters bovenaan */
+            '<rect x="14" y="12" width="572" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text id="e4-m1-t" x="28" y="34" fill="#36404D" font-size="10.5" font-weight="700">Kosten: € 480 / € 450</text>' +
+            '<rect x="28" y="42" width="156" height="10" rx="5" fill="#E2E8F0"/>' +
+            '<rect id="e4-m1-b" class="svg-anim" x="28" y="42" width="156" height="10" rx="5" fill="#C2410C"/>' +
+            '<text id="e4-m2-t" x="220" y="34" fill="#36404D" font-size="10.5" font-weight="700">Duurzaamheid: 75%</text>' +
+            '<rect x="220" y="42" width="156" height="10" rx="5" fill="#E2E8F0"/>' +
+            '<rect id="e4-m2-b" class="svg-anim" x="220" y="42" width="117" height="10" rx="5" fill="#D97706"/>' +
+            '<text id="e4-m3-t" x="412" y="34" fill="#36404D" font-size="10.5" font-weight="700">Contrast: 2,6:1</text>' +
+            '<rect x="412" y="42" width="156" height="10" rx="5" fill="#E2E8F0"/>' +
+            '<rect id="e4-m3-b" class="svg-anim" x="412" y="42" width="40" height="10" rx="5" fill="#C2410C"/>' +
             /* Live A3 Poster */
-            '<text id="e4-p-hdr" x="22" y="90" fill="#36404D" font-size="11" font-weight="700">Live A3-poster (Glanslaminaat)</text>' +
-            '<rect id="e4-p-bg" class="svg-anim" x="22" y="98" width="218" height="278" rx="6" fill="#F1F3F5" stroke="#94A3B8" stroke-width="1.5"/>' +
-            '<rect id="e4-c-bg" class="svg-anim" x="148" y="106" width="84" height="18" rx="9" fill="#B45309"/>' +
-            '<text id="e4-c-txt" x="190" y="118" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800">3,4:1 CONCEPT</text>' +
-            '<rect id="e4-p-bar" class="svg-anim" x="34" y="130" width="194" height="24" rx="4" fill="#64748B"/>' +
-            '<text x="131" y="146" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">KOFFIEBRANDERIJ NOORDKADE</text>' +
-            '<rect id="e4-p-acc" class="svg-anim" x="34" y="162" width="194" height="86" rx="6" fill="#60A5FA"/>' +
-            '<path d="M119 182 Q116 174 122 170 M131 180 Q128 172 134 168 M143 182 Q140 174 146 170" stroke="#FAF4EC" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-            '<path d="M110 192 H152 V213 C152 223 142 229 131 229 C120 229 110 223 110 213 Z" fill="#FAF4EC"/>' +
-            '<path d="M152 197 C162 197 162 214 152 214" fill="none" stroke="#FAF4EC" stroke-width="4"/>' +
-            '<ellipse cx="131" cy="192" rx="21" ry="5" fill="#3B2314"/>' +
+            '<text id="e4-p-hdr" x="22" y="92" fill="#36404D" font-size="10.5" font-weight="700"></text>' +
+            /* Papier-ondergrond (kraft-rand vs glad mat vs glans) */
+            '<rect id="e4-paper-frame" class="svg-anim" x="18" y="98" width="232" height="292" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>' +
+            '<rect id="e4-p-bg" class="svg-anim" x="26" y="106" width="216" height="276" rx="5" fill="#4A382C"/>' +
+            /* Subtiele papiertextuur overlay (kraft/laminaat) */
+            '<g id="e4-tex-slot"></g>' +
+            '<rect id="e4-c-bg" class="svg-anim" x="158" y="114" width="76" height="18" rx="9" fill="#475569"/>' +
+            '<text id="e4-c-txt" x="196" y="126" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800"></text>' +
+            '<rect id="e4-p-bar" class="svg-anim" x="38" y="138" width="192" height="24" rx="4" fill="#8C7D73"/>' +
+            '<text id="e4-p-bar-t" x="134" y="154" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">KOFFIEBRANDERIJ NOORDKADE</text>' +
+            '<rect id="e4-p-acc" class="svg-anim" x="38" y="170" width="192" height="84" rx="6" fill="#6D5B4E"/>' +
+            '<path d="M122 190 Q119 182 125 178 M134 188 Q131 180 137 176 M146 190 Q143 182 149 178" stroke="#FAF4EC" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+            '<path d="M113 200 H155 V220 C155 230 145 236 134 236 C123 236 113 230 113 220 Z" fill="#FAF4EC"/>' +
+            '<path d="M155 205 C165 205 165 222 155 222" fill="none" stroke="#FAF4EC" stroke-width="4"/>' +
+            '<ellipse cx="134" cy="200" rx="21" ry="5" fill="#3B2314"/>' +
             '<g id="e4-typo-slot"></g>' +
             /* Live Instagram Slide */
-            '<text id="e4-ig-hdr" x="260" y="90" fill="#36404D" font-size="11" font-weight="700">Instagram (Geen social)</text>' +
-            '<rect id="e4-ig-bg" class="svg-anim" x="260" y="98" width="174" height="216" rx="10" fill="#F1F3F5" stroke="#94A3B8" stroke-width="1.5"/>' +
+            '<text id="e4-ig-hdr" x="270" y="92" fill="#36404D" font-size="10.5" font-weight="700"></text>' +
+            '<rect id="e4-ig-bg" class="svg-anim" x="270" y="98" width="176" height="222" rx="10" fill="#4A382C" stroke="#94A3B8" stroke-width="1.5"/>' +
             '<g id="e4-ai-slot"></g>' +
-            '<circle id="e4-ig-acc" class="svg-anim" cx="347" cy="194" r="30" fill="#60A5FA"/>' +
-            '<text x="347" y="198" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Echte foto</text>' +
-            '<text id="e4-ig-t1" x="347" y="250" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">PROEVERIJ!</text>' +
-            '<text id="e4-ig-t2" x="347" y="270" text-anchor="middle" fill="#475569" font-size="10">Swipe voor de 3 blends →</text>' +
-            /* Statuslijst rechts */
-            '<rect x="448" y="98" width="138" height="216" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-            '<text x="460" y="120" fill="#36404D" font-size="11.5" font-weight="800">Status (5)</text>' +
-            shortLabels.map(function (lbl, i) {
-              return '<text id="e4-st-' + i + '" x="460" y="' + (148 + i * 32) + '" fill="#586575" font-size="10.2" font-weight="500">○ ' + G.esc(lbl) + '</text>';
-            }).join('') +
-            /* Onderbalk budget */
-            '<rect x="260" y="326" width="326" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-            '<text id="e4-budget-t" x="272" y="346" fill="#36404D" font-size="10.5" font-weight="700">Budget: € 450 · Voorstel: € 680 (overschrijding!)</text>' +
-            '<text x="272" y="364" fill="#586575" font-size="9.5">Drukkerij NoordPrint: 2 werkdagen na digitale proefdruk.</text>' +
+            '<circle id="e4-ig-acc" class="svg-anim" cx="358" cy="196" r="30" fill="#6D5B4E"/>' +
+            '<text x="358" y="200" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Eigen foto</text>' +
+            '<text id="e4-ig-t1" x="358" y="252" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800"></text>' +
+            '<text id="e4-ig-t2" x="358" y="272" text-anchor="middle" fill="#FFFFFF" font-size="9.5">Swipe voor 3 oogsten →</text>' +
+            /* Fasenkaart rechts */
+            '<rect x="458" y="98" width="128" height="222" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text x="470" y="120" fill="#36404D" font-size="11" font-weight="800">Kaders actief</text>' +
+            '<text id="e4-k-b" x="470" y="146" fill="#36404D" font-size="10" font-weight="700"></text>' +
+            '<text id="e4-k-s" x="470" y="166" fill="#36404D" font-size="10" font-weight="700"></text>' +
+            '<text id="e4-k-q" x="470" y="186" fill="#36404D" font-size="10" font-weight="700"></text>' +
+            '<text x="470" y="206" fill="#586575" font-size="9.5">Contrast: ≥ 4,5:1</text>' +
+            '<line x1="470" y1="220" x2="574" y2="220" stroke="#E2E8F0"/>' +
+            '<text id="e4-st-0" x="470" y="242" fill="#586575" font-size="10">○ 1. Advies</text>' +
+            '<text id="e4-st-1" x="470" y="264" fill="#586575" font-size="10">○ 2. Ontwerp</text>' +
+            '<text id="e4-st-2" x="470" y="286" fill="#586575" font-size="10">○ 3. Nieuw budget</text>' +
+            /* Onderbalk samenvatting */
+            '<rect x="270" y="332" width="316" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text id="e4-bot-1" x="282" y="352" fill="#36404D" font-size="10.2" font-weight="700"></text>' +
+            '<text id="e4-bot-2" x="282" y="370" fill="#586575" font-size="9.5"></text>' +
           '</svg>'
         );
       }
@@ -1804,139 +2016,203 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       function syncSVG() {
         const svg = bodyEl.querySelector('#ex4-svg');
         if (!svg) return;
-        const mat = state.solved.material ? 'fsc' : state.draft.material;
-        const ch = state.solved.channel ? 'mix' : state.draft.channel;
-        const col = state.solved.color ? 'brand' : state.draft.color;
-        const typ = state.solved.typo ? 'hier' : state.draft.typo;
-        const ai = state.solved.ai ? 'clean_ai' : state.draft.ai;
+        const pap = getPaper();
+        const ch = getChannel();
+        const pal = getPalette();
+        const typ = getTypo();
+        const acc = getAccent();
+        const cap = activeBudgetCap();
+        const minSust = activeSustMin();
+        const minQty = activeMinQty();
 
-        const budgetPct = (mat === 'fsc' ? 50 : mat === 'dun' ? 35 : 15) + (ch === 'mix' ? 50 : 15);
-        const sustPct = (mat === 'fsc' ? 55 : mat === 'dun' ? 35 : 10) + (ch === 'mix' ? 45 : 15);
-        const creaPct = (col === 'brand' ? 40 : 10) + (typ === 'hier' ? 35 : 10) + (ai === 'clean_ai' ? 25 : 5);
+        const totalCost = pap.price + ch.price;
+        const totalSust = Math.round((pap.sust + ch.sust) / 2);
+        const costOk = totalCost <= cap;
+        const sustOk = totalSust >= minSust;
 
-        function setMeter(idx, label, val) {
-          const c = val >= 80 ? '#15803D' : val >= 50 ? '#D97706' : '#C2410C';
-          svg.querySelector('#e4-m' + idx + '-t').textContent = label + ': ' + val + '%';
-          const bar = svg.querySelector('#e4-m' + idx + '-b');
-          bar.setAttribute('width', String(Math.round(152 * val / 100)));
-          bar.setAttribute('fill', c);
-        }
-        setMeter(1, 'Budget & Planning', budgetPct);
-        setMeter(2, 'Duurzaamheid', sustPct);
-        setMeter(3, 'Huisstijl & Contrast', creaPct);
+        svg.querySelector('#e4-m1-t').textContent = 'Kosten: € ' + totalCost + ' (max € ' + cap + ')';
+        const b1 = svg.querySelector('#e4-m1-b');
+        b1.setAttribute('width', String(Math.min(156, Math.round(156 * (totalCost / Math.max(cap, 450))))));
+        b1.setAttribute('fill', costOk ? '#15803D' : '#C2410C');
 
-        const palettes = {
-          draft: { bg: '#F1F3F5', ink: '#64748B', acc: '#60A5FA', cTxt: '3,4:1 CONCEPT', cCol: '#B45309' },
-          neon: { bg: '#F4FF4D', ink: '#FF00AA', acc: '#00D4FF', cTxt: '1,8:1 FAIL !', cCol: '#C2410C' },
-          low: { bg: '#4A382C', ink: '#8C7D73', acc: '#6D5B4E', cTxt: '2,6:1 LAAG !', cCol: '#C2410C' },
-          brand: { bg: '#FAF4EC', ink: '#3B2314', acc: '#C85A32', cTxt: '11,4:1 AAA ✓', cCol: '#15803D' }
-        };
-        const pal = palettes[col] || palettes.draft;
+        svg.querySelector('#e4-m2-t').textContent = 'Duurzaamheid: ' + totalSust + '% (≥ ' + minSust + '%)';
+        const b2 = svg.querySelector('#e4-m2-b');
+        b2.setAttribute('width', String(Math.round(156 * totalSust / 100)));
+        b2.setAttribute('fill', sustOk ? '#15803D' : totalSust >= 65 ? '#D97706' : '#C2410C');
 
-        svg.querySelector('#e4-p-hdr').textContent = 'Live A3-poster (' + (mat === 'fsc' ? 'FSC mat 170 g/m²' : mat === 'dun' ? '80 g/m² kopieer' : 'Glanslaminaat') + ')';
+        svg.querySelector('#e4-m3-t').textContent = 'Contrast: ' + pal.ratio;
+        const b3 = svg.querySelector('#e4-m3-b');
+        b3.setAttribute('width', pal.ok ? '146' : '42');
+        b3.setAttribute('fill', pal.ok ? '#15803D' : '#C2410C');
+
+        svg.querySelector('#e4-p-hdr').textContent = 'A3-poster · ' + pap.short;
+        const pf = svg.querySelector('#e4-paper-frame');
+        pf.setAttribute('fill', pap.texture === 'kraft' ? '#D6B892' : pap.texture === 'lam' ? '#E2E8F0' : '#FFFFFF');
+        pf.setAttribute('stroke', pap.texture === 'kraft' ? '#A47148' : '#94A3B8');
+
         svg.querySelector('#e4-p-bg').setAttribute('fill', pal.bg);
-        svg.querySelector('#e4-c-bg').setAttribute('fill', pal.cCol);
-        svg.querySelector('#e4-c-txt').textContent = pal.cTxt;
-        svg.querySelector('#e4-p-bar').setAttribute('fill', pal.ink);
+        const texSlot = svg.querySelector('#e4-tex-slot');
+        if (pap.texture === 'kraft') {
+          texSlot.innerHTML = '<rect x="26" y="106" width="216" height="276" rx="5" fill="none" stroke="#A47148" stroke-width="3" stroke-dasharray="4,3" opacity="0.65"/>';
+        } else if (pap.texture === 'lam') {
+          texSlot.innerHTML = '<line x1="34" y1="114" x2="234" y2="374" stroke="#FFFFFF" stroke-width="14" opacity="0.22"/><line x1="88" y1="106" x2="240" y2="296" stroke="#FFFFFF" stroke-width="6" opacity="0.22"/>';
+        } else if (pap.texture === 'silk') {
+          texSlot.innerHTML = '<line x1="36" y1="110" x2="110" y2="376" stroke="#FFFFFF" stroke-width="10" opacity="0.12"/>';
+        } else {
+          texSlot.innerHTML = '';
+        }
+
+        svg.querySelector('#e4-c-bg').setAttribute('fill', pal.ok ? '#15803D' : '#9A3412');
+        svg.querySelector('#e4-c-txt').textContent = pal.ratio;
+        svg.querySelector('#e4-p-bar').setAttribute('fill', pal.isDark ? '#FAF4EC' : pal.ink);
+        svg.querySelector('#e4-p-bar-t').setAttribute('fill', pal.isDark ? '#2B1810' : '#FFFFFF');
         svg.querySelector('#e4-p-acc').setAttribute('fill', pal.acc);
 
-        svg.querySelector('#e4-ig-hdr').textContent = 'Instagram (' + (ch === 'mix' ? '1080×1350 sRGB' : ch === 'pdf_ig' ? 'A3 PDF — fout!' : 'Geen social') + ')';
+        const typoSlot = svg.querySelector('#e4-typo-slot');
+        const subInk = pal.isDark ? '#E9D8C4' : '#586575';
+        if (typ.id === 'left') {
+          typoSlot.innerHTML =
+            '<text x="40" y="282" fill="' + pal.ink + '" font-size="16.5" font-weight="800">Voorjaarsproeverij</text>' +
+            '<text x="40" y="302" fill="' + pal.ink + '" font-size="10.5" font-weight="600">Zaterdag 10:00–17:00 · NDSM-kade</text>' +
+            '<rect x="40" y="316" width="132" height="24" rx="12" fill="' + pal.acc + '"/><text x="106" y="332" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Proef 3 nieuwe oogsten</text>' +
+            '<text x="40" y="364" fill="' + subInk + '" font-size="9">Links uitgelijnd · ' + ch.qty + ' ex. ' + pap.short + '</text>';
+        } else if (typ.id === 'center') {
+          typoSlot.innerHTML =
+            '<text x="134" y="282" text-anchor="middle" fill="' + pal.ink + '" font-family="Georgia,serif" font-size="17" font-weight="700">Voorjaarsproeverij</text>' +
+            '<text x="134" y="302" text-anchor="middle" fill="' + pal.ink + '" font-size="10.5" font-weight="600">Zaterdag 10:00–17:00 · NDSM-kade</text>' +
+            '<rect x="68" y="316" width="132" height="24" rx="4" fill="' + pal.acc + '"/><text x="134" y="332" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Proef 3 nieuwe oogsten</text>' +
+            '<text x="134" y="364" text-anchor="middle" fill="' + subInk + '" font-size="9">Klassiek gecentreerd · ' + ch.qty + ' ex.</text>';
+        } else if (typ.id === 'mix5') {
+          typoSlot.innerHTML =
+            '<text x="134" y="282" text-anchor="middle" fill="' + pal.ink + '" font-family="Georgia,serif" font-size="15" font-style="italic">VoorjaarsProeverij</text>' +
+            '<text x="134" y="302" text-anchor="middle" fill="' + pal.ink + '" font-family="Courier New,monospace" font-size="11" font-weight="700">ZATERDAG 10-17 UUR</text>' +
+            '<text x="134" y="324" text-anchor="middle" fill="' + pal.ink + '" font-family="Impact,sans-serif" font-size="13">NDSM KADE NOORD!</text>' +
+            '<text x="134" y="352" text-anchor="middle" fill="' + subInk + '" font-size="9">5 verschillende lettertypen</text>';
+        } else {
+          typoSlot.innerHTML =
+            '<text x="134" y="280" text-anchor="middle" fill="' + pal.ink + '" font-size="10.2" font-weight="700">VOORJAARSPROEVERIJ ZATERDAG</text>' +
+            '<text x="134" y="296" text-anchor="middle" fill="' + pal.ink + '" font-size="10.2" font-weight="700">10:00 TOT 17:00 NDSM KADE</text>' +
+            '<text x="134" y="312" text-anchor="middle" fill="' + pal.ink + '" font-size="10.2" font-weight="700">GRATIS KOFFIE KOM LANGS</text>' +
+            '<text x="134" y="328" text-anchor="middle" fill="' + pal.ink + '" font-size="10.2" font-weight="700">PROEF DRIE NIEUWE OOGSTEN</text>';
+        }
+
+        svg.querySelector('#e4-ig-hdr').textContent = 'Instagram · ' + (ch.hasSocial ? '1080×1350 sRGB' : 'Geen social gekozen');
         svg.querySelector('#e4-ig-bg').setAttribute('fill', pal.bg);
         svg.querySelector('#e4-ig-acc').setAttribute('fill', pal.acc);
-        svg.querySelector('#e4-ig-t1').textContent = typ === 'hier' ? 'Zaterdag in Noord' : 'PROEVERIJ!';
+        svg.querySelector('#e4-ig-t1').textContent = typ.ok ? 'Zaterdag in Noord' : 'PROEVERIJ!';
         svg.querySelector('#e4-ig-t1').setAttribute('fill', pal.ink);
         svg.querySelector('#e4-ig-t2').setAttribute('fill', pal.ink);
 
-        const typoSlot = svg.querySelector('#e4-typo-slot');
-        if (typ === 'hier') {
-          typoSlot.innerHTML =
-            '<text x="36" y="274" fill="' + pal.ink + '" font-size="17" font-weight="800">Voorjaarsproeverij</text>' +
-            '<text x="36" y="294" fill="' + pal.ink + '" font-size="11" font-weight="600">Zaterdag 10:00–17:00 · NDSM-kade</text>' +
-            '<rect x="36" y="308" width="132" height="24" rx="12" fill="' + pal.acc + '"/><text x="102" y="324" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Proef 3 nieuwe oogsten</text>' +
-            '<text x="36" y="356" fill="#586575" font-size="9">noordkade-koffie.nl · Amsterdam-Noord</text>';
-        } else if (typ === 'fonts5') {
-          typoSlot.innerHTML =
-            '<text x="131" y="274" text-anchor="middle" fill="' + pal.ink + '" font-family="Georgia,serif" font-size="15" font-style="italic">VoorjaarsProeverij</text>' +
-            '<text x="131" y="296" text-anchor="middle" fill="' + pal.ink + '" font-family="Courier New,monospace" font-size="11" font-weight="700">ZATERDAG 10-17 UUR</text>' +
-            '<text x="131" y="318" text-anchor="middle" fill="' + pal.ink + '" font-family="Impact,sans-serif" font-size="13">NDSM KADE NOORD!</text>' +
-            '<text x="131" y="340" text-anchor="middle" fill="' + pal.ink + '" font-size="9">! 5 botsende fonts</text>';
-        } else {
-          typoSlot.innerHTML =
-            '<text x="131" y="270" text-anchor="middle" fill="' + pal.ink + '" font-size="10.5" font-weight="700">VOORJAARSPROEVERIJ ZATERDAG</text>' +
-            '<text x="131" y="286" text-anchor="middle" fill="' + pal.ink + '" font-size="10.5" font-weight="700">10:00 TOT 17:00 NDSM KADE</text>' +
-            '<text x="131" y="302" text-anchor="middle" fill="' + pal.ink + '" font-size="10.5" font-weight="700">GRATIS KOFFIE KOM LANGS</text>' +
-            '<text x="131" y="318" text-anchor="middle" fill="' + pal.ink + '" font-size="10" font-weight="700">GEEN HIËRARCHIE OF WITRUIMTE</text>';
-        }
-
         const aiSlot = svg.querySelector('#e4-ai-slot');
-        if (ai === 'clean_ai') {
+        if (acc.id === 'ai_clean') {
           aiSlot.innerHTML =
-            '<g opacity="0.22" fill="#3B2314"><ellipse cx="288" cy="130" rx="18" ry="8" transform="rotate(-25 288 130)"/><ellipse cx="404" cy="286" rx="22" ry="9" transform="rotate(30 404 286)"/></g>' +
-            '<rect x="272" y="112" width="150" height="20" rx="10" fill="#ECFDF5" stroke="#86EFAC"/><text x="347" y="125" text-anchor="middle" fill="#15803D" font-size="9" font-weight="700">✓ AI-koffietak gecontroleerd</text>';
-        } else if (ai === 'copy_art') {
+            '<g opacity="0.26" fill="' + pal.ink + '"><ellipse cx="298" cy="130" rx="18" ry="8" transform="rotate(-25 298 130)"/><ellipse cx="416" cy="290" rx="22" ry="9" transform="rotate(30 416 290)"/></g>' +
+            '<rect x="284" y="112" width="148" height="20" rx="10" fill="#ECFDF5" stroke="#86EFAC"/><text x="358" y="125" text-anchor="middle" fill="#15803D" font-size="9" font-weight="700">AI-koffietak gecontroleerd</text>';
+        } else if (acc.id === 'photo_only') {
           aiSlot.innerHTML =
-            '<rect x="272" y="112" width="150" height="26" rx="6" fill="#FFF7ED" stroke="#FDBA74"/><text x="347" y="128" text-anchor="middle" fill="#9A3412" font-size="9" font-weight="700">⚠ Kopie illustrator (rechten!)</text>';
+            '<rect x="284" y="112" width="148" height="20" rx="10" fill="#F0F9FF" stroke="#7DD3FC"/><text x="358" y="125" text-anchor="middle" fill="#0369A1" font-size="9" font-weight="700">Pure typografie + eigen foto</text>';
         } else {
           aiSlot.innerHTML =
-            '<rect x="272" y="112" width="150" height="28" rx="6" fill="#FFF7ED" stroke="#FDBA74"/><text x="347" y="125" text-anchor="middle" fill="#9A3412" font-size="9" font-weight="700">! AI-fout: "K0FF!E XQZ"</text><text x="347" y="136" text-anchor="middle" fill="#9A3412" font-size="8.2">Vervormde tekst + nepproduct</text>';
+            '<rect x="284" y="112" width="148" height="26" rx="6" fill="#FFF7ED" stroke="#FDBA74"/><text x="358" y="124" text-anchor="middle" fill="#9A3412" font-size="9" font-weight="700">AI-tekstfout: "K0FF!E XQZ"</text><text x="358" y="135" text-anchor="middle" fill="#9A3412" font-size="8.2">Vervormde letters in beeld</text>';
         }
 
-        const shortLabels = ['Papier & FSC', 'Oplage & kanaal', 'Huisstijl', 'Typografie', 'AI-toets'];
-        STEPS.forEach(function (s, i) {
-          const ok = Boolean(state.solved[s.id]);
+        svg.querySelector('#e4-k-b').textContent = 'Budget: ≤ € ' + cap;
+        svg.querySelector('#e4-k-s').textContent = 'Duurz.: ≥ ' + minSust + '%';
+        svg.querySelector('#e4-k-q').textContent = 'Oplage: ≥ ' + minQty + ' + IG';
+
+        STEPS.forEach(function (st, i) {
+          const ok = Boolean(state.solved[st.id]);
           const el = svg.querySelector('#e4-st-' + i);
-          el.textContent = (ok ? '✓ ' : '○ ') + shortLabels[i];
+          el.textContent = (ok ? '✓ ' : '○ ') + (i + 1) + '. ' + (i === 0 ? 'Advies' : i === 1 ? 'Ontwerp' : 'Nieuw budget');
           el.setAttribute('fill', ok ? '#15803D' : '#586575');
           el.setAttribute('font-weight', ok ? '700' : '500');
         });
 
-        const priceTxt = mat === 'fsc' ? '€ 390 (binnen budget)' : mat === 'dun' ? '€ 240 (te dun papier!)' : '€ 680 (overschrijding!)';
-        svg.querySelector('#e4-budget-t').textContent = 'Budget: € 450 · Voorstel: ' + priceTxt;
+        svg.querySelector('#e4-bot-1').textContent = pap.short + ' + ' + ch.short + ' = € ' + totalCost;
+        svg.querySelector('#e4-bot-2').textContent = 'Palet: ' + pal.label + ' · Indeling: ' + typ.label;
       }
 
       function renderRightOnly(fb) {
         G.updateHud(rootEl, solvedCount(), STEPS.length, state.errors);
-        const cur = STEPS[state.stepIdx];
-        bodyEl.querySelector('[data-group-badge]').textContent = cur.group;
         syncSVG();
 
-        const isSolved = Boolean(state.solved[cur.id]);
-        const nextIdx = nextOpenStep();
+        const c = curCase();
+        const sid = STEPS[state.stepIdx].id;
+        const isSolved = Boolean(state.solved[sid]);
         const stepper = G.renderStepper(STEPS, state.stepIdx, function (st) { return state.solved[st.id] ? 'solved' : 'open'; });
+        const hintTxt = sid === 'advice' ? c.hint1 : sid === 'creative' ? c.hint2 : c.hint3;
+        const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(hintTxt) + '</div>' : '';
 
-        const chips = cur.choices.map(function (c) {
-          const sel = state.draft[cur.id] === c.id;
-          const cls = 'choice-chip' + (isSolved && c.ok ? ' selected-ok' : sel ? ' selected' : '');
-          return '<button type="button" class="' + cls + '" data-choice="' + c.id + '" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(c.label) + '</button>';
-        }).join('');
+        function chipGroup(title, list, currentId, attr, disabled) {
+          return (
+            '<div class="control-group">' +
+              '<div class="control-group-title">' + title + '</div>' +
+              '<div class="chip-row">' +
+                list.map(function (it) {
+                  return '<button type="button" class="choice-chip ' + (currentId === it.id ? 'selected' : '') + '" data-' + attr + '="' + it.id + '" ' + (disabled ? 'disabled' : '') + '>' + G.esc(it.label) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }
 
         const rp = bodyEl.querySelector('[data-right-pane]');
-        rp.innerHTML =
-          stepper +
-          '<div class="spec-box"><h4>' + G.esc(cur.shortLabel) + '</h4><p style="margin:0;">' + G.esc(cur.desc) + '</p></div>' +
-          '<div class="control-group">' +
-            '<div class="control-group-title">Kies optie (voorbeeld links past direct aan)</div>' +
-            '<div class="chip-row">' + chips + '</div>' +
-          '</div>' +
-          '<div class="action-bar">' +
-            (!isSolved
-              ? '<button type="button" class="btn btn-primary" data-apply-step>Keuze toepassen</button>'
-              : (nextIdx !== -1 ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende stap →</button>' : '')) +
-          '</div>' +
-          '<div data-feedback></div>';
+        let html = stepper + hintHtml;
 
+        if (sid === 'advice') {
+          html +=
+            '<div class="spec-box"><h4>Stap 1 · Combineer papier én oplage/kanaal (P2-K1-W1)</h4><p style="margin:0;">Kaders ' + G.esc(c.label) + ': max. <strong>€ ' + c.step1Budget + '</strong>, duurzaamheid <strong>≥ ' + c.step1Sust + '%</strong>, min. <strong>' + c.step1MinQty + ' posters</strong> én Instagram 4:5.</p></div>' +
+            chipGroup('Instelling 1 · Papier & afwerking', PAPERS, state.paper, 'paper', isSolved) +
+            chipGroup('Instelling 2 · Oplage & kanaalmix', CHANNELS, state.channel, 'channel', isSolved) +
+            '<div class="action-bar">' +
+              (!isSolved
+                ? '<button type="button" class="btn btn-primary" data-check-advice>Toets adviescombinatie</button>'
+                : '<button type="button" class="btn btn-primary" data-goto-step="1">Door naar stap 2: Ontwerp →</button>') +
+            '</div>' +
+            '<div data-feedback></div>';
+        } else if (sid === 'creative') {
+          html +=
+            '<div class="spec-box"><h4>Stap 2 · Combineer kleur, typografie &amp; beeldaccent (P2-K1-W2)</h4><p style="margin:0;">Meerdere combinaties binnen de huisstijl van Noordkade zijn haalbaar (licht of donker thema, links of gecentreerd). Test ze live links.</p></div>' +
+            chipGroup('Kleurpalet & contrast', PALETTES, state.palette, 'palette', isSolved) +
+            chipGroup('Typografie & compositie', TYPOS, state.typo, 'typo', isSolved) +
+            chipGroup('Beeldaccent slide 2', ACCENTS, state.accent, 'accent', isSolved) +
+            '<div class="action-bar">' +
+              (!isSolved
+                ? '<button type="button" class="btn btn-primary" data-check-creative>Toets creatieve combinatie</button>'
+                : '<button type="button" class="btn btn-primary" data-goto-step="2">Door naar stap 3: Gewijzigd budget →</button>') +
+            '</div>' +
+            '<div data-feedback></div>';
+        } else {
+          // Stap 3: Gewijzigd klantbudget! Student kan ALLE instellingen opnieuw combineren
+          html +=
+            '<div class="budget-alert" role="status"><strong>Gewijzigd klantbudget!</strong> ' + G.esc(c.budgetMsg) + '</div>' +
+            chipGroup('Papier bijstellen', PAPERS, state.paper, 'paper', false) +
+            chipGroup('Oplage & kanaal bijstellen', CHANNELS, state.channel, 'channel', false) +
+            chipGroup('Kleur & indeling (vrij te variëren binnen huisstijl)', PALETTES, state.palette, 'palette', false) +
+            chipGroup('Typografie (vrij te variëren)', TYPOS, state.typo, 'typo', false) +
+            '<div class="action-bar">' +
+              '<button type="button" class="btn btn-primary" data-check-rebudget>Bevestig bijgesteld voorstel</button>' +
+            '</div>' +
+            '<div data-feedback></div>';
+        }
+
+        rp.innerHTML = html;
         if (fb) G.renderFeedback(rp.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
 
         const sumSlot = bodyEl.querySelector('[data-summary-slot]');
         if (solvedCount() === STEPS.length) {
+          const otherId = state.caseId === 'A' ? 'B' : 'A';
+          const pap = getPaper(); const ch = getChannel(); const pal = getPalette(); const typ = getTypo();
           sumSlot.innerHTML =
             '<div class="summary-banner anim-ok" role="status">' +
-              '<h3>✓ Oefening 4 afgerond — Advies én creatief ontwerp goedgekeurd</h3>' +
-              '<p style="margin:0;">Duurzaam FSC-voorstel binnen budget (€ 390) + poster &amp; Instagram-slide met 11,4:1 AAA-contrast, duidelijke hiërarchie en gecontroleerd AI-accent (fouten: ' + state.errors + ').</p>' +
-              (!window.STANDALONE_EXERCISE_ID
-                ? '<div class="summary-actions"><button type="button" class="btn btn-primary" data-next-ex="ex5">Door naar Oefening 5 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button></div>'
-                : '') +
+              '<h3>✓ Oefening 4 afgerond — Bijgesteld voorstel goedgekeurd (€ ' + (pap.price + ch.price) + ')</h3>' +
+              '<p style="margin:0;">Jouw combinatie: <strong>' + G.esc(pap.short) + ' + ' + G.esc(ch.short) + '</strong> met <strong>' + G.esc(pal.label) + '</strong> (' + G.esc(typ.label) + ', fouten: ' + state.errors + '). Probeer gerust een tweede haalbare combinatie of wissel van casus!</p>' +
+              '<div class="summary-actions">' +
+                '<button type="button" class="btn btn-secondary" data-switch-case="' + otherId + '">Oefen ' + G.esc(CASES[otherId].label) + '</button>' +
+                (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-primary" data-next-ex="ex5">Door naar Oefening 5 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
+              '</div>' +
             '</div>';
+          sumSlot.querySelectorAll('[data-switch-case]').forEach(function (b) { b.addEventListener('click', function () { switchCase(b.getAttribute('data-switch-case')); }); });
           const nBtn = sumSlot.querySelector('[data-next-ex]');
           if (nBtn) nBtn.addEventListener('click', function () { G.mountExercise(nBtn.getAttribute('data-next-ex')); });
           const mBtn = sumSlot.querySelector('[data-back-menu]');
@@ -1945,42 +2221,141 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
           sumSlot.innerHTML = '';
         }
 
+        // Update top case-bar buttons
+        bodyEl.querySelectorAll('[data-case-btn]').forEach(function (b) {
+          const active = b.getAttribute('data-case-btn') === state.caseId;
+          b.className = 'btn btn-sm ' + (active ? 'btn-tool-active' : 'btn-secondary');
+        });
+        const hb = bodyEl.querySelector('[data-toggle-hint]');
+        if (hb) {
+          hb.textContent = state.showHint ? 'Verberg hint' : 'Optionele hint';
+          hb.setAttribute('aria-expanded', String(state.showHint));
+        }
+
+        bindRight(rp);
+      }
+
+      function validateAdvice(maxBudget, minSust, minQty) {
+        const pap = getPaper(); const ch = getChannel();
+        const total = pap.price + ch.price;
+        const sust = Math.round((pap.sust + ch.sust) / 2);
+        const errs = [];
+        if (total > maxBudget) errs.push('kosten (€ ' + total + ') liggen boven het budget van € ' + maxBudget);
+        if (sust < minSust) errs.push('duurzaamheid (' + sust + '%) zit onder de norm van ' + minSust + '%');
+        if (!ch.hasSocial) errs.push('online Instagram-carrousel (1080×1350 sRGB) ontbreekt');
+        if (ch.qty < minQty) errs.push('oplage (' + ch.qty + ') ligt onder het gevraagde minimum van ' + minQty + ' posters');
+        return { ok: errs.length === 0, total: total, sust: sust, errs: errs };
+      }
+
+      function validateCreative() {
+        const pal = getPalette(); const typ = getTypo(); const acc = getAccent();
+        const errs = [];
+        if (!pal.ok) errs.push('kleurcontrast (' + pal.ratio + ') is te laag of breekt de huisstijl');
+        if (!typ.ok) errs.push('typografie mist een duidelijke 3-laags hiërarchie');
+        if (!acc.ok) errs.push('ruwe AI-output bevat tekstfouten en hoort niet op de slide');
+        return { ok: errs.length === 0, errs: errs };
+      }
+
+      function bindRight(rp) {
         rp.querySelectorAll('[data-step]').forEach(function (b) {
-          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderRightOnly(); });
+          b.addEventListener('click', function () {
+            const idx = Number(b.getAttribute('data-step'));
+            if (idx === 2 && (!state.solved.advice || !state.solved.creative)) {
+              renderRightOnly({ kind: 'info', title: 'Rond eerst stap 1 en 2 af', detail: 'Stel eerst je beginadvies en creatieve ontwerp samen voordat het klantbudget wijzigt.' });
+              return;
+            }
+            state.stepIdx = idx;
+            renderRightOnly();
+          });
         });
-        rp.querySelectorAll('[data-choice]').forEach(function (b) {
-          b.addEventListener('click', function () { state.draft[cur.id] = b.getAttribute('data-choice'); renderRightOnly(); });
-        });
-        const applyBtn = rp.querySelector('[data-apply-step]');
-        if (applyBtn) {
-          applyBtn.addEventListener('click', function () {
-            const chosen = cur.choices.find(function (c) { return c.id === state.draft[cur.id]; });
-            if (chosen && chosen.ok) {
-              state.solved[cur.id] = true;
-              const allDone = solvedCount() === STEPS.length;
-              G.playTone(allDone ? 'win' : 'ok');
-              if (allDone) G.saveProgress('ex4', { completed: true, errors: state.errors });
-              renderRightOnly({ kind: 'ok', title: 'Advies- of ontwerpkeuze bevestigd', detail: cur.okFb });
+        const gotoBtn = rp.querySelector('[data-goto-step]');
+        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderRightOnly(); });
+
+        rp.querySelectorAll('[data-paper]').forEach(function (b) { b.addEventListener('click', function () { state.paper = b.getAttribute('data-paper'); renderRightOnly(); }); });
+        rp.querySelectorAll('[data-channel]').forEach(function (b) { b.addEventListener('click', function () { state.channel = b.getAttribute('data-channel'); renderRightOnly(); }); });
+        rp.querySelectorAll('[data-palette]').forEach(function (b) { b.addEventListener('click', function () { state.palette = b.getAttribute('data-palette'); renderRightOnly(); }); });
+        rp.querySelectorAll('[data-typo]').forEach(function (b) { b.addEventListener('click', function () { state.typo = b.getAttribute('data-typo'); renderRightOnly(); }); });
+        rp.querySelectorAll('[data-accent]').forEach(function (b) { b.addEventListener('click', function () { state.accent = b.getAttribute('data-accent'); renderRightOnly(); }); });
+
+        const cAdv = rp.querySelector('[data-check-advice]');
+        if (cAdv) {
+          cAdv.addEventListener('click', function () {
+            const c = curCase();
+            const res = validateAdvice(c.step1Budget, c.step1Sust, c.step1MinQty);
+            if (res.ok) {
+              state.solved.advice = true;
+              G.playTone('ok');
+              renderRightOnly({ kind: 'ok', title: 'Eerste adviescombinatie goedgekeurd (€ ' + res.total + ', ' + res.sust + '% duurzaam)', detail: 'Deze combinatie van papier en oplage/kanaal past binnen budget, duurzaamheid en bereik.' });
             } else {
               state.errors += 1;
               G.playTone('err');
-              renderRightOnly({ kind: 'err', title: 'Keuze botst met opdracht of leesbaarheid', detail: cur.errFb, rec: cur.errRec });
+              renderRightOnly({ kind: 'err', title: 'Combinatie voldoet nog niet', detail: 'Gevolg: ' + res.errs.join('; ') + '.', rec: 'Pas papier en/of oplage-kanaalmix aan tot alle kaders op groen staan.' });
             }
           });
         }
-        const gotoBtn = rp.querySelector('[data-goto-step]');
-        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderRightOnly(); });
+
+        const cCrea = rp.querySelector('[data-check-creative]');
+        if (cCrea) {
+          cCrea.addEventListener('click', function () {
+            const res = validateCreative();
+            if (res.ok) {
+              state.solved.creative = true;
+              G.playTone('ok');
+              renderRightOnly({ kind: 'ok', title: 'Creatieve combinatie goedgekeurd!', detail: 'Je ontwerp scoort goed op huisstijl, contrast (' + getPalette().ratio + '), hiërarchie en beeldkeuze. Ga door naar stap 3 voor de budgetwijziging.' });
+            } else {
+              state.errors += 1;
+              G.playTone('err');
+              renderRightOnly({ kind: 'err', title: 'Ontwerpkeuze vraagt herstel', detail: 'Gevolg: ' + res.errs.join('; ') + '.', rec: 'Combineer een huisstijlpalet (≥ 4,5:1), 3-laags typografie en een schoon beeldaccent.' });
+            }
+          });
+        }
+
+        const cReb = rp.querySelector('[data-check-rebudget]');
+        if (cReb) {
+          cReb.addEventListener('click', function () {
+            const c = curCase();
+            const adv = validateAdvice(c.step3Budget, c.step3Sust, c.step3MinQty);
+            const crea = validateCreative();
+            const allErrs = adv.errs.concat(crea.errs);
+            if (allErrs.length === 0) {
+              state.solved.rebudget = true;
+              G.playTone('win');
+              G.saveProgress('ex4', { completed: true, errors: state.errors });
+              renderRightOnly({ kind: 'ok', title: 'Bijgesteld voorstel akkoord (€ ' + adv.total + ', ' + adv.sust + '% duurzaam)!', detail: 'Je hebt het advies én ontwerp sterk bijgesteld op het verlaagde klantbudget (≤ € ' + c.step3Budget + ') met behoud van huisstijl en leesbaarheid.' });
+            } else {
+              state.errors += 1;
+              G.playTone('err');
+              renderRightOnly({ kind: 'err', title: 'Bijgesteld voorstel past nog niet binnen het nieuwe budget', detail: 'Gevolg: ' + allErrs.join('; ') + '.', rec: 'Combineer een voordeliger duurzaam papier (bijv. gerecycled kraft) of een kleinere oplage binnen € ' + c.step3Budget + ' en behoud het contrast.' });
+            }
+          });
+        }
       }
 
       bodyEl.innerHTML =
+        '<div class="case-bar">' +
+          '<div class="case-bar-group">' +
+            '<span style="font-size:0.84rem;font-weight:700;color:#586575;">Casus:</span>' +
+            '<button type="button" class="btn btn-sm btn-tool-active" data-case-btn="A">Casus A (€ 450 → € 375)</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-case-btn="B">Casus B (€ 420 → € 365, ≥75 ex.)</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-toggle-hint aria-expanded="false">Optionele hint</button>' +
+        '</div>' +
         '<div class="workspace-grid">' +
           '<div class="panel-card">' +
-            '<div class="panel-heading"><span>Live advies- &amp; ontwerpcomposer</span><span class="tag" data-group-badge></span></div>' +
+            '<div class="panel-heading"><span>Live advies- &amp; ontwerpcomposer</span><span class="tag">Meerdere combinaties mogelijk</span></div>' +
             '<div class="svg-stage">' + buildLiveSVGShell() + '</div>' +
           '</div>' +
           '<div class="panel-card" data-right-pane></div>' +
         '</div>' +
         '<div data-summary-slot></div>';
+
+      bodyEl.querySelectorAll('[data-case-btn]').forEach(function (b) {
+        b.addEventListener('click', function () { switchCase(b.getAttribute('data-case-btn')); });
+      });
+      bodyEl.querySelector('[data-toggle-hint]').addEventListener('click', function () {
+        state.showHint = !state.showHint;
+        renderRightOnly();
+      });
 
       renderRightOnly();
     }

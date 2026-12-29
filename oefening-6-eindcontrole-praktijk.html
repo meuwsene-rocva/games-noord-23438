@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 6 — Praktijkopdracht: Eindcontrole & oplevering · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -1128,6 +1128,176 @@ body {
   color: var(--brand-text-muted);
 }
 
+/* H33: Hands-on invoervelden, casuswissel, optionele hint & onbewerkte klantmail */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+.case-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0C4A6E;
+  font-size: 0.88rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.field-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 2px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus {
+  border-color: #0369A1;
+}
+
+.raw-mail-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.raw-mail-head {
+  background: #36404D;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+.raw-mail-head strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.raw-mail-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raw-mail-line {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.raw-mail-line:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.raw-mail-line.is-picked {
+  background: #EFF6FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+  font-weight: 600;
+}
+
+.raw-mail-line.is-verified-ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok);
+  color: #14532D;
+}
+
+.raw-mail-line.is-verified-err {
+  background: var(--tech-err-bg);
+  border-color: var(--tech-err);
+  color: #7C2D12;
+}
+
+.mail-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #FFFFFF;
+}
+
+.raw-mail-line.is-picked .mail-check {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.raw-mail-line.is-verified-ok .mail-check {
+  background: var(--tech-ok);
+  border-color: var(--tech-ok);
+  color: #FFFFFF;
+}
+
+.budget-alert {
+  background: var(--tech-warn-bg);
+  border: 2px solid var(--tech-warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.89rem;
+  color: #78350F;
+}
+
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
@@ -1211,6 +1381,8 @@ body.is-embed .main-wrap {
   body.has-certificate .site-header,
   body.has-certificate .site-footer,
   body.has-certificate .compact-bar,
+  body.has-certificate .case-bar,
+  body.has-certificate .hint-box,
   body.has-certificate .workspace-grid,
   body.has-certificate .summary-banner,
   body.has-certificate .no-print {
@@ -1646,74 +1818,78 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   'use strict';
   const G = window.MediaGame;
 
-  const DOSSIERS = [
-    {
-      id: 'collega_inspect',
-      shortLabel: 'Collega-banner inspecteren',
-      sender: 'Junior mediamaker (P1) · Aangeleverde Instagram-banner',
-      kind: 'inspect',
-      ticker: 'Actief dossier 1: Klik op de 3 echte fouten in de aangeleverde banner van je collega.',
-      issue: 'Klik op de 3 echte fouten in de aangeleverde banner links (of kies ze hieronder) en verstuur je afkeuring.'
-    },
-    {
-      id: 'collega_steer',
-      shortLabel: 'Collega aansturen',
-      sender: 'Aansturing junior mediamaker (P1)',
-      ticker: 'Actief dossier 2: Collega P1 wacht op een concrete herstelinstructie vóór 14:00.',
-      issue: 'De banner moet binnen 1 uur hersteld worden voor eindoplevering.',
-      question: 'Welke taakinstructie is concreet en effectief (P2-K1-W3)?',
-      options: [
-        { text: '“De sfeer is goed, maar kijk zelf nog even naar de exportinstellingen en stuur straks maar door naar de klant.”', ok: false, fb: 'Gevolg: zonder concrete specs en jouw eindcheck blijft de kans op een nieuwe fout groot.', rec: 'Geef exacte specificaties, deadline en een gezamenlijk controlepunt mee.' },
-        { text: '“Sterke sfeer! Zet het canvas op 1080 × 1350 px in sRGB, geef het logo 64 px veilige marge en lever om 14:00 aan voor onze eindcheck.”', ok: true, fb: 'Heldere P2-aansturing: waarderend, concreet afgebakend met specs, tijdstip en kwaliteitscontrole.' },
-        { text: 'Het bestand stilletjes zelf opnieuw opmaken en de collega niet vertellen wat er mis was.', ok: false, fb: 'Gevolg: de collega werkt mogelijk door op een verkeerde versie en leert de normen niet kennen.', rec: 'Instrueer je collega duidelijk over de afgebakende hersteltaak.' }
+  // Twee volledige praktijkcasussen met andere eindmaten, afloop, masterresolutie en optievolgorde.
+  // Geen vooraf verklapte fouten in het dashboard en gokken / langste optie levert nooit een certificaat op!
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · A3-poster & IG 4:5',
+      briefPrint: 'Drukwerk: A3 (297×420 mm) · 3 mm afloop · ≥300 eff. ppi · CMYK PSO Coated v3 · PDF/X-4',
+      briefWeb: 'Online IG 4:5: 1080 × 1350 px · sRGB · JPG/WebP · veilige logo-marge ≥ 48 px',
+      rawBannerPx: '600 × 750 px',
+      rawBannerMode: 'CMYK',
+      rawBannerMargin: 0,
+      targetWebW: 1080,
+      targetWebH: 1350,
+      channelName: 'Instagram 4:5',
+      posterName: 'A3 (297×420 mm)',
+      posterMmW: 297,
+      rawPhotoPxW: 1050,
+      rawPhotoLabel: 'Huidige foto (1050×1485 px)',
+      masterPxW: 3600,
+      masterLabel: 'Masterbestand (3600×5080 px)',
+      targetBleedMm: 3,
+      clientMsg: 'Koffiebranderij Noordkade belt 2 uur voor de drukdeadline: “Maak de poster toch felpaars buiten onze huisstijl en stuur 100 extra flyers kosteloos mee.”',
+      // LET OP: Optie B is expres de LANGSTE optie én FOUT! Juiste optie staat op index 0 (A).
+      clientOpts: [
+        { text: 'Huisstijl behouden voor vrijdag, impact op tijd en kosten uitleggen en offerte voor extra oplage mailen.', ok: true, fb: 'Zakelijk en klantgericht: je bewaakt huisstijl, planning en budget en legt de afspraak schriftelijk vast.' },
+        { text: 'Direct gratis 100 extra flyers én een volledig felpaarse poster buiten de afgesproken huisstijl toezeggen, zodat de opdrachtgever vandaag zonder verdere uitleg over meerwerk of drukdeadline tevreden reageert.', ok: false, fb: 'Gevolg: ongedekte meerkosten, huisstijlbreuk en groot risico op te late levering.', rec: 'Leg de gevolgen voor huisstijl, planning en budget rustig uit en bied een realistisch alternatief.' },
+        { text: 'Kortaf weigeren zonder alternatief en het gesprek direct afronden vanwege tijdsdruk.', ok: false, fb: 'Gevolg: beschadigde klantrelatie en ontevreden opdrachtgever.', rec: 'Luister, leg gevolgen uit en kom met een haalbaar alternatief per mail.' }
       ]
     },
-    {
-      id: 'printer_alert',
-      shortLabel: 'Overleg NoordPrint',
-      sender: 'Drukkerij NoordPrint · Melding digitale proefdruk',
-      ticker: 'Ticket #NP-441 (NoordPrint): Detailfoto op A3-poster staat op 110 eff. ppi — drukorder gepauzeerd.',
-      issue: 'NoordPrint meldt: “Op de A3-poster staat één detailfoto op 110 effectieve ppi op eindformaat. Zonder herstel kunnen we niet drukken.”',
-      question: 'Hoe los je dit met drukkerij NoordPrint op?',
-      options: [
-        { text: 'De foto in de beeldbewerker op 300 ppi metadata zetten en dezelfde PDF/X-4 opnieuw insturen.', ok: false, fb: 'Gevolg: enkel metadata wijzigen geeft geen kwaliteitswinst; de effectieve ppi op A3 blijft 110 en NoordPrint keurt opnieuw af.', rec: 'Koppel het originele hoge-resolutie masterbestand (≥ 300 eff. ppi) en keur de nieuwe digitale proefdruk.' },
-        { text: 'Het originele masterbestand (≥ 300 eff. ppi in CMYK PSO Coated v3) koppelen, nieuwe PDF/X-4 aanleveren en herziene digitale proefdruk controleren.', ok: true, fb: 'Professioneel extern overleg: je herstelt de echte oorzaak en borgt de planning met een schone proefdruk.' },
-        { text: 'NoordPrint vragen de foto te negeren en meteen te drukken om vrijdag te halen.', ok: false, fb: 'Gevolg: zichtbaar onscherpe foto op de raamposter, ontevreden klant en dure herdruk.', rec: 'Vervang door het masterbestand met voldoende echte pixels.' }
-      ]
-    },
-    {
-      id: 'client_change',
-      shortLabel: 'Last-minute klantvraag',
-      sender: 'Telefoon: Koffiebranderij Noordkade (2 uur voor drukdeadline)',
-      ticker: 'Belnotitie Noordkade (14:00): Vraagt om felpaarse poster buiten huisstijl + 100 gratis extra flyers.',
-      issue: 'Klant vraagt: “Kunnen we de poster toch felpaars maken buiten onze huisstijl én 100 extra flyers gratis mee laten drukken?”',
-      question: 'Hoe handel je dit zakelijk en klantgericht af?',
-      options: [
-        { text: 'Direct toezeggen om de klant blij te houden, zonder drukkerij-deadline of meerkosten te bespreken.', ok: false, fb: 'Gevolg: financieel verlies voor Studio IJ-Oever, huisstijlbreuk en risico op te late levering.', rec: 'Leg gevolgen voor huisstijl, budget en planning uit en bevestig afspraken schriftelijk.' },
-        { text: 'Luisteren, rustig de gevolgen voor herkenbaarheid, levertijd en meerprijs uitleggen, huisstijl voor vrijdag behouden + offerte voor extra oplage bieden en per mail vastleggen.', ok: true, fb: 'Uitstekend klantcontact: open voor ideeën, vakinhoudelijk sterk onderbouwd en duidelijk vastgelegd.' },
-        { text: 'Kortaf aangeven dat last-minute vragen nooit mogelijk zijn en het gesprek beëindigen.', ok: false, fb: 'Gevolg: ontevreden opdrachtgever en schade aan de zakelijke relatie.', rec: 'Blijf klantgericht, leg consequenties uit en kom met een haalbaar alternatief.' }
-      ]
-    },
-    {
-      id: 'handover',
-      shortLabel: 'Oplevering & tevredenheid',
-      sender: 'Eindoplevering campagne Koffiebranderij Noordkade',
-      ticker: 'Opleverdossier compleet: PDF/X-4 (NoordPrint) + 4 IG-slides (1080×1350 sRGB) + rechtenlog gereed.',
-      issue: 'Herstelde Instagram-set (1080 × 1350 px sRGB), goedgekeurde digitale proefdruk & PDF/X-4 (NoordPrint) en het fictieve rechtenoverzicht zijn gereed.',
-      question: 'Hoe rond je de oplevering met de opdrachtgever af (P2-K1-W3)?',
-      options: [
-        { text: 'Alle bestanden zonder toelichting in één maplink sturen en het project direct sluiten.', ok: false, fb: 'Gevolg: onduidelijk welk bestand waarvoor is en je peilt niet of de klant tevreden is.', rec: 'Lever gestructureerd op met korte kanaaltoelichting, vraag akkoord en check actief de tevredenheid.' },
-        { text: 'Compleet opleverpakket met korte toelichting aanbieden (drukstatus + 4 web-slides + rechtenlog), formeel akkoord vastleggen en actief de klanttevredenheid navragen.', ok: true, fb: 'Compleet en vakvolwassen afgerond: opdracht aantoonbaar naar tevredenheid gerealiseerd en opgeleverd!' },
-        { text: 'Alleen de drukkerij informeren en pas na het evenement contact opnemen met de klant.', ok: false, fb: 'Gevolg: opdrachtgever blijft in onzekerheid over levertijd en social-bestanden.', rec: 'Houd de opdrachtgever actief op de hoogte tot en met akkoord en tevredenheidscheck.' }
+    B: {
+      id: 'B',
+      label: 'Casus B · A4-poster & Scherm 16:9',
+      briefPrint: 'Drukwerk: A4 (210×297 mm) · 5 mm afloop · ≥300 eff. ppi · CMYK PSO Coated v3 · PDF/X-4',
+      briefWeb: 'Online Scherm 16:9: 1920 × 1080 px · sRGB · JPG/WebP · veilige logo-marge ≥ 48 px',
+      rawBannerPx: '800 × 450 px',
+      rawBannerMode: 'CMYK',
+      rawBannerMargin: 0,
+      targetWebW: 1920,
+      targetWebH: 1080,
+      channelName: 'Winkelscherm 16:9',
+      posterName: 'A4 (210×297 mm)',
+      posterMmW: 210,
+      rawPhotoPxW: 1200,
+      rawPhotoLabel: 'Huidige foto (1200×1690 px)',
+      masterPxW: 2550,
+      masterLabel: 'Masterbestand (2550×3580 px)',
+      targetBleedMm: 5,
+      clientMsg: 'Koffiebranderij Noordkade belt kort voor oplevering: “Zet er snel een onbekende blogfoto op zonder licentie en verdubbel de oplage zonder meerprijs.”',
+      // LET OP: Optie A is expres de LANGSTE optie én FOUT! Juiste optie staat op index 2 (C).
+      clientOpts: [
+        { text: 'De onbekende blogfoto direct zonder licentiebewijs op de poster plaatsen en de dubbele oplage kosteloos meedrukken, zodat het project vandaag zonder overleg over auteursrecht of extra drukkosten kan sluiten.', ok: false, fb: 'Gevolg: auteursrechtrisico met mogelijke claim én financieel verlies voor de studio.', rec: 'Bescherm de opdrachtgever tegen rechteninbreuk en bespreek meerkosten vooraf schriftelijk.' },
+        { text: 'Het hele project zonder overleg annuleren omdat de opdrachtgever nieuwe wensen heeft.', ok: false, fb: 'Gevolg: de opdracht wordt niet opgeleverd en het vertrouwen is weg.', rec: 'Adviseer zakelijk over een rechtmatig alternatief en geef een heldere prijsopgave.' },
+        { text: 'Auteursrechtrisico uitleggen, eigen gelicentieerde foto behouden en een aparte offerte voor extra oplage mailen.', ok: true, fb: 'Sterk P2-overleg: je voorkomt rechteninbreuk, blijft klantgericht en bevestigt afspraken schriftelijk.' }
       ]
     }
+  };
+
+  const DOSSIERS = [
+    { id: 'inspect', shortLabel: 'Banner inspecteren' },
+    { id: 'repair_web', shortLabel: 'Bestand & maat herstellen' },
+    { id: 'repair_print', shortLabel: 'Drukexport klaarzetten' },
+    { id: 'client', shortLabel: 'Klantverzoek afhandelen' },
+    { id: 'handover', shortLabel: 'Opleverpakket afronden' }
   ];
 
-  const BANNER_MARKS = [
-    { id: 'logo_cut', label: 'Logo tegen snijrand (geen marge)', isDefect: true },
-    { id: 'low_px', label: 'Te lage webpixelmaat (600 × 750 px)', isDefect: true },
-    { id: 'cmyk_web', label: 'Verkeerde kleurruimte (CMYK op web)', isDefect: true },
-    { id: 'brown_ok', label: 'Koffiebruine huisstijlkleur (#3B2314)', isDefect: false }
+  // 5 neutrale items van vergelijkbare lengte (gemixte volgorde): 3 echte fouten + 2 kloppende punten
+  const INSPECT_ITEMS = [
+    { id: 'brand_ink', label: 'Huisstijlkleur #3B2314 toegepast', isDefect: false },
+    { id: 'logo_margin', label: 'Logo staat op 0 px tegen de rand', isDefect: true },
+    { id: 'wrong_px', label: 'Pixelmaat wijkt af van kanaalnorm', isDefect: true },
+    { id: 'event_text', label: 'Datum en locatie kloppen op beeld', isDefect: false },
+    { id: 'wrong_mode', label: 'Kleurruimte staat nog op CMYK', isDefect: true }
   ];
 
   G.registerExercise({
@@ -1724,27 +1900,49 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     pdfPage: 'KD p. 15–16',
     totalSteps: 5,
     hasScoreHud: true,
-    menuDesc: 'Afsluitende praktijkopdracht (grens ≥ 80%): wijs fouten aan op de collega-banner, stuur concreet aan, los drukkerij- en klantvragen op en print je oefencertificaat.',
-    context: 'Opleverdag bij Studio IJ-Oever! Elk dossier telt voor 20% (direct goed = 20%, na 1 fout hersteld = 10%, 2+ fouten = 0%). Behaal minimaal 80% voor je printbare oefencertificaat.',
+    menuDesc: 'Afsluitende praktijkopdracht (grens ≥ 80%): inspecteer een neutrale banner, herstel zelf bestand en maat, zet de drukexport klaar, handel een klantverzoek af en print het certificaat.',
+    context: 'Eindoplevering bij Studio IJ-Oever! Voer alle 5 praktijkhandelingen zelf uit (elk 20%: direct goed = 20%, na 1 fout hersteld = 10%, 2+ fouten = 0%). Minimaal 80% geeft recht op het printbare oefencertificaat.',
     glossary: [
-      { term: 'Kwaliteitscontrole werk van anderen', def: 'Als Allround mediamaker (P2) controleer je bestanden van collega’s op specs en huisstijl vóór oplevering.' },
-      { term: 'Lichte aansturing', def: 'Heldere, respectvolle instructie voor een afgebakende taak met specs, deadline en controlepunt.' },
-      { term: '5 × 20% scoreblokjes', def: 'Direct goed = 20%, 1× fout + herstel = 10%, 2+ fouten = 0%. Totaal ≥ 80% ontgrendelt het oefencertificaat.' },
-      { term: 'Oefencertificaat Canvas', def: 'Print of sla op als PDF met je naam en ongewijzigd collegelogo voor formatieve inlevering in Canvas.' }
+      { term: 'Kwaliteitscontrole werk van anderen', def: 'Als Allround mediamaker (P2) controleer je aangeleverde bestanden zelfstandig aan de hand van de opdrachtnormen.' },
+      { term: 'Effectieve ppi bij export', def: 'Pixels ÷ (eindformaat in mm ÷ 25,4). Metadata op 300 ppi zetten voegt geen echte pixels toe.' },
+      { term: 'PDF/X-4 met offset', def: 'Drukwerk-PDF met ingesloten fonts, CMYK-profiel (PSO Coated v3), vereiste afloop en snijtekens buiten de afloop.' },
+      { term: '80%-certificaatgrens', def: 'Score ≥ 80% over de 5 praktijkhandelingen ontgrendelt het printbare MBO College Noord oefencertificaat.' }
     ],
     mount: function (bodyEl, rootEl) {
       const state = {
+        caseId: 'A',
         stepIdx: 0,
         solved: {},
         wrongCount: {},
         points: {},
         errors: 0,
-        selectedMarks: {},
-        selectedOpt: null,
+        showHint: false,
+        // Dossier 1: inspectie
+        pickedDefects: {},
+        // Dossier 2: zelf bestand herstellen & maat invoeren
+        webW: '',
+        webH: '',
+        logoMargin: '0',
+        webColor: 'cmyk',
+        webFmt: 'tiff',
+        // Dossier 3: drukbestand herstellen & export klaarzetten
+        photoSrc: 'raw', // 'raw' | 'meta300' | 'master'
+        bleedMm: '0',
+        pdfStd: 'webpdf',
+        pdfProf: 'srgb_off',
+        // Dossier 4: klantverzoek
+        clientChoice: null,
+        // Dossier 5: opleverpakket
+        pkgPrint: 'indd',
+        pkgWeb: 'tiff',
+        pkgRights: 'none',
+        pkgClient: 'silent',
+        // Certificaat
         studentName: '',
         nameError: false
       };
 
+      function curCase() { return CASES[state.caseId]; }
       function solvedCount() { return Object.keys(state.solved).length; }
       function earnedScore() {
         return DOSSIERS.reduce(function (sum, d) { return sum + (state.points[d.id] || 0); }, 0);
@@ -1754,69 +1952,95 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         return -1;
       }
 
-      // Persistente dashboard-SVG met vloeiende overgangen & actieve dossier-strook!
+      function calcPrintEffPpi() {
+        const c = curCase();
+        const pxW = state.photoSrc === 'master' ? c.masterPxW : c.rawPhotoPxW;
+        return Math.round(pxW / (c.posterMmW / 25.4));
+      }
+
+      function switchCase(newId) {
+        if (state.caseId === newId) return;
+        state.caseId = newId;
+        state.stepIdx = 0;
+        state.solved = {};
+        state.wrongCount = {};
+        state.points = {};
+        state.errors = 0;
+        state.showHint = false;
+        state.pickedDefects = {};
+        state.webW = '';
+        state.webH = '';
+        state.logoMargin = '0';
+        state.webColor = 'cmyk';
+        state.webFmt = 'tiff';
+        state.photoSrc = 'raw';
+        state.bleedMm = '0';
+        state.pdfStd = 'webpdf';
+        state.pdfProf = 'srgb_off';
+        state.clientChoice = null;
+        state.pkgPrint = 'indd';
+        state.pkgWeb = 'tiff';
+        state.pkgRights = 'none';
+        state.pkgClient = 'silent';
+        state.nameError = false;
+        renderRightOnly();
+      }
+
+      // Persistente, NEUTRALE werkplek-SVG: verklapt GEEN fouten vooraf via rood/oranje of uitroeptekens!
       function buildDashboardShell() {
         const blocks = DOSSIERS.map(function (_, i) {
           const x = 28 + i * 109;
           return (
-            '<rect id="e6-sb-' + i + '" class="svg-anim" x="' + x + '" y="326" width="102" height="24" rx="6" fill="#E2E8F0"/>' +
-            '<text id="e6-st-' + i + '" x="' + (x + 51) + '" y="342" text-anchor="middle" fill="#586575" font-size="10.5" font-weight="800">Stap ' + (i + 1) + '</text>'
+            '<rect id="e6-sb-' + i + '" class="svg-anim" x="' + x + '" y="328" width="102" height="24" rx="6" fill="#E2E8F0"/>' +
+            '<text id="e6-st-' + i + '" x="' + (x + 51) + '" y="344" text-anchor="middle" fill="#586575" font-size="10.5" font-weight="800">Stap ' + (i + 1) + '</text>'
           );
         }).join('');
 
         return (
-          '<svg id="ex6-svg" viewBox="0 0 600 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opleverdashboard Studio IJ-Oever met interactieve collega-banner, actief dossier en 5x20 procent scoreblokjes">' +
+          '<svg id="ex6-svg" viewBox="0 0 600 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neutraal opleverdashboard Studio IJ-Oever met bestandseigenschappen en 5x20 procent scoreblokjes">' +
             '<rect width="600" height="374" fill="#E9EEF4"/>' +
             '<rect x="14" y="12" width="572" height="350" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>' +
             '<rect x="14" y="12" width="572" height="36" rx="12" fill="#36404D"/><rect x="14" y="34" width="572" height="14" fill="#36404D"/>' +
-            '<text x="28" y="35" fill="#FFFFFF" font-size="12.5" font-weight="700">Studio IJ-Oever · Eindcontrole &amp; Opleverdashboard</text>' +
-            '<text id="e6-top-score" x="572" y="35" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="800">Behaald: 0% (norm ≥ 80%)</text>' +
-            /* Linksboven: Collega-banner */
-            '<rect id="e6-c1-box" class="svg-anim" x="28" y="60" width="212" height="184" rx="10" fill="#F8FAFC" stroke="#C2410C" stroke-width="2"/>' +
-            '<text id="e6-c1-hdr" x="40" y="79" fill="#36404D" font-size="11" font-weight="800">Banner collega (klik op fouten)</text>' +
-            '<rect x="44" y="88" width="180" height="130" rx="6" fill="#FAF4EC" stroke="#94A3B8"/>' +
-            '<g class="svg-hotspot" data-banner-mark="logo_cut" tabindex="0" role="button" aria-label="Fout 1: Logo tegen rand">' +
-              '<rect id="e6-logo-r" class="svg-anim" x="44" y="88" width="102" height="22" rx="3" fill="#3B2314" stroke="none" stroke-width="2.5"/>' +
-              '<text id="e6-logo-t" x="95" y="102" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">NOORDKADE</text>' +
-            '</g>' +
-            '<circle cx="134" cy="144" r="23" fill="#C85A32"/>' +
-            '<path d="M122 136 H146 V147 C146 153 141 157 134 157 C127 157 122 153 122 147 Z" fill="#FAF4EC"/>' +
-            '<g class="svg-hotspot" data-banner-mark="low_px" tabindex="0" role="button" aria-label="Fout 2: 600 bij 750 pixels">' +
-              '<rect id="e6-px-r" class="svg-anim" x="52" y="176" width="84" height="22" rx="5" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.8"/>' +
-              '<text id="e6-px-t" x="94" y="190" text-anchor="middle" fill="#9A3412" font-size="9" font-weight="800">600×750 px</text>' +
-            '</g>' +
-            '<g class="svg-hotspot" data-banner-mark="cmyk_web" tabindex="0" role="button" aria-label="Fout 3: CMYK op web">' +
-              '<rect id="e6-cm-r" class="svg-anim" x="142" y="176" width="74" height="22" rx="5" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.8"/>' +
-              '<text id="e6-cm-t" x="179" y="190" text-anchor="middle" fill="#9A3412" font-size="9" font-weight="800">CMYK (!)</text>' +
-            '</g>' +
-            '<text id="e6-c1-sub" x="134" y="234" text-anchor="middle" fill="#9A3412" font-size="10" font-weight="700">Inspecteer + stuur P1 aan</text>' +
-            /* Midden: NoordPrint */
-            '<g class="svg-hotspot" data-step-jump="2">' +
-              '<rect id="e6-c2-box" class="svg-anim" x="252" y="60" width="156" height="184" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>' +
-              '<text x="264" y="81" fill="#36404D" font-size="11.5" font-weight="800">NoordPrint</text>' +
-              '<text x="264" y="104" fill="#586575" font-size="10">Digitale proefdruk:</text>' +
-              '<text id="e6-c2-ppi" x="264" y="126" fill="#9A3412" font-size="12" font-weight="800">! 110 eff. ppi</text>' +
-              '<text x="264" y="149" fill="#586575" font-size="9.5">PDF/X-4 · 3 mm afloop</text>' +
-              '<text x="264" y="165" fill="#586575" font-size="9.5">CMYK PSO Coated v3</text>' +
-              '<rect id="e6-c2-btn" class="svg-anim" x="264" y="200" width="132" height="28" rx="6" fill="#C2410C"/>' +
-              '<text id="e6-c2-bt" x="330" y="218" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Wacht op herstel</text>' +
-            '</g>' +
-            /* Rechts: Klant Noordkade */
-            '<g class="svg-hotspot" data-step-jump="3">' +
-              '<rect id="e6-c3-box" class="svg-anim" x="420" y="60" width="152" height="184" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
-              '<text x="432" y="81" fill="#36404D" font-size="11.5" font-weight="800">Klant: Noordkade</text>' +
-              '<text x="432" y="104" fill="#586575" font-size="10">Last-minute vraag:</text>' +
-              '<text id="e6-c3-cl" x="432" y="124" fill="#B45309" font-size="10.5" font-weight="700">! Paars + gratis?</text>' +
-              '<text x="432" y="152" fill="#586575" font-size="10">Eindoplevering:</text>' +
-              '<text id="e6-c3-ha" x="432" y="172" fill="#586575" font-size="10.5" font-weight="700">○ Open</text>' +
-              '<rect id="e6-c3-btn" class="svg-anim" x="432" y="200" width="128" height="28" rx="6" fill="#36404D"/>' +
-              '<text id="e6-c3-bt" x="496" y="218" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Open punten</text>' +
-            '</g>' +
-            /* Dynamische actieve dossier-strook */
-            '<rect id="e6-tick-bg" class="svg-anim" x="28" y="256" width="544" height="36" rx="8" fill="#F0F9FF" stroke="#7DD3FC"/>' +
-            '<text id="e6-tick-t" x="40" y="278" fill="#0C4A6E" font-size="10.5" font-weight="700"></text>' +
-            /* Onderbalk: 5 × 20% scoreblokjes */
-            '<text id="e6-score-hdr" x="28" y="314" fill="#36404D" font-size="11" font-weight="800">Scoreblokjes (5 × 20% · minimaal 80% voor oefencertificaat): 0 / 100%</text>' +
+            '<text id="e6-hdr" x="28" y="35" fill="#FFFFFF" font-size="12" font-weight="700">Studio IJ-Oever · Eindcontrole</text>' +
+            '<text id="e6-top-score" x="572" y="35" text-anchor="end" fill="#E2E8F0" font-size="11.5" font-weight="800">Score: 0% (norm ≥ 80%)</text>' +
+            /* Linksboven: Collega-bestand (neutraal weergegeven, live aanpasbaar!) */
+            '<rect id="e6-c1-box" class="svg-anim" x="28" y="60" width="212" height="186" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>' +
+            '<text id="e6-c1-hdr" x="40" y="79" fill="#36404D" font-size="10.8" font-weight="800">Collega-bestand: banner_v1</text>' +
+            '<rect id="e6-ban-bg" class="svg-anim" x="44" y="88" width="180" height="128" rx="6" fill="#EDE7DF" stroke="#94A3B8"/>' +
+            '<rect id="e6-logo-r" class="svg-anim" x="44" y="88" width="96" height="20" rx="3" fill="#3B2314"/>' +
+            '<text id="e6-logo-t" x="92" y="101" text-anchor="middle" fill="#FFFFFF" font-size="8.2" font-weight="700">NOORDKADE</text>' +
+            '<circle id="e6-cup-bg" class="svg-anim" cx="134" cy="142" r="22" fill="#8C6D62"/>' +
+            '<path d="M123 135 H145 V145 C145 151 140 155 134 155 C128 155 123 151 123 145 Z" fill="#FAF4EC"/>' +
+            '<rect x="52" y="176" width="82" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text id="e6-px-t" x="93" y="189" text-anchor="middle" fill="#36404D" font-size="8.8" font-weight="700">600 × 750 px</text>' +
+            '<rect x="140" y="176" width="76" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text id="e6-cm-t" x="178" y="189" text-anchor="middle" fill="#36404D" font-size="8.8" font-weight="700">CMYK · 0 px</text>' +
+            '<text id="e6-c1-sub" x="134" y="234" text-anchor="middle" fill="#586575" font-size="9.5" font-weight="700">Status: aangeleverd door P1</text>' +
+            /* Midden: Drukwerk NoordPrint (neutrale raw specs, live bijgesteld!) */
+            '<rect id="e6-c2-box" class="svg-anim" x="252" y="60" width="160" height="186" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>' +
+            '<text x="264" y="79" fill="#36404D" font-size="10.8" font-weight="800">Drukwerk · NoordPrint</text>' +
+            '<text id="e6-c2-form" x="264" y="102" fill="#586575" font-size="9.5">Formaat: A3 (297×420)</text>' +
+            '<text id="e6-c2-ppi" x="264" y="122" fill="#36404D" font-size="10.5" font-weight="800">Eff. ppi: 90 ppi</text>' +
+            '<text id="e6-c2-bl" x="264" y="142" fill="#586575" font-size="9.5">Afloop: 0 mm</text>' +
+            '<text id="e6-c2-std" x="264" y="160" fill="#586575" font-size="9.5">Preset: Web-PDF</text>' +
+            '<text id="e6-c2-pr" x="264" y="178" fill="#586575" font-size="9.5">Profiel: sRGB · uit</text>' +
+            '<rect id="e6-c2-btn" class="svg-anim" x="264" y="202" width="136" height="28" rx="6" fill="#475569"/>' +
+            '<text id="e6-c2-bt" x="332" y="220" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="700">Export nog open</text>' +
+            /* Rechts: Klant & Oplevering (neutraal) */
+            '<rect id="e6-c3-box" class="svg-anim" x="424" y="60" width="148" height="186" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>' +
+            '<text x="436" y="79" fill="#36404D" font-size="10.8" font-weight="800">Klant &amp; Oplevering</text>' +
+            '<text x="436" y="102" fill="#586575" font-size="9.5">Klantbericht 14:00:</text>' +
+            '<text id="e6-c3-cl" x="436" y="120" fill="#36404D" font-size="10" font-weight="700">Openstaand verzoek</text>' +
+            '<text x="436" y="148" fill="#586575" font-size="9.5">Opleverpakket:</text>' +
+            '<text id="e6-c3-ha" x="436" y="166" fill="#36404D" font-size="10" font-weight="700">Nog samenstellen</text>' +
+            '<rect id="e6-c3-btn" class="svg-anim" x="436" y="202" width="124" height="28" rx="6" fill="#475569"/>' +
+            '<text id="e6-c3-bt" x="498" y="220" text-anchor="middle" fill="#FFFFFF" font-size="9.8" font-weight="700">In behandeling</text>' +
+            /* Normenkader-strook (alleen opdrachtkader in 2 regels, geen antwoorden!) */
+            '<rect x="28" y="254" width="544" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>' +
+            '<text id="e6-brief-1" x="40" y="271" fill="#36404D" font-size="9.8" font-weight="700"></text>' +
+            '<text id="e6-brief-2" x="40" y="287" fill="#586575" font-size="9.6" font-weight="600"></text>' +
+            /* Scoreblokjes */
+            '<text id="e6-score-hdr" x="28" y="316" fill="#36404D" font-size="11" font-weight="800">Scoreblokjes (5 × 20% · grens certificaat ≥ 80%): 0 / 100%</text>' +
             blocks +
           '</svg>'
         );
@@ -1825,76 +2049,69 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       function syncSVG() {
         const svg = bodyEl.querySelector('#ex6-svg');
         if (!svg) return;
+        const c = curCase();
         const earned = earnedScore();
-        const colOk = Boolean(state.solved.collega_inspect) && Boolean(state.solved.collega_steer);
-        const prOk = Boolean(state.solved.printer_alert);
-        const clOk = Boolean(state.solved.client_change);
-        const haOk = Boolean(state.solved.handover);
-        const markLogo = Boolean(state.selectedMarks.logo_cut) || Boolean(state.solved.collega_inspect);
-        const markPx = Boolean(state.selectedMarks.low_px) || Boolean(state.solved.collega_inspect);
-        const markCmyk = Boolean(state.selectedMarks.cmyk_web) || Boolean(state.solved.collega_inspect);
+        const webFixed = Boolean(state.solved.repair_web);
+        const printFixed = Boolean(state.solved.repair_print);
+        const clientDone = Boolean(state.solved.client);
+        const handDone = Boolean(state.solved.handover);
 
+        svg.querySelector('#e6-hdr').textContent = 'Studio IJ-Oever · ' + c.label;
         const topScore = svg.querySelector('#e6-top-score');
-        topScore.textContent = 'Behaald: ' + earned + '% (norm ≥ 80%)';
+        topScore.textContent = 'Score: ' + earned + '% (norm ≥ 80%)';
         topScore.setAttribute('fill', earned >= 80 ? '#86EFAC' : '#E2E8F0');
 
-        svg.querySelector('#e6-c1-box').setAttribute('stroke', colOk ? '#15803D' : state.stepIdx <= 1 ? '#0369A1' : '#C2410C');
-        svg.querySelector('#e6-c1-hdr').textContent = colOk ? 'Banner collega (hersteld ✓)' : 'Banner collega (klik op fouten)';
-        const lr = svg.querySelector('#e6-logo-r');
-        const lt = svg.querySelector('#e6-logo-t');
-        lr.setAttribute('x', colOk ? '56' : '44'); lr.setAttribute('y', colOk ? '98' : '88');
-        lr.setAttribute('stroke', markLogo && !colOk ? '#0369A1' : 'none');
-        lt.setAttribute('x', colOk ? '107' : '95'); lt.setAttribute('y', colOk ? '112' : '102');
-        lt.textContent = 'NOORDKADE' + (markLogo && !colOk ? ' ✓' : '');
-
-        const pxr = svg.querySelector('#e6-px-r'); const pxt = svg.querySelector('#e6-px-t');
-        pxr.setAttribute('fill', colOk ? '#ECFDF5' : markPx ? '#DBEAFE' : '#FFF7ED');
-        pxr.setAttribute('stroke', colOk ? '#15803D' : markPx ? '#0369A1' : '#C2410C');
-        pxt.textContent = colOk ? '1080×1350 ✓' : '600×750 px';
-        pxt.setAttribute('fill', colOk ? '#15803D' : '#9A3412');
-
-        const cmr = svg.querySelector('#e6-cm-r'); const cmt = svg.querySelector('#e6-cm-t');
-        cmr.setAttribute('fill', colOk ? '#ECFDF5' : markCmyk ? '#DBEAFE' : '#FFF7ED');
-        cmr.setAttribute('stroke', colOk ? '#15803D' : markCmyk ? '#0369A1' : '#C2410C');
-        cmt.textContent = colOk ? 'sRGB ✓' : 'CMYK (!)';
-        cmt.setAttribute('fill', colOk ? '#15803D' : '#9A3412');
-
+        // Live banner weergave o.b.v. student-invoer in Dossier 2
+        const mPx = Math.max(0, Math.min(120, Number(state.logoMargin) || 0));
+        const visualOffset = Math.round((mPx / 120) * 18);
+        const isSrgb = state.webColor === 'srgb';
+        svg.querySelector('#e6-c1-box').setAttribute('stroke', webFixed ? '#15803D' : state.stepIdx <= 1 ? '#0369A1' : '#94A3B8');
+        svg.querySelector('#e6-c1-hdr').textContent = webFixed ? 'Collega-bestand (hersteld ✓)' : 'Collega-bestand: banner_v1';
+        svg.querySelector('#e6-ban-bg').setAttribute('fill', isSrgb ? '#FAF4EC' : '#EDE7DF');
+        svg.querySelector('#e6-cup-bg').setAttribute('fill', isSrgb ? '#C85A32' : '#8C6D62');
+        svg.querySelector('#e6-logo-r').setAttribute('x', String(44 + visualOffset));
+        svg.querySelector('#e6-logo-r').setAttribute('y', String(88 + visualOffset));
+        svg.querySelector('#e6-logo-t').setAttribute('x', String(92 + visualOffset));
+        svg.querySelector('#e6-logo-t').setAttribute('y', String(101 + visualOffset));
+        const dispPx = (state.webW || c.rawBannerPx.split(' × ')[0]) + ' × ' + (state.webH || c.rawBannerPx.split(' × ')[1].replace(' px', '')) + ' px';
+        svg.querySelector('#e6-px-t').textContent = state.stepIdx === 0 && !state.webW ? c.rawBannerPx : dispPx;
+        svg.querySelector('#e6-cm-t').textContent = (isSrgb ? 'sRGB' : state.webColor === 'gray' ? 'Grijs' : 'CMYK') + ' · ' + mPx + ' px';
         const c1s = svg.querySelector('#e6-c1-sub');
-        c1s.textContent = colOk ? '✓ Hersteld & gecontroleerd' : 'Inspecteer + stuur P1 aan';
-        c1s.setAttribute('fill', colOk ? '#15803D' : '#9A3412');
+        c1s.textContent = webFixed ? '✓ Bestand & maat hersteld' : state.solved.inspect ? 'Inspectie klaar → herstel nu' : 'Status: aangeleverd door P1';
+        c1s.setAttribute('fill', webFixed ? '#15803D' : '#586575');
 
-        const c2 = svg.querySelector('#e6-c2-box');
-        c2.setAttribute('fill', prOk ? '#ECFDF5' : '#FFF7ED');
-        c2.setAttribute('stroke', prOk ? '#15803D' : state.stepIdx === 2 ? '#0369A1' : '#C2410C');
-        const c2p = svg.querySelector('#e6-c2-ppi');
-        c2p.textContent = prOk ? '✓ 308 eff. ppi' : '! 110 eff. ppi';
-        c2p.setAttribute('fill', prOk ? '#15803D' : '#9A3412');
-        svg.querySelector('#e6-c2-btn').setAttribute('fill', prOk ? '#15803D' : '#C2410C');
-        svg.querySelector('#e6-c2-bt').textContent = prOk ? 'Drukorder vrij' : 'Wacht op herstel';
+        // Live drukwerk-export weergave o.b.v. student-invoer in Dossier 3
+        const effPpi = calcPrintEffPpi();
+        svg.querySelector('#e6-c2-box').setAttribute('stroke', printFixed ? '#15803D' : state.stepIdx === 2 ? '#0369A1' : '#94A3B8');
+        svg.querySelector('#e6-c2-box').setAttribute('fill', printFixed ? '#ECFDF5' : '#F8FAFC');
+        svg.querySelector('#e6-c2-form').textContent = 'Formaat: ' + c.posterName;
+        svg.querySelector('#e6-c2-ppi').textContent = 'Eff. ppi: ' + effPpi + ' ppi';
+        svg.querySelector('#e6-c2-bl').textContent = 'Afloop: ' + (state.bleedMm !== '' ? state.bleedMm : '0') + ' mm';
+        svg.querySelector('#e6-c2-std').textContent = 'Preset: ' + (state.pdfStd === 'pdfx4' ? 'PDF/X-4' : state.pdfStd === 'png' ? 'Losse PNG' : 'Web-PDF');
+        svg.querySelector('#e6-c2-pr').textContent = 'Profiel: ' + (state.pdfProf === 'pso_off' ? 'PSO v3 + offset' : state.pdfProf === 'pso_0' ? 'PSO v3 · 0 mm' : 'sRGB · uit');
+        svg.querySelector('#e6-c2-btn').setAttribute('fill', printFixed ? '#15803D' : '#475569');
+        svg.querySelector('#e6-c2-bt').textContent = printFixed ? 'Drukexport gereed ✓' : 'Export nog open';
 
-        const c3 = svg.querySelector('#e6-c3-box');
-        c3.setAttribute('fill', clOk && haOk ? '#ECFDF5' : clOk ? '#F0F9FF' : '#FFFBEB');
-        c3.setAttribute('stroke', clOk && haOk ? '#15803D' : state.stepIdx >= 3 ? '#0369A1' : '#D97706');
-        const c3c = svg.querySelector('#e6-c3-cl');
-        c3c.textContent = clOk ? '✓ Afgestemd' : '! Paars + gratis?';
-        c3c.setAttribute('fill', clOk ? '#15803D' : '#B45309');
-        const c3h = svg.querySelector('#e6-c3-ha');
-        c3h.textContent = haOk ? '✓ Tevreden' : '○ Open';
-        c3h.setAttribute('fill', haOk ? '#15803D' : '#586575');
-        svg.querySelector('#e6-c3-btn').setAttribute('fill', haOk ? '#15803D' : '#36404D');
-        svg.querySelector('#e6-c3-bt').textContent = haOk ? 'Oplevering klaar' : 'Open punten';
+        // Klant & Oplevering
+        svg.querySelector('#e6-c3-box').setAttribute('stroke', clientDone && handDone ? '#15803D' : state.stepIdx >= 3 ? '#0369A1' : '#94A3B8');
+        svg.querySelector('#e6-c3-box').setAttribute('fill', clientDone && handDone ? '#ECFDF5' : '#F8FAFC');
+        svg.querySelector('#e6-c3-cl').textContent = clientDone ? '✓ Afgestemd per mail' : 'Openstaand verzoek';
+        svg.querySelector('#e6-c3-cl').setAttribute('fill', clientDone ? '#15803D' : '#36404D');
+        svg.querySelector('#e6-c3-ha').textContent = handDone ? '✓ Pakket opgeleverd' : 'Nog samenstellen';
+        svg.querySelector('#e6-c3-ha').setAttribute('fill', handDone ? '#15803D' : '#36404D');
+        svg.querySelector('#e6-c3-btn').setAttribute('fill', handDone ? '#15803D' : '#475569');
+        svg.querySelector('#e6-c3-bt').textContent = handDone ? 'Opgeleverd ✓' : 'In behandeling';
 
-        const cur = DOSSIERS[state.stepIdx];
-        svg.querySelector('#e6-tick-t').textContent = cur ? cur.ticker : '';
-        svg.querySelector('#e6-score-hdr').textContent = 'Scoreblokjes (5 × 20% · minimaal 80% voor oefencertificaat): ' + earned + ' / 100%';
+        svg.querySelector('#e6-brief-1').textContent = c.briefPrint;
+        svg.querySelector('#e6-brief-2').textContent = c.briefWeb;
+        svg.querySelector('#e6-score-hdr').textContent = 'Scoreblokjes (5 × 20% · grens certificaat ≥ 80%): ' + earned + ' / 100%';
 
         DOSSIERS.forEach(function (d, i) {
           const isDone = Boolean(state.solved[d.id]);
           const pts = state.points[d.id] || 0;
           const fill = !isDone ? '#E2E8F0' : pts === 20 ? '#15803D' : pts === 10 ? '#D97706' : '#C2410C';
-          const b = svg.querySelector('#e6-sb-' + i);
+          svg.querySelector('#e6-sb-' + i).setAttribute('fill', fill);
           const t = svg.querySelector('#e6-st-' + i);
-          b.setAttribute('fill', fill);
           t.textContent = isDone ? pts + '/20%' : 'Stap ' + (i + 1);
           t.setAttribute('fill', isDone ? '#FFFFFF' : '#586575');
         });
@@ -1927,7 +2144,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
                 '<div class="cert-field"><span>Opdracht</span><strong>Oefening 6: Eindcontrole &amp; oplevering (P2-K1-W3)</strong></div>' +
                 '<div class="cert-field"><span>Resultaat</span><strong>' + score + '% (fouten: ' + state.errors + ', grens ≥ 80%)</strong></div>' +
                 '<div class="cert-field"><span>Datum</span><strong>' + G.esc(today) + '</strong></div>' +
-                '<div class="cert-field"><span>Casus</span><strong>Studio IJ-Oever · Koffiebranderij Noordkade</strong></div>' +
+                '<div class="cert-field"><span>Casus</span><strong>Studio IJ-Oever · ' + G.esc(curCase().label) + '</strong></div>' +
               '</div>' +
             '</div>' +
             '<div class="cert-footer">' +
@@ -1939,6 +2156,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       }
 
       function renderRightOnly(fb) {
+        const c = curCase();
         const done = solvedCount();
         const score = earnedScore();
         const allDone = done === DOSSIERS.length;
@@ -1948,52 +2166,142 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         G.updateHud(rootEl, done, DOSSIERS.length, state.errors, score + ' / 100%');
         syncSVG();
 
-        const cur = DOSSIERS[state.stepIdx];
-        const isSolved = Boolean(state.solved[cur.id]);
+        const sid = DOSSIERS[state.stepIdx].id;
+        const isSolved = Boolean(state.solved[sid]);
         const nextIdx = nextOpenStep();
         const stepper = G.renderStepper(DOSSIERS, state.stepIdx, function (d) {
           if (!state.solved[d.id]) return 'open';
           return (state.points[d.id] || 0) === 20 ? 'solved' : 'partial';
         });
+        const nextBtn = isSolved && nextIdx !== -1
+          ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende dossier →</button>'
+          : '';
 
-        let rightHtml = stepper + '<div class="spec-box"><h4>' + G.esc(cur.sender) + '</h4><p style="margin:0;">' + G.esc(cur.issue) + '</p></div>';
+        const hints = {
+          inspect: 'Vergelijk de eigenschappen van banner_v1 links met de norm onderaan: let op de logo-afstand tot de rand, de pixelmaat en de kleurruimte.',
+          repair_web: 'Voer de exacte webpixelmaten voor ' + c.channelName + ' in (' + c.targetWebW + ' × ' + c.targetWebH + ' px), zet de logo-marge op min. 48 px, kies sRGB en JPG/WebP.',
+          repair_print: 'Vervang de foto door het hoge-resolutie masterbestand (≥ 300 eff. ppi), vul de vereiste afloop (' + c.targetBleedMm + ' mm) in en exporteer als PDF/X-4 in CMYK PSO Coated v3 met snijtekens-offset.',
+          client: 'Kies geen voorstel dat rechten schendt, de huisstijl breekt of ongedekte meerkosten geeft — ook niet als een tekst lang of beleefd klinkt.',
+          handover: 'Kies per kanaal het definitieve gecontroleerde bestand, voeg het rechtenlog toe en controleer actief akkoord en klanttevredenheid.'
+        };
+        const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(hints[sid]) + '</div>' : '';
 
-        if (cur.kind === 'inspect') {
-          const chips = BANNER_MARKS.map(function (m) {
-            const on = Boolean(state.selectedMarks[m.id]);
-            const cls = 'choice-chip' + (isSolved && m.isDefect ? ' selected-ok' : on ? ' selected' : '');
-            return '<button type="button" class="' + cls + '" data-mark-btn="' + m.id + '" ' + (isSolved ? 'disabled' : '') + '>' + (on ? '✓ ' : '') + G.esc(m.label) + '</button>';
-          }).join('');
-          rightHtml +=
+        let html = stepper + hintHtml;
+
+        if (sid === 'inspect') {
+          html +=
+            '<div class="spec-box"><h4>Dossier 1 · Collega-banner inspecteren</h4><p style="margin:0;">Vergelijk <strong>banner_v1</strong> links met de opdrachtnorm onderaan. Selecteer precies de <strong>3 afwijkingen</strong> en laat kloppende punten uit.</p></div>' +
             '<div class="control-group">' +
-              '<div class="control-group-title">Geselecteerde fouten op collega-banner (kies exact de 3 echte fouten)</div>' +
-              '<div class="chip-row">' + chips + '</div>' +
+              '<div class="control-group-title">Eigenschappen beoordelen</div>' +
+              '<div class="chip-row">' +
+                INSPECT_ITEMS.map(function (it) {
+                  const on = Boolean(state.pickedDefects[it.id]);
+                  const cls = 'choice-chip' + (isSolved && it.isDefect ? ' selected-ok' : on ? ' selected' : '');
+                  return '<button type="button" class="' + cls + '" data-def="' + it.id + '" ' + (isSolved ? 'disabled' : '') + '>' + (on ? '✓ ' : '') + G.esc(it.label) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-inspect>Controleer inspectie</button>' : nextBtn) + '</div>' +
+            '<div data-feedback></div>';
+        } else if (sid === 'repair_web') {
+          html +=
+            '<div class="spec-box"><h4>Dossier 2 · Zelf het collega-bestand herstellen &amp; maat invoeren</h4><p style="margin:0;">Herstel <strong>banner_v1</strong> zelf voor <strong>' + G.esc(c.channelName) + '</strong>: voer breedte, hoogte en veilige logo-marge (48–120 px) in en kies kleurruimte + webformaat.</p></div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">Bestandsinstellingen (live zichtbaar links)</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item"><label for="ex6-w">Breedte (px)</label><input id="ex6-w" class="field-input" type="number" min="100" max="4000" placeholder="px" value="' + G.esc(state.webW) + '" ' + (isSolved ? 'disabled' : '') + '/></div>' +
+                '<div class="field-item"><label for="ex6-h">Hoogte (px)</label><input id="ex6-h" class="field-input" type="number" min="100" max="4000" placeholder="px" value="' + G.esc(state.webH) + '" ' + (isSolved ? 'disabled' : '') + '/></div>' +
+                '<div class="field-item"><label for="ex6-m">Logo-marge (px)</label><input id="ex6-m" class="field-input" type="number" min="0" max="200" placeholder="min. 48" value="' + G.esc(state.logoMargin) + '" ' + (isSolved ? 'disabled' : '') + '/></div>' +
+              '</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item"><label for="ex6-wc">Kleurruimte</label><select id="ex6-wc" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                  '<option value="cmyk"' + (state.webColor === 'cmyk' ? ' selected' : '') + '>CMYK</option>' +
+                  '<option value="srgb"' + (state.webColor === 'srgb' ? ' selected' : '') + '>sRGB</option>' +
+                  '<option value="gray"' + (state.webColor === 'gray' ? ' selected' : '') + '>Grijswaarden</option>' +
+                '</select></div>' +
+                '<div class="field-item"><label for="ex6-wf">Exportformaat</label><select id="ex6-wf" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                  '<option value="tiff"' + (state.webFmt === 'tiff' ? ' selected' : '') + '>TIFF (ongecomprimeerd)</option>' +
+                  '<option value="jpg"' + (state.webFmt === 'jpg' ? ' selected' : '') + '>JPG / WebP</option>' +
+                  '<option value="eps"' + (state.webFmt === 'eps' ? ' selected' : '') + '>EPS (vector)</option>' +
+                '</select></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-web-repair>Bestand herstellen</button>' : nextBtn) + '</div>' +
+            '<div data-feedback></div>';
+        } else if (sid === 'repair_print') {
+          html +=
+            '<div class="spec-box"><h4>Dossier 3 · Drukbestand herstellen &amp; export klaarzetten (NoordPrint)</h4><p style="margin:0;">Herstel de detailfoto voor <strong>' + G.esc(c.posterName) + '</strong> (≥ 300 eff. ppi), voer de vereiste afloop (mm) in en zet de druk-PDF klaar.</p></div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">1. Bronfoto koppelen (live eff. ppi links)</div>' +
+              '<div class="chip-row">' +
+                '<button type="button" class="choice-chip ' + (state.photoSrc === 'raw' ? 'selected' : '') + '" data-psrc="raw" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(c.rawPhotoLabel) + '</button>' +
+                '<button type="button" class="choice-chip ' + (state.photoSrc === 'meta300' ? 'selected' : '') + '" data-psrc="meta300" ' + (isSolved ? 'disabled' : '') + '>Metadata op 300 ppi zetten</button>' +
+                '<button type="button" class="choice-chip ' + (state.photoSrc === 'master' ? 'selected' : '') + '" data-psrc="master" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(c.masterLabel) + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">2. Afloop &amp; exportpreset NoordPrint</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item"><label for="ex6-bl">Afloop (mm)</label><input id="ex6-bl" class="field-input" type="number" min="0" max="20" value="' + G.esc(state.bleedMm) + '" ' + (isSolved ? 'disabled' : '') + '/></div>' +
+                '<div class="field-item"><label for="ex6-std">PDF-standaard</label><select id="ex6-std" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                  '<option value="webpdf"' + (state.pdfStd === 'webpdf' ? ' selected' : '') + '>Web-PDF (kleinst)</option>' +
+                  '<option value="pdfx4"' + (state.pdfStd === 'pdfx4' ? ' selected' : '') + '>PDF/X-4</option>' +
+                  '<option value="png"' + (state.pdfStd === 'png' ? ' selected' : '') + '>Losse PNG</option>' +
+                '</select></div>' +
+              '</div>' +
+              '<div class="field-item"><label for="ex6-prof">Kleurprofiel &amp; snijtekens</label><select id="ex6-prof" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                '<option value="srgb_off"' + (state.pdfProf === 'srgb_off' ? ' selected' : '') + '>sRGB · snijtekens uit</option>' +
+                '<option value="pso_0"' + (state.pdfProf === 'pso_0' ? ' selected' : '') + '>CMYK PSO Coated v3 · 0 mm offset</option>' +
+                '<option value="pso_off"' + (state.pdfProf === 'pso_off' ? ' selected' : '') + '>CMYK PSO Coated v3 · offset = afloop</option>' +
+              '</select></div>' +
+            '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-print-repair>Drukexport klaarzetten</button>' : nextBtn) + '</div>' +
+            '<div data-feedback></div>';
+        } else if (sid === 'client') {
+          const letters = ['A', 'B', 'C'];
+          html +=
+            '<div class="spec-box"><h4>Dossier 4 · Last-minute klantverzoek</h4><p style="margin:0;">' + G.esc(c.clientMsg) + '</p></div>' +
+            '<div class="option-list">' +
+              c.clientOpts.map(function (o, oi) {
+                const cls = 'option-btn' + (isSolved && o.ok ? ' is-correct' : state.clientChoice === oi ? ' is-selected' : '');
+                return '<button type="button" class="' + cls + '" data-copt="' + oi + '" ' + (isSolved ? 'disabled' : '') + '><span class="opt-letter">' + letters[oi] + '</span><span>' + G.esc(o.text) + '</span></button>';
+              }).join('') +
             '</div>' +
             '<div class="action-bar">' +
               (!isSolved
-                ? '<button type="button" class="btn btn-primary" data-check-inspect>Verstuur afkeuring</button>'
-                : (nextIdx !== -1 ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende dossier →</button>' : '')) +
+                ? '<button type="button" class="btn btn-primary" data-check-client ' + (state.clientChoice === null ? 'disabled' : '') + '>Bevestig reactie</button>' + (state.clientChoice === null ? '<span class="hint-inline">Kies eerst A, B of C</span>' : '')
+                : nextBtn) +
             '</div>' +
             '<div data-feedback></div>';
         } else {
-          const letters = ['A', 'B', 'C'];
-          const opts = cur.options.map(function (o, oi) {
-            const cls = 'option-btn' + (isSolved && o.ok ? ' is-correct' : state.selectedOpt === oi ? ' is-selected' : '');
-            return '<button type="button" class="' + cls + '" data-opt="' + oi + '" ' + (isSolved ? 'disabled' : '') + '><span class="opt-letter">' + letters[oi] + '</span><span>' + G.esc(o.text) + '</span></button>';
-          }).join('');
-          rightHtml +=
-            '<p style="margin:0 0 8px; font-weight:700; font-size:0.93rem;">' + G.esc(cur.question) + '</p>' +
-            '<div class="option-list">' + opts + '</div>' +
-            '<div class="action-bar">' +
-              (!isSolved
-                ? '<button type="button" class="btn btn-primary" data-submit-opt ' + (state.selectedOpt === null ? 'disabled' : '') + '>Bevestig beslissing</button>' + (state.selectedOpt === null ? '<span class="hint-inline">Kies eerst A, B of C</span>' : '')
-                : (nextIdx !== -1 ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende dossier →</button>' : '')) +
-            '</div>' +
+          html +=
+            '<div class="spec-box"><h4>Dossier 5 · Definitieve export &amp; opleverpakket</h4><p style="margin:0;">Zet per onderdeel de definitieve opleverkeuze klaar voordat je de opdracht afsluit met Koffiebranderij Noordkade.</p></div>' +
+            '<div class="sort-row"><label class="sort-file" for="pkg-print">Drukbestand NoordPrint</label><select class="sort-select" id="pkg-print" ' + (isSolved ? 'disabled' : '') + '>' +
+              '<option value="indd"' + (state.pkgPrint === 'indd' ? ' selected' : '') + '>Open werkbestand (.indd)</option>' +
+              '<option value="pdfx4_ok"' + (state.pkgPrint === 'pdfx4_ok' ? ' selected' : '') + '>PDF/X-4 + akkoord proefdruk</option>' +
+              '<option value="jpg"' + (state.pkgPrint === 'jpg' ? ' selected' : '') + '>sRGB JPG zonder afloop</option>' +
+            '</select></div>' +
+            '<div class="sort-row"><label class="sort-file" for="pkg-web">Online banner (' + G.esc(c.channelName) + ')</label><select class="sort-select" id="pkg-web" ' + (isSolved ? 'disabled' : '') + '>' +
+              '<option value="tiff"' + (state.pkgWeb === 'tiff' ? ' selected' : '') + '>CMYK TIFF (78 MB)</option>' +
+              '<option value="srgb_ok"' + (state.pkgWeb === 'srgb_ok' ? ' selected' : '') + '>Herstelde sRGB JPG/WebP</option>' +
+              '<option value="pdf_marks"' + (state.pkgWeb === 'pdf_marks' ? ' selected' : '') + '>Druk-PDF met snijtekens</option>' +
+            '</select></div>' +
+            '<div class="sort-row"><label class="sort-file" for="pkg-rights">Rechten &amp; AVG-log</label><select class="sort-select" id="pkg-rights" ' + (isSolved ? 'disabled' : '') + '>' +
+              '<option value="none"' + (state.pkgRights === 'none' ? ' selected' : '') + '>Niet meesturen/archiveren</option>' +
+              '<option value="ok"' + (state.pkgRights === 'ok' ? ' selected' : '') + '>Licentie + quitclaim bijgevoegd</option>' +
+              '<option value="mail"' + (state.pkgRights === 'mail' ? ' selected' : '') + '>Alleen losse chatregel</option>' +
+            '</select></div>' +
+            '<div class="sort-row"><label class="sort-file" for="pkg-client">Klantafronding</label><select class="sort-select" id="pkg-client" ' + (isSolved ? 'disabled' : '') + '>' +
+              '<option value="silent"' + (state.pkgClient === 'silent' ? ' selected' : '') + '>Link sturen en sluiten</option>' +
+              '<option value="ok"' + (state.pkgClient === 'ok' ? ' selected' : '') + '>Akkoord + tevredenheid checken</option>' +
+              '<option value="later"' + (state.pkgClient === 'later' ? ' selected' : '') + '>Pas na event informeren</option>' +
+            '</select></div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-handover>Oplevering afronden</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         }
 
         const rp = bodyEl.querySelector('[data-right-pane]');
-        rp.innerHTML = rightHtml;
+        rp.innerHTML = html;
         if (fb) G.renderFeedback(rp.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
 
         const endSlot = bodyEl.querySelector('[data-end-slot]');
@@ -2002,14 +2310,14 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
             endSlot.innerHTML =
               '<div class="summary-banner anim-ok" role="status">' +
                 '<h3>✓ Praktijkopdracht behaald met ' + score + '% (grens ≥ 80%)</h3>' +
-                '<p style="margin:0;">Vul je naam in op het oefencertificaat hieronder en kies <strong>Printen / Opslaan als PDF</strong> voor inlevering in Canvas.</p>' +
+                '<p style="margin:0;">Alle beroepshandelingen (inspectie, bestandsherstel, drukexport, klantoverleg en opleverpakket) zijn aantoonbaar uitgevoerd. Vul je naam in en kies <strong>Printen / Opslaan als PDF</strong>.</p>' +
               '</div>' +
               renderCertificate(score);
           } else {
             endSlot.innerHTML =
               '<div class="summary-banner fail anim-err" role="status">' +
                 '<h3>! Nog niet behaald — Eindscore ' + score + '% (minimaal 80% vereist)</h3>' +
-                '<p style="margin:0;">Je hebt de 5 dossiers afgerond met ' + state.errors + ' fout(en), waardoor de score onder 80% uitkomt. Gebruik de feedback en probeer opnieuw voor het oefencertificaat.</p>' +
+                '<p style="margin:0;">Je score ligt onder de 80%-grens (fouten: ' + state.errors + '). Zonder de juiste beroepshandelingen wordt geen oefencertificaat afgegeven. Probeer het opnieuw.</p>' +
                 '<div class="summary-actions">' +
                   '<button type="button" class="btn btn-primary" data-retry-exam>Opnieuw proberen</button>' +
                   (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
@@ -2020,6 +2328,16 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
           endSlot.innerHTML = '';
         }
 
+        bodyEl.querySelectorAll('[data-case-btn]').forEach(function (b) {
+          const active = b.getAttribute('data-case-btn') === state.caseId;
+          b.className = 'btn btn-sm ' + (active ? 'btn-tool-active' : 'btn-secondary');
+        });
+        const hb = bodyEl.querySelector('[data-toggle-hint]');
+        if (hb) {
+          hb.textContent = state.showHint ? 'Verberg hint' : 'Optionele hint';
+          hb.setAttribute('aria-expanded', String(state.showHint));
+        }
+
         bindRightAndEnd(rp, endSlot);
       }
 
@@ -2028,7 +2346,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         const pts = w === 0 ? 20 : w === 1 ? 10 : 0;
         state.solved[dossierId] = true;
         state.points[dossierId] = pts;
-        state.selectedOpt = null;
+        state.clientChoice = null;
         const finished = solvedCount() === DOSSIERS.length;
         const total = earnedScore();
         if (finished) {
@@ -2044,56 +2362,133 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         state.errors += 1;
         state.wrongCount[dossierId] = (state.wrongCount[dossierId] || 0) + 1;
         G.playTone('err');
-        renderRightOnly({ kind: 'err', title: title, detail: detail, rec: rec + ' Herstel je keuze om verder te gaan.' });
-      }
-
-      function toggleMark(id) {
-        if (state.solved.collega_inspect) return;
-        state.stepIdx = 0;
-        state.selectedMarks[id] = !state.selectedMarks[id];
-        renderRightOnly();
+        renderRightOnly({ kind: 'err', title: title, detail: detail, rec: rec + ' Herstel je handeling om verder te gaan.' });
       }
 
       function bindRightAndEnd(rp, endSlot) {
         rp.querySelectorAll('[data-step]').forEach(function (b) {
-          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); state.selectedOpt = null; renderRightOnly(); });
+          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderRightOnly(); });
         });
         const gotoBtn = rp.querySelector('[data-goto-step]');
-        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); state.selectedOpt = null; renderRightOnly(); });
+        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderRightOnly(); });
 
-        rp.querySelectorAll('[data-mark-btn]').forEach(function (b) {
-          b.addEventListener('click', function () { toggleMark(b.getAttribute('data-mark-btn')); });
+        // Dossier 1
+        rp.querySelectorAll('[data-def]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const id = b.getAttribute('data-def');
+            state.pickedDefects[id] = !state.pickedDefects[id];
+            renderRightOnly();
+          });
         });
-        const checkInspect = rp.querySelector('[data-check-inspect]');
-        if (checkInspect) {
-          checkInspect.addEventListener('click', function () {
-            const ok = state.selectedMarks.logo_cut && state.selectedMarks.low_px && state.selectedMarks.cmyk_web && !state.selectedMarks.brown_ok;
-            if (ok) recordPass('collega_inspect', 'Alle 3 echte fouten (randlogo, 600×750 px en CMYK op web) scherp opgespoord vóór oplevering!');
-            else if (state.selectedMarks.brown_ok) recordFail('collega_inspect', 'Huisstijlkleur is geen fout', 'Gevolg: koffiebruin (#3B2314) hoort juist bij de huisstijl van Noordkade; onterechte afkeur verwart je collega.', 'Vink koffiebruin uit en selecteer alleen de 3 echte technische fouten.');
-            else recordFail('collega_inspect', 'Inspectie nog onvolledig', 'Gevolg: een over het hoofd geziene fout (randlogo, te lage pixelmaat of CMYK) belandt direct bij de klant.', 'Selecteer alle 3 fouten: logo tegen snijrand, 600 × 750 px en CMYK op web.');
+        const cInsp = rp.querySelector('[data-check-inspect]');
+        if (cInsp) {
+          cInsp.addEventListener('click', function () {
+            const wrong = INSPECT_ITEMS.filter(function (i) { return state.pickedDefects[i.id] && !i.isDefect; });
+            const missed = INSPECT_ITEMS.filter(function (i) { return !state.pickedDefects[i.id] && i.isDefect; });
+            if (wrong.length === 0 && missed.length === 0) {
+              recordPass('inspect', 'Alle 3 afwijkingen (0 px marge, verkeerde pixelmaat en CMYK) scherp gevonden zonder valse meldingen!');
+            } else {
+              recordFail('inspect', 'Inspectie nog onvolledig of onjuist', 'Gevolg: gemiste fouten belanden bij de klant, en onterechte afkeur verwart je collega.', 'Selecteer precies de 3 echte afwijkingen: logo op 0 px rand, afwijkende pixelmaat en kleurruimte CMYK.');
+            }
           });
         }
 
-        rp.querySelectorAll('[data-opt]').forEach(function (b) {
-          b.addEventListener('click', function () { state.selectedOpt = Number(b.getAttribute('data-opt')); renderRightOnly(); });
+        // Dossier 2: live inputs
+        const wI = rp.querySelector('#ex6-w'); const hI = rp.querySelector('#ex6-h'); const mI = rp.querySelector('#ex6-m');
+        const wcS = rp.querySelector('#ex6-wc'); const wfS = rp.querySelector('#ex6-wf');
+        if (wI) wI.addEventListener('input', function () { state.webW = wI.value; syncSVG(); });
+        if (hI) hI.addEventListener('input', function () { state.webH = hI.value; syncSVG(); });
+        if (mI) mI.addEventListener('input', function () { state.logoMargin = mI.value; syncSVG(); });
+        if (wcS) wcS.addEventListener('change', function () { state.webColor = wcS.value; syncSVG(); });
+        if (wfS) wfS.addEventListener('change', function () { state.webFmt = wfS.value; syncSVG(); });
+
+        const cWebRep = rp.querySelector('[data-check-web-repair]');
+        if (cWebRep) {
+          cWebRep.addEventListener('click', function () {
+            const c = curCase();
+            const errs = [];
+            if (Number(state.webW) !== c.targetWebW || Number(state.webH) !== c.targetWebH) errs.push('pixelmaat (' + c.targetWebW + ' × ' + c.targetWebH + ' px voor ' + c.channelName + ')');
+            const mVal = Number(state.logoMargin);
+            if (!state.logoMargin || mVal < 48 || mVal > 120) errs.push('veilige logo-marge (tussen 48 en 120 px)');
+            if (state.webColor !== 'srgb') errs.push('kleurruimte (sRGB)');
+            if (state.webFmt !== 'jpg') errs.push('exportformaat (JPG / WebP)');
+            if (errs.length === 0) {
+              recordPass('repair_web', 'Collega-bestand zelfstandig hersteld naar ' + c.targetWebW + '×' + c.targetWebH + ' px, ' + mVal + ' px marge, sRGB JPG/WebP.');
+            } else {
+              recordFail('repair_web', 'Bestandsherstel nog niet volgens norm', 'Gevolg: foutieve pixelmaat, randlogo of CMYK geeft een afgekeurde of onscherpe online banner.', 'Corrigeer: ' + errs.join('; ') + '.');
+            }
+          });
+        }
+
+        // Dossier 3: print repair & export
+        rp.querySelectorAll('[data-psrc]').forEach(function (b) {
+          b.addEventListener('click', function () { state.photoSrc = b.getAttribute('data-psrc'); renderRightOnly(); });
         });
-        const submitOpt = rp.querySelector('[data-submit-opt]');
-        if (submitOpt) {
-          submitOpt.addEventListener('click', function () {
-            const cur = DOSSIERS[state.stepIdx];
-            const opt = cur.options[state.selectedOpt];
+        const blI = rp.querySelector('#ex6-bl'); const stdS = rp.querySelector('#ex6-std'); const profS = rp.querySelector('#ex6-prof');
+        if (blI) blI.addEventListener('input', function () { state.bleedMm = blI.value; syncSVG(); });
+        if (stdS) stdS.addEventListener('change', function () { state.pdfStd = stdS.value; syncSVG(); });
+        if (profS) profS.addEventListener('change', function () { state.pdfProf = profS.value; syncSVG(); });
+
+        const cPrRep = rp.querySelector('[data-check-print-repair]');
+        if (cPrRep) {
+          cPrRep.addEventListener('click', function () {
+            const c = curCase();
+            const errs = [];
+            if (state.photoSrc === 'meta300') errs.push('metadata op 300 ppi voegt geen echte pixels toe (eff. ppi blijft ' + calcPrintEffPpi() + ') — koppel het masterbestand');
+            else if (state.photoSrc !== 'master') errs.push('effectieve ppi is te laag (' + calcPrintEffPpi() + ' ppi) — koppel het masterbestand');
+            if (Number(state.bleedMm) !== c.targetBleedMm) errs.push('afloop (' + c.targetBleedMm + ' mm voor ' + c.label + ')');
+            if (state.pdfStd !== 'pdfx4') errs.push('PDF-standaard (PDF/X-4)');
+            if (state.pdfProf !== 'pso_off') errs.push('kleurprofiel & snijtekens (CMYK PSO Coated v3 · offset = afloop)');
+            if (errs.length === 0) {
+              recordPass('repair_print', 'Drukbestand hersteld (' + calcPrintEffPpi() + ' eff. ppi) en als PDF/X-4 met ' + c.targetBleedMm + ' mm afloop + CMYK PSO Coated v3 klaargezet.');
+            } else {
+              recordFail('repair_print', 'Drukexport wordt afgekeurd door NoordPrint', 'Gevolg: ' + errs.join('; ') + '.', 'Herstel de genoemde exportinstellingen op basis van de casusnorm.');
+            }
+          });
+        }
+
+        // Dossier 4: client request
+        rp.querySelectorAll('[data-copt]').forEach(function (b) {
+          b.addEventListener('click', function () { state.clientChoice = Number(b.getAttribute('data-copt')); renderRightOnly(); });
+        });
+        const cCli = rp.querySelector('[data-check-client]');
+        if (cCli) {
+          cCli.addEventListener('click', function () {
+            const opt = curCase().clientOpts[state.clientChoice];
             if (!opt) return;
-            if (opt.ok) recordPass(cur.id, opt.fb);
+            if (opt.ok) recordPass('client', opt.fb);
             else {
-              const wrongIdx = state.selectedOpt;
-              state.selectedOpt = null;
-              recordFail(cur.id, 'Onjuiste beslissing in eindcontrole', opt.fb, opt.rec);
-              const wBtn = rp.querySelector('[data-opt="' + wrongIdx + '"]');
+              const badIdx = state.clientChoice;
+              state.clientChoice = null;
+              recordFail('client', 'Onverstandige klantreactie', opt.fb, opt.rec);
+              const wBtn = bodyEl.querySelector('[data-copt="' + badIdx + '"]');
               if (wBtn) wBtn.classList.add('is-wrong');
             }
           });
         }
 
+        // Dossier 5: delivery package
+        const pPr = rp.querySelector('#pkg-print'); const pWb = rp.querySelector('#pkg-web');
+        const pRg = rp.querySelector('#pkg-rights'); const pCl = rp.querySelector('#pkg-client');
+        if (pPr) pPr.addEventListener('change', function () { state.pkgPrint = pPr.value; });
+        if (pWb) pWb.addEventListener('change', function () { state.pkgWeb = pWb.value; });
+        if (pRg) pRg.addEventListener('change', function () { state.pkgRights = pRg.value; });
+        if (pCl) pCl.addEventListener('change', function () { state.pkgClient = pCl.value; });
+
+        const cHand = rp.querySelector('[data-check-handover]');
+        if (cHand) {
+          cHand.addEventListener('click', function () {
+            const errs = [];
+            if (state.pkgPrint !== 'pdfx4_ok') errs.push('drukbestand (PDF/X-4 + proefdruk akkoord)');
+            if (state.pkgWeb !== 'srgb_ok') errs.push('online banner (herstelde sRGB JPG/WebP)');
+            if (state.pkgRights !== 'ok') errs.push('rechtenlog (licentie + quitclaim bijvoegen)');
+            if (state.pkgClient !== 'ok') errs.push('klantafronding (akkoord + tevredenheid checken)');
+            if (errs.length === 0) recordPass('handover', 'Opleverpakket volledig en naar tevredenheid afgerond met de opdrachtgever!');
+            else recordFail('handover', 'Opleverpakket nog niet compleet', 'Gevolg: verkeerde bestanden of ontbrekende klant-/rechtencheck veroorzaken klachten achteraf.', 'Corrigeer: ' + errs.join('; ') + '.');
+          });
+        }
+
+        // Certificaat naamvalidatie & print
         const nameInput = endSlot.querySelector('#cert-student-name');
         const printName = endSlot.querySelector('#cert-print-name');
         if (nameInput) {
@@ -2130,6 +2525,14 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       }
 
       bodyEl.innerHTML =
+        '<div class="case-bar">' +
+          '<div class="case-bar-group">' +
+            '<span style="font-size:0.84rem;font-weight:700;color:#586575;">Casus:</span>' +
+            '<button type="button" class="btn btn-sm btn-tool-active" data-case-btn="A">Casus A · A3 + IG 4:5</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-case-btn="B">Casus B · A4 + Scherm 16:9</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-toggle-hint aria-expanded="false">Optionele hint</button>' +
+        '</div>' +
         '<div class="workspace-grid">' +
           '<div class="panel-card">' +
             '<div class="panel-heading"><span>Opleverdashboard Studio IJ-Oever</span><span style="font-size:0.8rem;color:#586575;">Grens certificaat: ≥ 80%</span></div>' +
@@ -2139,13 +2542,12 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         '</div>' +
         '<div data-end-slot></div>';
 
-      bodyEl.querySelectorAll('[data-banner-mark]').forEach(function (el) {
-        const id = el.getAttribute('data-banner-mark');
-        el.addEventListener('click', function () { toggleMark(id); });
-        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMark(id); } });
+      bodyEl.querySelectorAll('[data-case-btn]').forEach(function (b) {
+        b.addEventListener('click', function () { switchCase(b.getAttribute('data-case-btn')); });
       });
-      bodyEl.querySelectorAll('[data-step-jump]').forEach(function (el) {
-        el.addEventListener('click', function () { state.stepIdx = Number(el.getAttribute('data-step-jump')); state.selectedOpt = null; renderRightOnly(); });
+      bodyEl.querySelector('[data-toggle-hint]').addEventListener('click', function () {
+        state.showHint = !state.showHint;
+        renderRightOnly();
       });
 
       renderRightOnly();
