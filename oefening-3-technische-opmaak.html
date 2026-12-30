@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 3 — Technische opmaak & preflight · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -53,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.48;
@@ -1128,6 +1125,176 @@ body {
   color: var(--brand-text-muted);
 }
 
+/* H33: Hands-on invoervelden, casuswissel, optionele hint & onbewerkte klantmail */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+.case-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0C4A6E;
+  font-size: 0.88rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.field-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 2px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus {
+  border-color: #0369A1;
+}
+
+.raw-mail-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.raw-mail-head {
+  background: #36404D;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+.raw-mail-head strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.raw-mail-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raw-mail-line {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.raw-mail-line:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.raw-mail-line.is-picked {
+  background: #EFF6FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+  font-weight: 600;
+}
+
+.raw-mail-line.is-verified-ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok);
+  color: #14532D;
+}
+
+.raw-mail-line.is-verified-err {
+  background: var(--tech-err-bg);
+  border-color: var(--tech-err);
+  color: #7C2D12;
+}
+
+.mail-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #FFFFFF;
+}
+
+.raw-mail-line.is-picked .mail-check {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.raw-mail-line.is-verified-ok .mail-check {
+  background: var(--tech-ok);
+  border-color: var(--tech-ok);
+  color: #FFFFFF;
+}
+
+.budget-alert {
+  background: var(--tech-warn-bg);
+  border: 2px solid var(--tech-warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.89rem;
+  color: #78350F;
+}
+
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
@@ -1211,6 +1378,8 @@ body.is-embed .main-wrap {
   body.has-certificate .site-header,
   body.has-certificate .site-footer,
   body.has-certificate .compact-bar,
+  body.has-certificate .case-bar,
+  body.has-certificate .hint-box,
   body.has-certificate .workspace-grid,
   body.has-certificate .summary-banner,
   body.has-certificate .no-print {
@@ -1258,7 +1427,7 @@ body.is-embed .main-wrap {
       </div>
       <div class="header-controls">
         
-        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" >Opnieuw</button>
+        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" title="Opnieuw spelen (wisselt van variant)" aria-label="Opnieuw spelen en wissel variant" >Opnieuw</button>
         <button type="button" id="btn-sound" class="btn btn-ghost btn-sm" aria-pressed="true">Geluid: Aan</button>
       </div>
     </div>
@@ -1285,6 +1454,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     soundEnabled: true,
     isEmbed: false,
     progress: {},
+    replayCount: {},
     audioCtx: null
   });
 
@@ -1471,10 +1641,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     );
   }
 
-  function mountExercise(id) {
+  function mountExercise(id, opts) {
     const def = App.exercises[id];
     if (!def) return;
     App.currentId = id;
+    const mountOpts = Object.assign({ variantIdx: (App.replayCount[id] || 0) % 2 }, opts || {});
     document.body.classList.remove('has-certificate');
     setHeaderTitle(def.title, def.code + ' · ' + def.pdfPage);
 
@@ -1514,7 +1685,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     if (resetBtn) resetBtn.hidden = false;
 
     const bodyEl = mount.querySelector('[data-ex-body]');
-    def.mount(bodyEl, mount);
+    def.mount(bodyEl, mount, mountOpts);
   }
 
   const MENU_ICONS = {
@@ -1605,7 +1776,10 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        if (App.currentId) mountExercise(App.currentId);
+        if (App.currentId) {
+          App.replayCount[App.currentId] = ((App.replayCount[App.currentId] || 0) + 1) % 2;
+          mountExercise(App.currentId, { variantIdx: App.replayCount[App.currentId] });
+        }
       });
     }
     if (menuBtn) {
@@ -1646,348 +1820,492 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   'use strict';
   const G = window.MediaGame;
 
-  const TASKS = [
-    {
-      id: 'bleed',
-      shortLabel: 'Afloop (3 mm)',
-      desc: 'Het achtergrondbeeld stopt op 0 mm (zwarte snijlijn). Casus NoordPrint vraagt 3 mm afloop rondom.',
-      choices: [
-        { id: '0mm', label: '0 mm (op snijlijn)' },
-        { id: '3mm', label: '3 mm afloop (NoordPrint)', ok: true },
-        { id: 'white', label: 'Witte rand rondom' }
+  // H87: Twee drukwerkopdrachten met verschillende afwerking + interactieve Snij-/Rilproef!
+  // Opdracht A: A3-raamposter (schoonsnijden, 3 mm afloop, 12 mm veilige marge)
+  // Opdracht B: Gevouwen A5-menukaart met rillijn & 2 rugnietjes (schoonsnijden + rillen/hechten, 3 mm afloop, 6 mm rug-/rilmarge)
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Opdracht A · A3-poster (schoonsnijden)',
+      shortBtn: 'Opdracht A · A3-poster',
+      finishing: 'Schoonsnijden rondom (3 mm afloop · 12 mm veilige marge)',
+      panelTitle: 'DTP-werkbank · A3-poster (297×420 mm · schoonsnijden)',
+      proofToggleLabel: 'Snijproef (±1,5 mm)',
+      tasks: [
+        {
+          id: 'bleed',
+          shortLabel: 'Afloop (3 mm)',
+          desc: 'Schakel links de Snijproef in: het achtergrondbeeld stopt op 0 mm waardoor bij schoonsnijden een witte snijrand ontstaat.',
+          choices: [
+            { id: 'white', label: 'Witte rand rondom' },
+            { id: '3mm', label: '3 mm afloop (NoordPrint)', ok: true },
+            { id: '0mm', label: '0 mm (op snijlijn)' }
+          ],
+          okFb: 'Achtergrond loopt door tot de magenta 3 mm aflooplijn: op de snijproef verdwijnt de witte rand volledig.',
+          errFb: 'Gevolg: op de snijproef zie je bij 0 mm een witte rand verschijnen; een witte kaderstrook wijkt af van het aflopende ontwerp.',
+          errRec: 'Stel 3 mm afloop rondom in (NoordPrint).'
+        },
+        {
+          id: 'margin',
+          shortLabel: 'Grid & veilige marge',
+          desc: 'Op de snijproef zie je dat de kop en het logo op 2 mm van de rand deels worden weggesneden.',
+          choices: [
+            { id: 'bleed_logo', label: 'Over de aflooplijn' },
+            { id: 'edge', label: '2 mm van snijrand' },
+            { id: 'grid', label: '12 mm veilige marge + grid', ok: true }
+          ],
+          okFb: 'Logo en kop staan veilig binnen de 12 mm marge én strak op het 4-kolomsgrid: volledig heel op de snijproef.',
+          errFb: 'Gevolg: tijdens het schoonsnijden wordt de bovenkant van logo en titel geraakt.',
+          errRec: 'Verplaats kop en logo naar het 4-kolomsgrid binnen de groene 12 mm veilige marge.'
+        },
+        {
+          id: 'font',
+          shortLabel: 'Ontbrekend font',
+          desc: 'Preflight meldt: Missing Font "NoordkadeSerif-Bold.otf" (roze markering in het kopblok).',
+          choices: [
+            { id: 'link', label: 'NoordkadeSerif-Bold.otf koppelen', ok: true },
+            { id: 'sys', label: 'Systeemfont accepteren' },
+            { id: 'raster', label: 'Poster op 150 ppi rasteren' }
+          ],
+          okFb: 'Gelicentieerd huisstijlfont is gekoppeld; roze waarschuwing verdwijnt zonder regelverspringing.',
+          errFb: 'Gevolg: een systeemfont breekt de huisstijl; rasteren op 150 ppi maakt tekst kartelig in druk.',
+          errRec: 'Koppel het originele lettertype NoordkadeSerif-Bold.otf.'
+        },
+        {
+          id: 'overset',
+          shortLabel: 'Overset text (+)',
+          desc: 'Rood plusteken (+) op het actieblok: de openingstijden vallen buiten het tekstkader en verdwijnen bij export.',
+          choices: [
+            { id: 'tiny', label: 'Tekst naar 6 pt verkleinen' },
+            { id: 'expand', label: 'Tekstkader op grid verruimen', ok: true },
+            { id: 'ignore', label: 'Negeren bij PDF-export' }
+          ],
+          okFb: 'Tekstkader is binnen het grid verruimd; alle openingstijden zijn leesbaar en het rode (+)-teken is weg.',
+          errFb: 'Gevolg: 6 pt is onleesbaar op A3-afstand en verborgen tekst verdwijnt spoorloos in de druk-PDF.',
+          errRec: 'Verruim het tekstkader binnen het kolommengrid met behoud van leesbare korpsgrootte.'
+        },
+        {
+          id: 'marks',
+          shortLabel: 'CMYK & snijtekens',
+          desc: 'Het accentvlak staat nog in RGB en snijtekens staan uit (NoordPrint: CMYK + snijtekens 3 mm offset).',
+          choices: [
+            { id: 'cmyk0', label: 'CMYK + snijtekens 0 mm' },
+            { id: 'rgb0', label: 'RGB + snijtekens 0 mm' },
+            { id: 'cmyk3', label: 'CMYK + snijtekens 3 mm offset', ok: true }
+          ],
+          okFb: 'Preflight op 0 fouten! CMYK-staal klopt en snijtekens staan veilig buiten de 3 mm afloop.',
+          errFb: 'Gevolg: RGB geeft kleurverschuiving in druk, en snijtekens op 0 mm offset komen in het gedrukte beeld.',
+          errRec: 'Zet het kleurvlak op CMYK én stel de snijtekens op 3 mm offset in.'
+        }
       ],
-      okFb: 'Achtergrond schuift door tot de magenta 3 mm aflooplijn: geen witte snijrand mogelijk.',
-      errFb: 'Gevolg: bij 0 mm ontstaat bij minimale snijtolerantie een witte rand; een witte rand wijkt af van de volvlak-opdracht.',
-      errRec: 'Kies 3 mm afloop rondom (casus NoordPrint).'
+      hints: {
+        bleed: 'Zet links de Snijproef aan: bij 0 mm zie je een witte rand bij de snijlijn. Kies 3 mm afloop.',
+        margin: 'De snijtolerantie raakt de kop op 2 mm van de rand. Kies 12 mm veilige marge + 4-kolomsgrid.',
+        font: 'Koppel altijd het originele gelicentieerde huisstijlfont (NoordkadeSerif-Bold.otf).',
+        overset: 'Verruim het tekstkader binnen het grid zodat geen tekst verloren gaat én de letters groot genoeg blijven.',
+        marks: 'Drukwerk vereist CMYK én snijtekens met 3 mm offset (buiten de afloop).'
+      }
     },
-    {
-      id: 'margin',
-      shortLabel: 'Grid & veilige marge',
-      desc: 'Kop en logo staan op 2 mm van de snijrand en buiten het 4-kolomsgrid.',
-      choices: [
-        { id: 'edge', label: '2 mm van snijrand' },
-        { id: 'grid', label: '12 mm veilige marge + grid', ok: true },
-        { id: 'bleed_logo', label: 'Over de aflooplijn' }
+    B: {
+      id: 'B',
+      label: 'Opdracht B · Gevouwen A5-menukaart (rillen & rugniet)',
+      shortBtn: 'Opdracht B · A5-menukaart (ril & niet)',
+      finishing: 'Schoonsnijden + Rillen & 2 rugnietjes (3 mm afloop · 6 mm rug-/rilmarge)',
+      panelTitle: 'DTP-werkbank · Gevouwen A5-menukaart (297×210 mm open)',
+      proofToggleLabel: 'Snij- & rilproef',
+      tasks: [
+        {
+          id: 'bleed',
+          shortLabel: 'Afloop menukaart (3 mm)',
+          desc: 'Bekijk de Snij- & rilproef links: rondom de open A5-menukaart stopt de kleur op 0 mm met witte snijranden als gevolg.',
+          choices: [
+            { id: '0mm', label: '0 mm (op netto formaat)' },
+            { id: 'white', label: 'Witte rand rondom' },
+            { id: '3mm', label: '3 mm afloop rondom', ok: true }
+          ],
+          okFb: 'Volvlak achtergrond loopt 3 mm door buiten de snijlijn: schoon gesneden zonder witte flits.',
+          errFb: 'Gevolg: bij schoonsnijden van het gevouwen vel ontstaan zichtbare witte randen aan de buitenrand.',
+          errRec: 'Stel 3 mm afloop rondom het open A4-vel (297×210 mm) in.'
+        },
+        {
+          id: 'margin',
+          shortLabel: 'Rug-/rilmarge (6 mm)',
+          desc: 'Op de rilproef zie je dat de prijzen en titel midden over de rillijn en het bovenste rugnietje lopen!',
+          choices: [
+            { id: 'edge', label: 'Tekst over de rillijn laten' },
+            { id: 'grid', label: '6 mm rug-/rilmarge + 2-pagina grid', ok: true },
+            { id: 'bleed_logo', label: 'Tegen buitenste snijrand (1 mm)' }
+          ],
+          okFb: 'Titel en prijskolom staan nu vrij van de rillijn en beide rugnietjes, netjes op het 2-pagina menugid.',
+          errFb: 'Gevolg: letters verdwijnen in de vouw, barsten op de rillijn of worden doorboord door het nietje.',
+          errRec: 'Houd aan weerszijden van de rillijn min. 6 mm veilige rug-/rilmarge vrij.'
+        },
+        {
+          id: 'font',
+          shortLabel: 'Ontbrekend menufont',
+          desc: 'Preflight meldt: Missing Font "NoordkadeSans-Medium.otf" in de drankenkaart (roze markering).',
+          choices: [
+            { id: 'sys', label: 'Standaard systeemfont gebruiken' },
+            { id: 'raster', label: 'Menukaart rasteren op 150 ppi' },
+            { id: 'link', label: 'NoordkadeSans-Medium.otf koppelen', ok: true }
+          ],
+          okFb: 'Menufont gekoppeld: prijzen en allergenen blijven scherp en uitgelijnd.',
+          errFb: 'Gevolg: prijzen verspringen bij een vervangend font en 150 ppi rastertekst wordt onscherp in kleine maat.',
+          errRec: 'Koppel het originele font NoordkadeSans-Medium.otf.'
+        },
+        {
+          id: 'overset',
+          shortLabel: 'Overset allergenen (+)',
+          desc: 'Rood plusteken (+) onder het allergenenblok op pagina 2: melk- en noteninfo valt buiten het kader.',
+          choices: [
+            { id: 'expand', label: 'Tekstkader op kolom verruimen', ok: true },
+            { id: 'tiny', label: 'Allergenen op 5 pt zetten' },
+            { id: 'ignore', label: 'Zo exporteren naar drukker' }
+          ],
+          okFb: 'Alle allergenen zijn zichtbaar binnen de veilige marge zonder (+)-fout.',
+          errFb: 'Gevolg: weggevallen of onleesbare (5 pt) allergeneninformatie op een menukaart is ontoelaatbaar.',
+          errRec: 'Verruim het tekstkader op het 2-pagina grid zodat elke regel leesbaar zichtbaar blijft.'
+        },
+        {
+          id: 'marks',
+          shortLabel: 'CMYK, snij- & riltekens',
+          desc: 'Voor gevouwen drukwerk vraagt NoordPrint CMYK + zowel snij- als riltekens buiten de 3 mm afloop.',
+          choices: [
+            { id: 'rgb0', label: 'RGB zonder riltekens' },
+            { id: 'cmyk3', label: 'CMYK + snij- & riltekens (3 mm offset)', ok: true },
+            { id: 'cmyk0', label: 'CMYK + tekens op 0 mm (in beeld)' }
+          ],
+          okFb: 'Preflight op 0 fouten! CMYK klopt én snij- en riltekens staan op 3 mm offset buiten het drukbeeld.',
+          errFb: 'Gevolg: zonder riltekens weet de binderij de vouwpositie niet precies; op 0 mm worden lijntjes meegedrukt.',
+          errRec: 'Kies CMYK + snij- én riltekens met 3 mm offset.'
+        }
       ],
-      okFb: 'Logo en kop staan veilig binnen 12 mm marge én strak uitgelijnd op het 4-kolomsgrid.',
-      errFb: 'Gevolg: logo en tekst dicht op of over de snijlijn kunnen tijdens het schoonsnijden worden geraakt.',
-      errRec: 'Lijn kop en logo uit op het kolommengrid binnen de groene 12 mm veilige marge.'
-    },
-    {
-      id: 'font',
-      shortLabel: 'Ontbrekend font',
-      desc: 'Preflight meldt: Missing Font "NoordkadeSerif-Bold.otf" (roze markering).',
-      choices: [
-        { id: 'sys', label: 'Systeemfont accepteren' },
-        { id: 'link', label: 'NoordkadeSerif-Bold.otf koppelen', ok: true },
-        { id: 'raster', label: 'Poster op 150 ppi rasteren' }
-      ],
-      okFb: 'Gelicentieerd huisstijlfont is gekoppeld; roze waarschuwing verdwijnt zonder regelverspringing.',
-      errFb: 'Gevolg: een vervangend systeemfont breekt de huisstijl; rasteren op 150 ppi maakt tekst kartelig in druk.',
-      errRec: 'Koppel het originele gelicentieerde lettertype via Find/Replace Font.'
-    },
-    {
-      id: 'overset',
-      shortLabel: 'Overset text (+)',
-      desc: 'Rood plusteken (+) op het actieblok: de openingstijden vallen buiten het tekstkader.',
-      choices: [
-        { id: 'tiny', label: 'Tekst naar 6 pt verkleinen' },
-        { id: 'expand', label: 'Tekstkader op grid verruimen', ok: true },
-        { id: 'ignore', label: 'Negeren bij PDF-export' }
-      ],
-      okFb: 'Tekstkader is binnen het grid verruimd; alle openingstijden zijn zichtbaar en het rode (+)-teken is weg.',
-      errFb: 'Gevolg: 6 pt is onleesbaar op een A3-raamposter, en verborgen overset text verdwijnt uit de druk-PDF.',
-      errRec: 'Verruim het tekstkader binnen het kolommengrid met behoud van leesbare korpsgrootte.'
-    },
-    {
-      id: 'marks',
-      shortLabel: 'CMYK & snijtekens',
-      desc: 'Het accentvlak staat nog in RGB en snijtekens staan uit (NoordPrint: CMYK + snijtekens buiten 3 mm afloop).',
-      choices: [
-        { id: 'rgb0', label: 'RGB + snijtekens 0 mm' },
-        { id: 'cmyk0', label: 'CMYK + snijtekens 0 mm' },
-        { id: 'cmyk3', label: 'CMYK + snijtekens 3 mm offset', ok: true }
-      ],
-      okFb: 'Preflight op 0 fouten! CMYK-staal klopt en snijtekens staan veilig buiten de 3 mm afloop.',
-      errFb: 'Gevolg: RGB geeft kleurverschuiving in druk, en snijtekens op 0 mm offset kunnen in het gedrukte beeld blijven staan.',
-      errRec: 'Zet het kleurvlak op CMYK én stel de offset van de snijtekens op 3 mm in.'
+      hints: {
+        bleed: 'Zet 3 mm afloop aan zodat bij het schoonsnijden van de menukaart geen witte rand ontstaat.',
+        margin: 'Kijk op de rilproef links: de nietjes en vouw snijden dwars door de tekst. Kies 6 mm rug-/rilmarge.',
+        font: 'Koppel het originele menufont NoordkadeSans-Medium.otf.',
+        overset: 'Verruim het allergenenkader op de kolom zodat alle tekst leesbaar zichtbaar wordt.',
+        marks: 'Gevouwen drukwerk vereist CMYK plus snij- én riltekens op 3 mm offset.'
+      }
     }
-  ];
+  };
 
   G.registerExercise({
     id: 'ex3',
-    shortTitle: 'Technische opmaak & preflight',
-    title: 'Oefening 3 — Technische opmaak & preflight',
+    shortTitle: 'Technische opmaak, snijproef & afwerking',
+    title: 'Oefening 3 — Technische opmaak, snijproef & preflight',
     code: 'B1-K2-W2',
     pdfPage: 'KD p. 10–11 (vakkennis p. 9)',
     totalSteps: 5,
-    menuDesc: 'Bedien de DTP-werkbank met mm-linialen op de A3-poster: schuif 3 mm afloop uit, lijn uit op grid, koppel het font, los overset text op en krijg Preflight op 0 fouten.',
-    context: 'Klik op een foutplek in het A3-opmaakvenster (of kies stap 1–5), stel de DTP-tool in en zie het canvas direct live meebewegen.',
+    menuDesc: 'Ontdek op de interactieve snij- en rilproef waar tekst of beeld verloren gaat bij twee verschillende afwerkingen (A3-poster schoonsnijden vs. A5-menukaart met rillijn & rugnietjes) en herstel naar 0 Preflight-fouten.',
+    context: 'Activeer de snij-/rilproef links om direct te zien waar tekst of beeld verloren gaat. Herstel alle 5 DTP-controles voor twee verschillende drukwerkafwerkingen.',
     glossary: [
-      { term: 'Preflight', def: 'Automatische technische eindcontrole op ontbrekende fonts, overset text, kleurruimte en afloop.' },
+      { term: 'Snijproef (±1,5 mm)', def: 'Visuele simulatie van de snijtolerantie van de snijmachine: toont direct witte randen bij 0 mm afloop of afgesneden tekst.' },
+      { term: 'Rillijn & rugmarge', def: 'Bij gevouwen/geniete drukwerken houd je min. 6 mm rond de vouw en nietjes vrij van tekst en logo’s.' },
       { term: 'Overset text (+)', def: 'Verborgen tekst buiten een te klein tekstkader; deze verdwijnt spoorloos in de druk-PDF.' },
-      { term: 'Kolommengrid', def: 'Vaste hulplijnen die rust, uitlijning en 12 mm veilige tekstmarge garanderen.' },
-      { term: 'Snijtekens-offset', def: 'Afstand van snijtekens tot het netto formaat (3 mm) zodat lijntjes nooit in het drukbeeld komen.' }
+      { term: 'Snij- & riltekens (offset)', def: 'Tekens buiten de 3 mm afloop die de drukkerij tonen waar gesneden en gerild wordt zonder in het beeld te komen.' }
     ],
-    mount: function (bodyEl, rootEl) {
+    mount: function (bodyEl, rootEl, opts) {
+      const initCase = opts && opts.variantIdx === 1 ? 'B' : 'A';
       const state = {
+        caseId: initCase,
         stepIdx: 0,
         solved: {},
         errors: 0,
+        showHint: false,
+        proofOn: true, // Snij-/rilproef standaard actief zodat verlies direct zichtbaar is!
         draft: { bleed: '0mm', margin: 'edge', font: 'sys', overset: 'ignore', marks: 'rgb0' }
       };
 
+      function curCase() { return CASES[state.caseId]; }
+      function tasks() { return curCase().tasks; }
       function solvedCount() { return Object.keys(state.solved).length; }
       function nextOpenStep() {
-        for (let i = 0; i < TASKS.length; i++) if (!state.solved[TASKS[i].id]) return i;
+        const list = tasks();
+        for (let i = 0; i < list.length; i++) if (!state.solved[list[i].id]) return i;
         return -1;
       }
 
-      // Bouw de SVG eenmaal en update attributen vloeiend (echte CSS-animaties!)
-      function buildCanvasShell() {
+      function switchCase(newId) {
+        if (state.caseId === newId) return;
+        state.caseId = newId;
+        state.stepIdx = 0;
+        state.solved = {};
+        state.errors = 0;
+        state.showHint = false;
+        state.proofOn = true;
+        state.draft = { bleed: '0mm', margin: 'edge', font: 'sys', overset: 'ignore', marks: 'rgb0' };
+        renderAll();
+      }
+
+      // Opdracht A SVG: A3-raamposter met live snijproef-overlay
+      function buildPosterSVG() {
+        const bleedVal = state.solved.bleed ? '3mm' : state.draft.bleed;
+        const marginVal = state.solved.margin ? 'grid' : state.draft.margin;
+        const fontVal = state.solved.font ? 'link' : state.draft.font;
+        const osVal = state.solved.overset ? 'expand' : state.draft.overset;
+        const mVal = state.solved.marks ? 'cmyk3' : state.draft.marks;
+        const errLeft = tasks().length - solvedCount();
+
+        const bgX = bleedVal === '3mm' ? 122 : bleedVal === 'white' ? 144 : 132;
+        const bgY = bleedVal === '3mm' ? 44 : bleedVal === 'white' ? 66 : 54;
+        const bgW = bleedVal === '3mm' ? 256 : bleedVal === 'white' ? 212 : 236;
+        const bgH = bleedVal === '3mm' ? 352 : bleedVal === 'white' ? 308 : 332;
+        const bgFill = bleedVal === 'white' ? '#FFFFFF' : '#F2E6D8';
+
+        const hdrTransform = marginVal === 'grid' ? 'translate(18, 18)' : marginVal === 'bleed_logo' ? 'translate(-12, -12)' : 'translate(0, 0)';
+        const hdrStroke = marginVal === 'grid' ? '#15803D' : '#C2410C';
+        const hdrSub = marginVal === 'grid' ? '✓ 12 mm veilige marge + grid' : marginVal === 'bleed_logo' ? '! Over snijlijn afgesneden!' : '! 2 mm van rand (geraakt)';
+
+        const showWhiteFlash = state.proofOn && bleedVal !== '3mm';
+        const showClipBlade = state.proofOn && marginVal !== 'grid';
+
         return (
-          '<svg id="ex3-svg" viewBox="0 0 600 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DTP-werkbank met linialen, A3-poster en Preflight-paneel">' +
+          '<svg id="ex3-svg" viewBox="0 0 600 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DTP-werkbank A3-poster met interactieve snijproef">' +
             '<rect width="600" height="426" fill="#2A323D"/>' +
             /* Linker DTP-gereedschapsbalk */
             '<rect x="0" y="22" width="34" height="404" fill="#1E252E"/>' +
             '<path d="M12 40 L24 52 L17 53 L14 60 Z" fill="#E2E8F0"/>' +
             '<text x="17" y="92" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">T</text>' +
             '<rect x="9" y="110" width="16" height="14" fill="none" stroke="#94A3B8" stroke-width="1.5"/>' +
-            '<line x1="9" y1="110" x2="25" y2="124" stroke="#94A3B8" stroke-width="1"/>' +
-            '<line x1="25" y1="110" x2="9" y2="124" stroke="#94A3B8" stroke-width="1"/>' +
             '<circle cx="17" cy="148" r="7" fill="none" stroke="#94A3B8" stroke-width="1.5"/>' +
-            /* Bovenste mm-liniaal */
+            /* Linialen */
             '<rect x="34" y="0" width="566" height="22" fill="#36404D"/>' +
             '<text x="132" y="15" fill="#CBD5E1" font-size="9.5">0 mm</text>' +
             '<text x="242" y="15" fill="#CBD5E1" font-size="9.5">150 mm</text>' +
             '<text x="356" y="15" fill="#CBD5E1" font-size="9.5">297 mm</text>' +
-            /* Linker verticale mm-liniaal (0..420 mm) */
             '<rect x="34" y="22" width="20" height="404" fill="#36404D"/>' +
-            '<text x="47" y="64" fill="#CBD5E1" font-size="8.5" transform="rotate(-90 47 64)">0</text>' +
-            '<text x="47" y="226" fill="#CBD5E1" font-size="8.5" transform="rotate(-90 47 226)">210 mm</text>' +
-            '<text x="47" y="392" fill="#CBD5E1" font-size="8.5" transform="rotate(-90 47 392)">420</text>' +
-            /* Werkvlak achtergrond */
+            '<text x="47" y="226" fill="#CBD5E1" font-size="8.5" transform="rotate(-90 47 226)">420 mm (A3)</text>' +
+            /* Werkvlak */
             '<rect x="54" y="22" width="360" height="404" fill="#DDE3EC"/>' +
-            /* Actieve focus-halo rond het huidige geselecteerde defect */
-            '<rect id="p3-focus-halo" class="svg-anim" x="118" y="40" width="264" height="360" rx="6" fill="none" stroke="#0369A1" stroke-width="3" stroke-dasharray="6,4" opacity="0.85"/>' +
-            /* Poster achtergrondvlak (animeert tussen 0mm, 3mm en witte rand) */
-            '<rect id="p3-bg" class="svg-anim" x="132" y="54" width="236" height="332" fill="#F2E6D8"/>' +
-            /* 4-kolomsgrid (cyaan) */
+            /* Poster-achtergrond */
+            '<rect id="p3-bg" class="svg-anim" x="' + bgX + '" y="' + bgY + '" width="' + bgW + '" height="' + bgH + '" fill="' + bgFill + '"/>' +
+            /* Witte snijflits bij snijproef als afloop < 3 mm */
+            (showWhiteFlash
+              ? '<g><rect x="132" y="54" width="236" height="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1"/><rect x="132" y="54" width="6" height="332" fill="#FFFFFF" stroke="#DC2626" stroke-width="1"/>' +
+                '<rect x="58" y="96" width="66" height="32" rx="5" fill="#DC2626"/><text x="91" y="110" text-anchor="middle" fill="#FFFFFF" font-size="8.2" font-weight="800">WITTE</text><text x="91" y="122" text-anchor="middle" fill="#FEE2E2" font-size="8">SNIJRAND!</text></g>'
+              : '') +
+            /* 4-kolomsgrid & veilige marge */
             '<g stroke="#009FE3" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3,3">' +
-              '<rect x="148" y="70" width="45" height="300" fill="none"/>' +
-              '<rect x="201" y="70" width="45" height="300" fill="none"/>' +
-              '<rect x="254" y="70" width="45" height="300" fill="none"/>' +
-              '<rect x="307" y="70" width="45" height="300" fill="none"/>' +
+              '<rect x="148" y="70" width="45" height="300" fill="none"/><rect x="201" y="70" width="45" height="300" fill="none"/>' +
+              '<rect x="254" y="70" width="45" height="300" fill="none"/><rect x="307" y="70" width="45" height="300" fill="none"/>' +
             '</g>' +
-            /* Veilige marge (groen) */
             '<rect x="148" y="70" width="204" height="300" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="5,3"/>' +
-            /* Netto snijlijn (zwart) */
             '<rect x="132" y="54" width="236" height="332" fill="none" stroke="#1E293B" stroke-width="1.5"/>' +
-            /* Aflooplijn (magenta 3 mm) */
             '<rect x="122" y="44" width="256" height="352" fill="none" stroke="#E6007E" stroke-width="1.5" stroke-dasharray="6,3"/>' +
-            /* Snijtekens (dynamisch) */
-            '<g id="p3-marks" stroke="#1E293B" stroke-width="1.5" opacity="0" class="svg-anim">' +
-              '<line x1="132" y1="28" x2="132" y2="41"/><line x1="106" y1="54" x2="119" y2="54"/>' +
-              '<line x1="368" y1="28" x2="368" y2="41"/><line x1="381" y1="54" x2="394" y2="54"/>' +
-              '<line x1="132" y1="399" x2="132" y2="412"/><line x1="106" y1="386" x2="119" y2="386"/>' +
-              '<line x1="368" y1="399" x2="368" y2="412"/><line x1="381" y1="386" x2="394" y2="386"/>' +
+
+            /* Snijtekens */
+            '<g id="p3-marks" stroke="#1E293B" stroke-width="1.6" opacity="' + (mVal === 'cmyk3' ? '1' : mVal === 'cmyk0' ? '0.6' : '0') + '">' +
+              (mVal === 'cmyk0'
+                ? '<line x1="132" y1="54" x2="132" y2="68"/><line x1="132" y1="54" x2="146" y2="54"/><line x1="368" y1="54" x2="368" y2="68"/><line x1="354" y1="54" x2="368" y2="54"/>'
+                : '<line x1="132" y1="28" x2="132" y2="41"/><line x1="106" y1="54" x2="119" y2="54"/>' +
+                  '<line x1="368" y1="28" x2="368" y2="41"/><line x1="381" y1="54" x2="394" y2="54"/>' +
+                  '<line x1="132" y1="399" x2="132" y2="412"/><line x1="106" y1="386" x2="119" y2="386"/>' +
+                  '<line x1="368" y1="399" x2="368" y2="412"/><line x1="381" y1="386" x2="394" y2="386"/>') +
             '</g>' +
-            /* Hotspot 1: Afloop waarschuwing */
-            '<g id="p3-bleed-warn" class="svg-hotspot svg-anim" data-svg-task="0" tabindex="0" role="button" aria-label="Controleer afloop">' +
-              '<rect x="58" y="54" width="60" height="36" rx="6" fill="#9A3412"/>' +
-              '<text x="88" y="70" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">! 0 mm</text>' +
-              '<text x="88" y="83" text-anchor="middle" fill="#FED7AA" font-size="8">Afloop</text>' +
+
+            /* Kop & logo hotspot */
+            '<g id="p3-header" class="svg-hotspot svg-anim" data-svg-task="1" transform="' + hdrTransform + '" tabindex="0" role="button" aria-label="Controleer grid en veilige marge">' +
+              '<rect x="134" y="57" width="196" height="42" rx="4" fill="#3B2314" stroke="' + hdrStroke + '" stroke-width="2"/>' +
+              '<text x="144" y="75" fill="#FAF4EC" font-size="10.2" font-weight="800">KOFFIEBRANDERIJ NOORDKADE</text>' +
+              '<text x="144" y="90" fill="' + (marginVal === 'grid' ? '#BBF7D0' : '#FDBA74') + '" font-size="8.8">' + hdrSub + '</text>' +
             '</g>' +
-            /* Hotspot 2: Kop & logo (glijdt soepel naar grid!) */
-            '<g id="p3-header" class="svg-hotspot svg-anim" data-svg-task="1" tabindex="0" role="button" aria-label="Controleer grid en veilige marge">' +
-              '<rect x="134" y="57" width="196" height="42" rx="4" fill="#3B2314" stroke="#C2410C" stroke-width="2" id="p3-header-rect"/>' +
-              '<text x="144" y="75" fill="#FAF4EC" font-size="10.5" font-weight="800">KOFFIEBRANDERIJ NOORDKADE</text>' +
-              '<text id="p3-header-sub" x="144" y="90" fill="#FDBA74" font-size="9">! 2 mm van snijrand</text>' +
-            '</g>' +
-            /* Rijkere posterillustratie (accentvlak + latte art kop) */
+
+            /* Snijmes-overlay bij Snijproef: toont letterlijk tekstverlies aan bovenrand! */
+            (showClipBlade
+              ? '<g><rect x="122" y="44" width="256" height="22" fill="#DC2626" fill-opacity="0.32" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+                '<text x="250" y="52" text-anchor="middle" fill="#991B1B" font-size="8.4" font-weight="800">✂ SNIJMES RAAKT KOP/LOGO!</text></g>'
+              : '') +
+
+            /* Accentvlak + koffie-illustratie (CMYK/snijtekens hotspot) */
             '<g class="svg-hotspot" data-svg-task="4" tabindex="0" role="button" aria-label="Controleer CMYK en snijtekens">' +
-              '<rect id="p3-visual-bg" class="svg-anim" x="152" y="130" width="196" height="114" rx="6" fill="#FF4D00"/>' +
+              '<rect class="svg-anim" x="152" y="130" width="196" height="114" rx="6" fill="' + (mVal === 'rgb0' ? '#FF4D00' : '#C85A32') + '"/>' +
               '<path d="M235 154 Q232 146 239 142 M250 152 Q247 143 254 139 M265 154 Q262 146 269 142" stroke="#FAF4EC" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-              '<ellipse cx="250" cy="212" rx="38" ry="8" fill="#3B2314" fill-opacity="0.3"/>' +
               '<path d="M224 168 H276 V192 C276 205 264 212 250 212 C236 212 224 205 224 192 Z" fill="#FAF4EC"/>' +
               '<path d="M276 174 C288 174 288 194 276 194" fill="none" stroke="#FAF4EC" stroke-width="4.5"/>' +
               '<ellipse cx="250" cy="168" rx="26" ry="6.5" fill="#3B2314"/>' +
-              '<text id="p3-color-lbl" x="250" y="236" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">! RGB-vlak · Snijtekens UIT</text>' +
+              '<text x="250" y="236" text-anchor="middle" fill="#FFFFFF" font-size="9.4" font-weight="700">' + (mVal === 'cmyk3' ? '✓ CMYK · Snijtekens 3 mm offset' : mVal === 'cmyk0' ? '! Snijtekens op 0 mm (in beeld)' : '! RGB-vlak · Snijtekens UIT') + '</text>' +
             '</g>' +
-            /* Hotspot 3: Kop met fontcheck */
+
+            /* Font hotspot */
             '<g class="svg-hotspot" data-svg-task="2" tabindex="0" role="button" aria-label="Controleer ontbrekend font">' +
-              '<rect id="p3-font-bg" class="svg-anim" x="152" y="254" width="196" height="34" rx="4" fill="#FBCFE8" stroke="#BE185D" stroke-width="1.8"/>' +
-              '<text id="p3-font-txt" x="160" y="276" fill="#36404D" font-size="13" font-weight="700">! Ontbrekend font (roze)</text>' +
+              '<rect class="svg-anim" x="152" y="254" width="196" height="34" rx="4" fill="' + (fontVal === 'link' ? '#FFFFFF' : fontVal === 'raster' ? '#FFF7ED' : '#FBCFE8') + '" stroke="' + (fontVal === 'link' ? '#15803D' : fontVal === 'raster' ? '#C2410C' : '#BE185D') + '" stroke-width="1.8"/>' +
+              '<text x="160" y="276" fill="#36404D" font-size="12.5" font-weight="700">' + (fontVal === 'link' ? 'Voorjaarsproeverij Noord' : fontVal === 'raster' ? '! Gerasterd (150 ppi wazig)' : '! Ontbrekend font (roze)') + '</text>' +
             '</g>' +
-            /* Hotspot 4: Overset tekstkader */
+
+            /* Overset hotspot */
             '<g class="svg-hotspot" data-svg-task="3" tabindex="0" role="button" aria-label="Controleer overset text">' +
-              '<rect id="p3-overset-bg" class="svg-anim" x="152" y="298" width="196" height="40" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>' +
-              '<text id="p3-os-l1" x="160" y="315" fill="#36404D" font-size="10" font-weight="700">Zaterdag 10:00–17:00 · NDSM-kade</text>' +
-              '<text id="p3-os-l2" x="160" y="330" fill="#586575" font-size="9.5">Gratis filterproeverij &amp; bonen...</text>' +
-              '<text id="p3-os-l3" x="160" y="346" fill="#15803D" font-size="9" font-weight="700" opacity="0" class="svg-anim">✓ Alle openingstijden zichtbaar</text>' +
-              '<g id="p3-plus" class="svg-anim"><rect x="330" y="321" width="16" height="16" rx="3" fill="#C2410C"/><text x="338" y="333" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">+</text></g>' +
+              '<rect class="svg-anim" x="152" y="298" width="196" height="' + (osVal === 'expand' ? '62' : '40') + '" rx="4" fill="#FFFFFF" stroke="' + (osVal === 'expand' ? '#15803D' : '#C2410C') + '" stroke-width="1.8"/>' +
+              '<text x="160" y="315" fill="#36404D" font-size="9.8" font-weight="700">Zaterdag 10:00–17:00 · NDSM-kade</text>' +
+              '<text x="160" y="330" fill="#586575" font-size="' + (osVal === 'tiny' ? '6.5' : '9.2') + '">' + (osVal === 'expand' ? 'Gratis filterproeverij &amp; bonenkorting' : osVal === 'tiny' ? '6 pt tekst: onleesbaar op A3-afstand' : 'Gratis filterproeverij &amp; bonen...') + '</text>' +
+              (osVal === 'expand' ? '<text x="160" y="348" fill="#15803D" font-size="9" font-weight="700">✓ Alle openingstijden zichtbaar</text>' : '') +
+              (osVal === 'ignore' ? '<rect x="330" y="320" width="16" height="16" rx="3" fill="#C2410C"/><text x="338" y="332" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">+</text>' : '') +
             '</g>' +
+
             /* Preflight paneel rechts */
-            '<rect x="424" y="34" width="166" height="378" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-            '<rect x="424" y="34" width="166" height="34" rx="10" fill="#36404D"/><rect x="424" y="54" width="166" height="14" fill="#36404D"/>' +
-            '<text x="436" y="56" fill="#FFFFFF" font-size="11.5" font-weight="700">Live Preflight</text>' +
-            '<circle id="p3-pf-dot" cx="442" cy="90" r="8" fill="#C2410C" class="svg-anim"/>' +
-            '<text id="p3-pf-txt" x="456" y="94" fill="#9A3412" font-size="11.5" font-weight="800">5 fouten open</text>' +
-            TASKS.map(function (t, i) {
-              const y = 116 + i * 44;
-              return (
-                '<g class="svg-hotspot" data-svg-task="' + i + '">' +
-                  '<rect id="p3-pf-r' + i + '" class="svg-anim" x="434" y="' + y + '" width="146" height="34" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-                  '<text id="p3-pf-t' + i + '" x="442" y="' + (y + 21) + '" fill="#36404D" font-size="10.5" font-weight="700">! ' + (i + 1) + '. ' + G.esc(t.shortLabel) + '</text>' +
-                '</g>'
-              );
-            }).join('') +
-            '<text x="434" y="358" fill="#E6007E" font-size="9" font-weight="700">— Magenta: 3 mm afloop</text>' +
-            '<text x="434" y="373" fill="#15803D" font-size="9" font-weight="700">— Groen: 12 mm veilige marge</text>' +
-            '<text x="434" y="388" fill="#009FE3" font-size="9" font-weight="700">— Cyaan: 4-kolomsgrid</text>' +
+            buildPreflightColumn(errLeft, 'Magenta: 3 mm afloop', 'Groen: 12 mm veilige marge', 'Rood: Snijproef (±1,5 mm)') +
           '</svg>'
         );
       }
 
-      function syncSVG() {
-        const svg = bodyEl.querySelector('#ex3-svg');
-        if (!svg) return;
-        const haloBoxes = [
-          { x: 117, y: 39, w: 266, h: 362 },
-          { x: 130, y: 53, w: 224, h: 68 },
-          { x: 147, y: 249, w: 206, h: 44 },
-          { x: 147, y: 293, w: 206, h: 72 },
-          { x: 147, y: 125, w: 206, h: 124 }
-        ];
-        const hb = haloBoxes[state.stepIdx] || haloBoxes[0];
-        const halo = svg.querySelector('#p3-focus-halo');
-        if (halo) {
-          halo.setAttribute('x', String(hb.x));
-          halo.setAttribute('y', String(hb.y));
-          halo.setAttribute('width', String(hb.w));
-          halo.setAttribute('height', String(hb.h));
-          halo.setAttribute('opacity', solvedCount() === TASKS.length ? '0' : '0.9');
-        }
+      // Opdracht B SVG: Gevouwen A5-menukaart met rillijn + 2 rugnietjes + snij-/rilproef!
+      function buildMenuFoldSVG() {
         const bleedVal = state.solved.bleed ? '3mm' : state.draft.bleed;
-        const bg = svg.querySelector('#p3-bg');
-        if (bleedVal === '3mm') {
-          bg.setAttribute('x', '122'); bg.setAttribute('y', '44'); bg.setAttribute('width', '256'); bg.setAttribute('height', '352'); bg.setAttribute('fill', '#F2E6D8');
-        } else if (bleedVal === 'white') {
-          bg.setAttribute('x', '144'); bg.setAttribute('y', '66'); bg.setAttribute('width', '212'); bg.setAttribute('height', '308'); bg.setAttribute('fill', '#FFFFFF');
-        } else {
-          bg.setAttribute('x', '132'); bg.setAttribute('y', '54'); bg.setAttribute('width', '236'); bg.setAttribute('height', '332'); bg.setAttribute('fill', '#F2E6D8');
-        }
-        svg.querySelector('#p3-bleed-warn').setAttribute('opacity', bleedVal === '3mm' ? '0' : '1');
-
         const marginVal = state.solved.margin ? 'grid' : state.draft.margin;
-        const hdr = svg.querySelector('#p3-header');
-        const hRect = svg.querySelector('#p3-header-rect');
-        const hSub = svg.querySelector('#p3-header-sub');
-        if (marginVal === 'grid') {
-          hdr.setAttribute('transform', 'translate(18, 18)');
-          hRect.setAttribute('stroke', '#15803D');
-          hSub.textContent = '✓ Op grid · 12 mm veilige marge';
-          hSub.setAttribute('fill', '#BBF7D0');
-        } else if (marginVal === 'bleed_logo') {
-          hdr.setAttribute('transform', 'translate(-14, -14)');
-          hRect.setAttribute('stroke', '#C2410C');
-          hSub.textContent = '! Loopt over de snijlijn!';
-          hSub.setAttribute('fill', '#FDBA74');
-        } else {
-          hdr.setAttribute('transform', 'translate(0, 0)');
-          hRect.setAttribute('stroke', '#C2410C');
-          hSub.textContent = '! 2 mm van snijrand';
-          hSub.setAttribute('fill', '#FDBA74');
-        }
-
         const fontVal = state.solved.font ? 'link' : state.draft.font;
-        const fBg = svg.querySelector('#p3-font-bg');
-        const fTxt = svg.querySelector('#p3-font-txt');
-        if (fontVal === 'link') {
-          fBg.setAttribute('fill', '#FFFFFF'); fBg.setAttribute('stroke', '#15803D');
-          fTxt.textContent = 'Voorjaarsproeverij Noord';
-        } else if (fontVal === 'raster') {
-          fBg.setAttribute('fill', '#FFF7ED'); fBg.setAttribute('stroke', '#C2410C');
-          fTxt.textContent = '! Gerasterd (150 ppi wazig)';
-        } else {
-          fBg.setAttribute('fill', '#FBCFE8'); fBg.setAttribute('stroke', '#BE185D');
-          fTxt.textContent = '! Ontbrekend font (roze)';
-        }
-
         const osVal = state.solved.overset ? 'expand' : state.draft.overset;
-        const osBg = svg.querySelector('#p3-overset-bg');
-        const osL2 = svg.querySelector('#p3-os-l2');
-        const osL3 = svg.querySelector('#p3-os-l3');
-        const osPlus = svg.querySelector('#p3-plus');
-        if (osVal === 'expand') {
-          osBg.setAttribute('height', '62'); osBg.setAttribute('stroke', '#15803D');
-          osL2.textContent = 'Gratis filterproeverij & bonenkorting'; osL2.setAttribute('font-size', '9.5');
-          osL3.setAttribute('opacity', '1');
-          osPlus.setAttribute('opacity', '0');
-        } else if (osVal === 'tiny') {
-          osBg.setAttribute('height', '40'); osBg.setAttribute('stroke', '#C2410C');
-          osL2.textContent = '6 pt tekst: onleesbaar op A3-afstand'; osL2.setAttribute('font-size', '6.5');
-          osL3.setAttribute('opacity', '0');
-          osPlus.setAttribute('opacity', '0');
-        } else {
-          osBg.setAttribute('height', '40'); osBg.setAttribute('stroke', '#C2410C');
-          osL2.textContent = 'Gratis filterproeverij & bonen...'; osL2.setAttribute('font-size', '9.5');
-          osL3.setAttribute('opacity', '0');
-          osPlus.setAttribute('opacity', '1');
-        }
-
         const mVal = state.solved.marks ? 'cmyk3' : state.draft.marks;
-        const vBg = svg.querySelector('#p3-visual-bg');
-        const mGrp = svg.querySelector('#p3-marks');
-        const cLbl = svg.querySelector('#p3-color-lbl');
-        if (mVal === 'cmyk3') {
-          vBg.setAttribute('fill', '#C85A32'); mGrp.setAttribute('opacity', '1');
-          cLbl.textContent = '✓ CMYK staal · Snijtekens 3 mm offset';
-        } else if (mVal === 'cmyk0') {
-          vBg.setAttribute('fill', '#C85A32'); mGrp.setAttribute('opacity', '0.5');
-          cLbl.textContent = '! Snijtekens op 0 mm (in beeld)';
-        } else {
-          vBg.setAttribute('fill', '#FF4D00'); mGrp.setAttribute('opacity', '0');
-          cLbl.textContent = '! RGB-vlak · Snijtekens UIT';
-        }
+        const errLeft = tasks().length - solvedCount();
 
-        const errLeft = TASKS.length - solvedCount();
-        svg.querySelector('#p3-pf-dot').setAttribute('fill', errLeft === 0 ? '#15803D' : '#C2410C');
-        const pfTxt = svg.querySelector('#p3-pf-txt');
-        pfTxt.textContent = errLeft === 0 ? '0 fouten · Drukgereed' : errLeft + ' fouten open';
-        pfTxt.setAttribute('fill', errLeft === 0 ? '#15803D' : '#9A3412');
+        // Open A4-spread (297x210 mm): x=76..396 (w=320), y=92..318 (h=226), rillijn in midden x=236!
+        const bgX = bleedVal === '3mm' ? 66 : bleedVal === 'white' ? 88 : 76;
+        const bgY = bleedVal === '3mm' ? 82 : bleedVal === 'white' ? 104 : 92;
+        const bgW = bleedVal === '3mm' ? 340 : bleedVal === 'white' ? 296 : 320;
+        const bgH = bleedVal === '3mm' ? 246 : bleedVal === 'white' ? 202 : 226;
+        const bgFill = bleedVal === 'white' ? '#FFFFFF' : '#F4ECE1';
 
-        TASKS.forEach(function (t, i) {
-          const ok = Boolean(state.solved[t.id]);
-          const r = svg.querySelector('#p3-pf-r' + i);
-          const tx = svg.querySelector('#p3-pf-t' + i);
-          r.setAttribute('fill', ok ? '#ECFDF5' : state.stepIdx === i ? '#F0F9FF' : '#F8FAFC');
-          r.setAttribute('stroke', ok ? '#86EFAC' : state.stepIdx === i ? '#0369A1' : '#CBD5E1');
-          tx.textContent = (ok ? '✓ ' : '! ') + (i + 1) + '. ' + t.shortLabel;
-          tx.setAttribute('fill', ok ? '#15803D' : '#36404D');
-        });
+        const showWhiteFlash = state.proofOn && bleedVal !== '3mm';
+        const showSpineClip = state.proofOn && marginVal !== 'grid';
+
+        // Prijskolom & titel: bij 'edge' dwars over rillijn x=236! Bij 'grid' veilig op linkerpagina x=92..208!
+        const blockX = marginVal === 'grid' ? 92 : marginVal === 'bleed_logo' ? 68 : 176;
+
+        return (
+          '<svg id="ex3-svg" viewBox="0 0 600 426" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DTP-werkbank gevouwen A5-menukaart met rillijn, rugnietjes en snijproef">' +
+            '<rect width="600" height="426" fill="#2A323D"/>' +
+            '<rect x="0" y="22" width="34" height="404" fill="#1E252E"/>' +
+            '<path d="M12 40 L24 52 L17 53 L14 60 Z" fill="#E2E8F0"/>' +
+            '<text x="17" y="92" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">T</text>' +
+            '<rect x="34" y="0" width="566" height="22" fill="#36404D"/>' +
+            '<text x="76" y="15" fill="#CBD5E1" font-size="9.2">0 mm</text>' +
+            '<text x="220" y="15" fill="#7DD3FC" font-size="9.2" font-weight="700">148,5 mm (Ril)</text>' +
+            '<text x="364" y="15" fill="#CBD5E1" font-size="9.2">297 mm</text>' +
+            '<rect x="34" y="22" width="20" height="404" fill="#36404D"/>' +
+            '<text x="47" y="232" fill="#CBD5E1" font-size="8.5" transform="rotate(-90 47 232)">210 mm open</text>' +
+            '<rect x="54" y="22" width="360" height="404" fill="#DDE3EC"/>' +
+
+            /* Label boven spread */
+            '<text x="236" y="54" text-anchor="middle" fill="#36404D" font-size="10.2" font-weight="800">Open spread: Pagina 2 (links) + Rillijn &amp; Rugnietjes + Pagina 3 (rechts)</text>' +
+
+            /* Achtergrond spread */
+            '<rect id="p3-bg" class="svg-anim" x="' + bgX + '" y="' + bgY + '" width="' + bgW + '" height="' + bgH + '" fill="' + bgFill + '"/>' +
+            /* Witte snijflits bij 0 mm afloop */
+            (showWhiteFlash
+              ? '<g><rect x="76" y="92" width="320" height="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1"/><rect x="76" y="92" width="6" height="226" fill="#FFFFFF" stroke="#DC2626" stroke-width="1"/>' +
+                '<rect x="66" y="366" width="132" height="22" rx="5" fill="#DC2626"/><text x="132" y="381" text-anchor="middle" fill="#FFFFFF" font-size="8.3" font-weight="800">WITTE SNIJRAND (0 mm)!</text></g>'
+              : '') +
+
+            /* Veilige marge per A5-pagina (6 mm vrij van rillijn!) */
+            '<rect x="88" y="104" width="134" height="202" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="4,3"/>' +
+            '<rect x="250" y="104" width="134" height="202" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="4,3"/>' +
+            /* Netto snijlijn + magenta aflooplijn */
+            '<rect x="76" y="92" width="320" height="226" fill="none" stroke="#1E293B" stroke-width="1.5"/>' +
+            '<rect x="66" y="82" width="340" height="246" fill="none" stroke="#E6007E" stroke-width="1.5" stroke-dasharray="6,3"/>' +
+
+            /* Rillijn & 6 mm rugzone midden (x=236) + 2 realistische metalen rugnietjes! */
+            '<rect x="224" y="92" width="24" height="226" fill="' + (showSpineClip ? '#DC2626' : '#009FE3') + '" fill-opacity="' + (showSpineClip ? '0.26' : '0.12') + '"/>' +
+            '<line x1="236" y1="76" x2="236" y2="334" stroke="#009FE3" stroke-width="2" stroke-dasharray="6,4"/>' +
+            /* 2 rugnietjes op de vouw */
+            '<rect x="233.5" y="138" width="5" height="24" rx="2" fill="#475569" stroke="#F8FAFC" stroke-width="1"/>' +
+            '<rect x="233.5" y="246" width="5" height="24" rx="2" fill="#475569" stroke="#F8FAFC" stroke-width="1"/>' +
+            '<text x="236" y="352" text-anchor="middle" fill="#0369A1" font-size="8.6" font-weight="800">Rillijn + 2 rugnietjes (6 mm rugmarge vrijhouden)</text>' +
+
+            /* Snij- én riltekens buiten 3 mm afloop */
+            '<g id="p3-marks" opacity="' + (mVal === 'cmyk3' ? '1' : mVal === 'cmyk0' ? '0.6' : '0') + '">' +
+              '<g stroke="#1E293B" stroke-width="1.5">' +
+                '<line x1="76" y1="66" x2="76" y2="79"/><line x1="56" y1="92" x2="63" y2="92"/>' +
+                '<line x1="396" y1="66" x2="396" y2="79"/><line x1="399" y1="92" x2="408" y2="92"/>' +
+                '<line x1="76" y1="331" x2="76" y2="344"/><line x1="396" y1="331" x2="396" y2="344"/>' +
+              '</g>' +
+              /* Riltekens op x=236 buiten afloop */
+              '<g stroke="#009FE3" stroke-width="2" stroke-dasharray="3,2">' +
+                '<line x1="236" y1="64" x2="236" y2="79"/><line x1="236" y1="331" x2="236" y2="344"/>' +
+              '</g>' +
+            '</g>' +
+
+            /* Hotspot 4: Accentvlak rechts (CMYK + riltekens) */
+            '<g class="svg-hotspot" data-svg-task="4" tabindex="0" role="button" aria-label="Controleer CMYK en riltekens">' +
+              '<rect class="svg-anim" x="276" y="114" width="102" height="58" rx="5" fill="' + (mVal === 'rgb0' ? '#FF4D00' : '#C85A32') + '"/>' +
+              '<text x="327" y="138" text-anchor="middle" fill="#FFFFFF" font-size="9.4" font-weight="800">Seizoensbonen</text>' +
+              '<text x="327" y="156" text-anchor="middle" fill="#FFFFFF" font-size="7.8" font-weight="700">' + (mVal === 'cmyk3' ? '✓ CMYK + ril 3 mm' : '! RGB / ril fout') + '</text>' +
+            '</g>' +
+
+            /* Hotspot 1: Titel & prijsblok (loopt bij fout zichtbaar over rillijn & bovenste nietje heen!) */
+            '<g id="p3-header" class="svg-hotspot svg-anim" data-svg-task="1" tabindex="0" role="button" aria-label="Controleer rug- en rilmarge">' +
+              '<rect class="svg-anim" x="' + blockX + '" y="114" width="116" height="62" rx="4" fill="#3B2314" stroke="' + (marginVal === 'grid' ? '#15803D' : '#DC2626') + '" stroke-width="2"/>' +
+              '<text x="' + (blockX + 7) + '" y="132" fill="#FAF4EC" font-size="8.8" font-weight="800">KOFFIEKAART NOORD</text>' +
+              '<text x="' + (blockX + 7) + '" y="148" fill="#E9D8C4" font-size="7.9">Espresso €3,20 · Filter €3,80</text>' +
+              '<text x="' + (blockX + 7) + '" y="166" fill="' + (marginVal === 'grid' ? '#86EFAC' : '#FCA5A5') + '" font-size="8" font-weight="700">' + (marginVal === 'grid' ? '✓ Vrij van ril &amp; nietje' : '! Tekst in vouw/nietje!') + '</text>' +
+            '</g>' +
+
+            /* Hotspot 2: Menufont linksonder */
+            '<g class="svg-hotspot" data-svg-task="2" tabindex="0" role="button" aria-label="Controleer ontbrekend menufont">' +
+              '<rect class="svg-anim" x="92" y="198" width="124" height="44" rx="4" fill="' + (fontVal === 'link' ? '#FFFFFF' : fontVal === 'raster' ? '#FFF7ED' : '#FBCFE8') + '" stroke="' + (fontVal === 'link' ? '#15803D' : '#BE185D') + '" stroke-width="1.8"/>' +
+              '<text x="98" y="216" fill="#36404D" font-size="9.4" font-weight="800">' + (fontVal === 'link' ? 'Filterkoffie &amp; thee' : fontVal === 'raster' ? '! 150 ppi gerasterd' : '! Missing Font (roze)') + '</text>' +
+              '<text x="98" y="232" fill="#586575" font-size="8.2">NoordkadeSans-Medium</text>' +
+            '</g>' +
+
+            /* Hotspot 3: Allergenen overset rechtsonder */
+            '<g class="svg-hotspot" data-svg-task="3" tabindex="0" role="button" aria-label="Controleer allergenen overset">' +
+              '<rect class="svg-anim" x="256" y="186" width="122" height="' + (osVal === 'expand' ? '74' : '44') + '" rx="4" fill="#FFFFFF" stroke="' + (osVal === 'expand' ? '#15803D' : '#C2410C') + '" stroke-width="1.8"/>' +
+              '<text x="262" y="203" fill="#36404D" font-size="9" font-weight="800">Allergeneninfo:</text>' +
+              '<text x="262" y="218" fill="#586575" font-size="' + (osVal === 'tiny' ? '6' : '8.4') + '">' + (osVal === 'expand' ? 'Bevat haver/melk. Noten-' : osVal === 'tiny' ? '5 pt onleesbaar klein' : 'Bevat haver/melk...') + '</text>' +
+              (osVal === 'expand' ? '<text x="262" y="234" fill="#586575" font-size="8.4">vrij op aanvraag.</text><text x="262" y="250" fill="#15803D" font-size="8.2" font-weight="700">✓ Volledig leesbaar</text>' : '') +
+              (osVal === 'ignore' ? '<rect x="358" y="210" width="16" height="16" rx="3" fill="#C2410C"/><text x="366" y="222" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">+</text>' : '') +
+            '</g>' +
+
+            (showSpineClip
+              ? '<rect x="206" y="366" width="194" height="22" rx="5" fill="#DC2626"/><text x="303" y="381" text-anchor="middle" fill="#FFFFFF" font-size="8.3" font-weight="800">✂ VOUW &amp; NIETJE RAKEN TEKST!</text>'
+              : '') +
+
+            buildPreflightColumn(errLeft, 'Magenta: 3 mm afloop', 'Blauw: Rillijn & nietjes', 'Groen: 6 mm rugmarge') +
+          '</svg>'
+        );
       }
 
-      function renderRightOnly(fb) {
-        G.updateHud(rootEl, solvedCount(), TASKS.length, state.errors);
-        syncSVG();
-        const cur = TASKS[state.stepIdx];
+      function buildPreflightColumn(errLeft, leg1, leg2, leg3) {
+        return (
+          '<rect x="424" y="34" width="166" height="378" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+          '<rect x="424" y="34" width="166" height="34" rx="10" fill="#36404D"/><rect x="424" y="54" width="166" height="14" fill="#36404D"/>' +
+          '<text x="436" y="56" fill="#FFFFFF" font-size="11.5" font-weight="700">Live Preflight</text>' +
+          '<circle cx="442" cy="90" r="8" fill="' + (errLeft === 0 ? '#15803D' : '#C2410C') + '"/>' +
+          '<text x="456" y="94" fill="' + (errLeft === 0 ? '#15803D' : '#9A3412') + '" font-size="11.2" font-weight="800">' + (errLeft === 0 ? '0 fouten · Gereed' : errLeft + ' fouten open') + '</text>' +
+          tasks().map(function (t, i) {
+            const y = 116 + i * 44;
+            const ok = Boolean(state.solved[t.id]);
+            return (
+              '<g class="svg-hotspot" data-svg-task="' + i + '" tabindex="0" role="button" aria-label="Stap ' + (i + 1) + ': ' + G.esc(t.shortLabel) + '">' +
+                '<rect x="434" y="' + y + '" width="146" height="34" rx="6" fill="' + (ok ? '#ECFDF5' : state.stepIdx === i ? '#F0F9FF' : '#F8FAFC') + '" stroke="' + (ok ? '#86EFAC' : state.stepIdx === i ? '#0369A1' : '#CBD5E1') + '"/>' +
+                '<text x="441" y="' + (y + 21) + '" fill="' + (ok ? '#15803D' : '#36404D') + '" font-size="9.6" font-weight="700">' + (ok ? '✓ ' : '! ') + (i + 1) + '. ' + G.esc(t.shortLabel) + '</text>' +
+              '</g>'
+            );
+          }).join('') +
+          '<text x="434" y="358" fill="#E6007E" font-size="8.6" font-weight="700">— ' + G.esc(leg1) + '</text>' +
+          '<text x="434" y="373" fill="#0369A1" font-size="8.6" font-weight="700">— ' + G.esc(leg2) + '</text>' +
+          '<text x="434" y="388" fill="#15803D" font-size="8.6" font-weight="700">— ' + G.esc(leg3) + '</text>'
+        );
+      }
+
+      function renderRightPanel() {
+        const c = curCase();
+        const list = tasks();
+        const cur = list[state.stepIdx];
         const isSolved = Boolean(state.solved[cur.id]);
         const nextIdx = nextOpenStep();
-        const stepper = G.renderStepper(TASKS, state.stepIdx, function (st) { return state.solved[st.id] ? 'solved' : 'open'; });
+        const stepper = G.renderStepper(list, state.stepIdx, function (st) { return state.solved[st.id] ? 'solved' : 'open'; });
+        const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(c.hints[cur.id]) + '</div>' : '';
 
-        const chips = cur.choices.map(function (c) {
-          const sel = state.draft[cur.id] === c.id;
-          const cls = 'choice-chip' + (isSolved && c.ok ? ' selected-ok' : sel ? ' selected' : '');
-          return '<button type="button" class="' + cls + '" data-choice="' + c.id + '" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(c.label) + '</button>';
+        const chips = cur.choices.map(function (ch) {
+          const sel = state.draft[cur.id] === ch.id;
+          const cls = 'choice-chip' + (isSolved && ch.ok ? ' selected-ok' : sel ? ' selected' : '');
+          return '<button type="button" class="' + cls + '" data-choice="' + ch.id + '" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(ch.label) + '</button>';
         }).join('');
 
-        const rightPane = bodyEl.querySelector('[data-right-pane]');
-        rightPane.innerHTML =
-          stepper +
-          '<div class="spec-box"><h4>' + G.esc(cur.shortLabel) + '</h4><p style="margin:0;">' + G.esc(cur.desc) + '</p></div>' +
+        return (
+          stepper + hintHtml +
+          '<div class="spec-box"><h4>' + G.esc(cur.shortLabel) + '</h4><p style="margin:0 0 4px;">' + G.esc(cur.desc) + '</p><p style="margin:0;font-size:0.82rem;color:#586575;"><strong>Afwerking:</strong> ' + G.esc(c.finishing) + '</p></div>' +
           '<div class="control-group">' +
-            '<div class="control-group-title">DTP-instelling (live zichtbaar op A3-canvas)</div>' +
+            '<div class="control-group-title">DTP-instelling (live zichtbaar op snij-/rilproef links)</div>' +
             '<div class="chip-row">' + chips + '</div>' +
           '</div>' +
           '<div class="action-bar">' +
@@ -1995,75 +2313,106 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
               ? '<button type="button" class="btn btn-primary" data-apply-task>Controleer &amp; pas toe</button>'
               : (nextIdx !== -1 ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende controle →</button>' : '')) +
           '</div>' +
-          '<div data-feedback></div>';
+          '<div data-feedback></div>'
+        );
+      }
 
-        if (fb) G.renderFeedback(rightPane.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
+      function renderSummary() {
+        if (solvedCount() < tasks().length) return '';
+        const otherId = state.caseId === 'A' ? 'B' : 'A';
+        return (
+          '<div class="summary-banner anim-ok" role="status">' +
+            '<h3>✓ Oefening 3 afgerond — ' + G.esc(curCase().label) + ' (0 fouten)</h3>' +
+            '<p style="margin:0;">Alle snij-, ril-, font-, overset- en exportcontroles staan drukgereed op de DTP-werkbank (fouten: ' + state.errors + '). Oefen ook de andere drukwerkafwerking!</p>' +
+            '<div class="summary-actions">' +
+              '<button type="button" class="btn btn-secondary" data-switch-case="' + otherId + '">Oefen ' + G.esc(CASES[otherId].shortBtn) + '</button>' +
+              (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-primary" data-next-ex="ex4">Door naar Oefening 4 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
 
-        const sumEl = bodyEl.querySelector('[data-summary-slot]');
-        if (solvedCount() === TASKS.length) {
-          sumEl.innerHTML =
-            '<div class="summary-banner anim-ok" role="status">' +
-              '<h3>✓ Oefening 3 afgerond — Preflight op 0 fouten</h3>' +
-              '<p style="margin:0;">A3-poster staat drukgereed op het 4-kolomsgrid met 3 mm afloop, gekoppeld font, volledige tekst, CMYK en snijtekens met 3 mm offset (fouten: ' + state.errors + ').</p>' +
-              (!window.STANDALONE_EXERCISE_ID
-                ? '<div class="summary-actions"><button type="button" class="btn btn-primary" data-next-ex="ex4">Door naar Oefening 4 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button></div>'
-                : '') +
-            '</div>';
-          const nBtn = sumEl.querySelector('[data-next-ex]');
-          if (nBtn) nBtn.addEventListener('click', function () { G.mountExercise(nBtn.getAttribute('data-next-ex')); });
-          const mBtn = sumEl.querySelector('[data-back-menu]');
-          if (mBtn) mBtn.addEventListener('click', function () { G.renderMenu(); });
-        } else {
-          sumEl.innerHTML = '';
-        }
+      function renderAll(fb) {
+        const c = curCase();
+        G.updateHud(rootEl, solvedCount(), tasks().length, state.errors);
+        bodyEl.innerHTML =
+          '<div class="case-bar">' +
+            '<div class="case-bar-group">' +
+              '<span style="font-size:0.84rem;font-weight:700;color:#586575;">Drukwerkopdracht:</span>' +
+              '<button type="button" class="btn btn-sm ' + (state.caseId === 'A' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="A">' + G.esc(CASES.A.shortBtn) + '</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.caseId === 'B' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="B">' + G.esc(CASES.B.shortBtn) + '</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-toggle-hint aria-expanded="' + String(state.showHint) + '">' + (state.showHint ? 'Verberg hint' : 'Optionele hint') + '</button>' +
+          '</div>' +
+          '<div class="workspace-grid">' +
+            '<div class="panel-card">' +
+              '<div class="panel-heading">' +
+                '<span>' + G.esc(c.panelTitle) + '</span>' +
+                '<button type="button" class="btn btn-sm ' + (state.proofOn ? 'btn-tool-active' : 'btn-secondary') + '" data-toggle-proof aria-pressed="' + String(state.proofOn) + '">' + G.esc(c.proofToggleLabel) + ': ' + (state.proofOn ? 'Aan' : 'Uit') + '</button>' +
+              '</div>' +
+              '<div class="svg-stage">' + (state.caseId === 'A' ? buildPosterSVG() : buildMenuFoldSVG()) + '</div>' +
+            '</div>' +
+            '<div class="panel-card" data-right-pane>' + renderRightPanel() + '</div>' +
+          '</div>' +
+          renderSummary();
 
-        rightPane.querySelectorAll('[data-step]').forEach(function (b) {
-          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderRightOnly(); });
+        if (fb) G.renderFeedback(bodyEl.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
+        bindAll();
+      }
+
+      function bindAll() {
+        bodyEl.querySelectorAll('[data-switch-case]').forEach(function (b) {
+          b.addEventListener('click', function () { switchCase(b.getAttribute('data-switch-case')); });
         });
-        rightPane.querySelectorAll('[data-choice]').forEach(function (b) {
+        const hBtn = bodyEl.querySelector('[data-toggle-hint]');
+        if (hBtn) hBtn.addEventListener('click', function () { state.showHint = !state.showHint; renderAll(); });
+        const pBtn = bodyEl.querySelector('[data-toggle-proof]');
+        if (pBtn) pBtn.addEventListener('click', function () { state.proofOn = !state.proofOn; renderAll(); });
+
+        bodyEl.querySelectorAll('[data-svg-task]').forEach(function (el) {
+          const pick = function () { state.stepIdx = Number(el.getAttribute('data-svg-task')); renderAll(); };
+          el.addEventListener('click', pick);
+          el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        });
+        bodyEl.querySelectorAll('[data-step]').forEach(function (b) {
+          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderAll(); });
+        });
+        bodyEl.querySelectorAll('[data-choice]').forEach(function (b) {
           b.addEventListener('click', function () {
+            const cur = tasks()[state.stepIdx];
             state.draft[cur.id] = b.getAttribute('data-choice');
-            renderRightOnly();
+            renderAll();
           });
         });
-        const applyBtn = rightPane.querySelector('[data-apply-task]');
+
+        const applyBtn = bodyEl.querySelector('[data-apply-task]');
         if (applyBtn) {
           applyBtn.addEventListener('click', function () {
-            const chosen = cur.choices.find(function (c) { return c.id === state.draft[cur.id]; });
+            const cur = tasks()[state.stepIdx];
+            const chosen = cur.choices.find(function (ch) { return ch.id === state.draft[cur.id]; });
             if (chosen && chosen.ok) {
               state.solved[cur.id] = true;
-              const allDone = solvedCount() === TASKS.length;
+              const allDone = solvedCount() === tasks().length;
               G.playTone(allDone ? 'win' : 'ok');
               if (allDone) G.saveProgress('ex3', { completed: true, errors: state.errors });
-              renderRightOnly({ kind: 'ok', title: 'Preflight-item hersteld', detail: cur.okFb });
+              renderAll({ kind: 'ok', title: 'Preflight-item hersteld', detail: cur.okFb });
             } else {
               state.errors += 1;
               G.playTone('err');
-              renderRightOnly({ kind: 'err', title: 'Preflight-fout blijft open', detail: cur.errFb, rec: cur.errRec });
+              renderAll({ kind: 'err', title: 'Preflight-fout blijft open', detail: cur.errFb, rec: cur.errRec });
             }
           });
         }
-        const gotoBtn = rightPane.querySelector('[data-goto-step]');
-        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderRightOnly(); });
+
+        const gotoBtn = bodyEl.querySelector('[data-goto-step]');
+        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderAll(); });
+        const nextEx = bodyEl.querySelector('[data-next-ex]');
+        if (nextEx) nextEx.addEventListener('click', function () { G.mountExercise(nextEx.getAttribute('data-next-ex')); });
+        const backMenu = bodyEl.querySelector('[data-back-menu]');
+        if (backMenu) backMenu.addEventListener('click', function () { G.renderMenu(); });
       }
 
-      bodyEl.innerHTML =
-        '<div class="workspace-grid">' +
-          '<div class="panel-card">' +
-            '<div class="panel-heading"><span>DTP-werkbank · A3-poster (Casus NoordPrint)</span><span style="font-size:0.8rem;color:#586575;">Klik op een foutplek</span></div>' +
-            '<div class="svg-stage">' + buildCanvasShell() + '</div>' +
-          '</div>' +
-          '<div class="panel-card" data-right-pane></div>' +
-        '</div>' +
-        '<div data-summary-slot></div>';
-
-      bodyEl.querySelectorAll('[data-svg-task]').forEach(function (el) {
-        const pick = function () { state.stepIdx = Number(el.getAttribute('data-svg-task')); renderRightOnly(); };
-        el.addEventListener('click', pick);
-        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-      });
-
-      renderRightOnly();
+      renderAll();
     }
   });
 })();

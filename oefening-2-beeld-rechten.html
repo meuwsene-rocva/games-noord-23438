@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 2 — Beeldbewerking, effectieve ppi & rechtencheck · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -53,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.48;
@@ -1128,6 +1125,176 @@ body {
   color: var(--brand-text-muted);
 }
 
+/* H33: Hands-on invoervelden, casuswissel, optionele hint & onbewerkte klantmail */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+.case-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0C4A6E;
+  font-size: 0.88rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.field-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 2px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus {
+  border-color: #0369A1;
+}
+
+.raw-mail-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.raw-mail-head {
+  background: #36404D;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+.raw-mail-head strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.raw-mail-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raw-mail-line {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.raw-mail-line:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.raw-mail-line.is-picked {
+  background: #EFF6FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+  font-weight: 600;
+}
+
+.raw-mail-line.is-verified-ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok);
+  color: #14532D;
+}
+
+.raw-mail-line.is-verified-err {
+  background: var(--tech-err-bg);
+  border-color: var(--tech-err);
+  color: #7C2D12;
+}
+
+.mail-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #FFFFFF;
+}
+
+.raw-mail-line.is-picked .mail-check {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.raw-mail-line.is-verified-ok .mail-check {
+  background: var(--tech-ok);
+  border-color: var(--tech-ok);
+  color: #FFFFFF;
+}
+
+.budget-alert {
+  background: var(--tech-warn-bg);
+  border: 2px solid var(--tech-warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.89rem;
+  color: #78350F;
+}
+
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
@@ -1211,6 +1378,8 @@ body.is-embed .main-wrap {
   body.has-certificate .site-header,
   body.has-certificate .site-footer,
   body.has-certificate .compact-bar,
+  body.has-certificate .case-bar,
+  body.has-certificate .hint-box,
   body.has-certificate .workspace-grid,
   body.has-certificate .summary-banner,
   body.has-certificate .no-print {
@@ -1258,7 +1427,7 @@ body.is-embed .main-wrap {
       </div>
       <div class="header-controls">
         
-        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" >Opnieuw</button>
+        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" title="Opnieuw spelen (wisselt van variant)" aria-label="Opnieuw spelen en wissel variant" >Opnieuw</button>
         <button type="button" id="btn-sound" class="btn btn-ghost btn-sm" aria-pressed="true">Geluid: Aan</button>
       </div>
     </div>
@@ -1285,6 +1454,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     soundEnabled: true,
     isEmbed: false,
     progress: {},
+    replayCount: {},
     audioCtx: null
   });
 
@@ -1471,10 +1641,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     );
   }
 
-  function mountExercise(id) {
+  function mountExercise(id, opts) {
     const def = App.exercises[id];
     if (!def) return;
     App.currentId = id;
+    const mountOpts = Object.assign({ variantIdx: (App.replayCount[id] || 0) % 2 }, opts || {});
     document.body.classList.remove('has-certificate');
     setHeaderTitle(def.title, def.code + ' · ' + def.pdfPage);
 
@@ -1514,7 +1685,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     if (resetBtn) resetBtn.hidden = false;
 
     const bodyEl = mount.querySelector('[data-ex-body]');
-    def.mount(bodyEl, mount);
+    def.mount(bodyEl, mount, mountOpts);
   }
 
   const MENU_ICONS = {
@@ -1605,7 +1776,10 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        if (App.currentId) mountExercise(App.currentId);
+        if (App.currentId) {
+          App.replayCount[App.currentId] = ((App.replayCount[App.currentId] || 0) + 1) % 2;
+          mountExercise(App.currentId, { variantIdx: App.replayCount[App.currentId] });
+        }
       });
     }
     if (menuBtn) {
@@ -1646,60 +1820,155 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   'use strict';
   const G = window.MediaGame;
 
-  const STEPS = [
-    { id: 'ppi', shortLabel: 'Effectieve PPI (A3)' },
-    { id: 'web', shortLabel: 'Instagram webpixels' },
-    { id: 'copyright', shortLabel: 'Auteursrechtcheck' },
-    { id: 'avg', shortLabel: 'AVG-portretcheck' },
-    { id: 'cleanup', shortLabel: 'Map opschonen' }
-  ];
-
-  const SIZES = {
-    a6: { label: 'A6 (105×148 mm)', mmW: 105, mmH: 148 },
-    a5: { label: 'A5 (148×210 mm)', mmW: 148, mmH: 210 },
-    a3: { label: 'A3 (297×420 mm)', mmW: 297, mmH: 420 }
+  // H87: Uitsnede, effectieve resolutie en gebruiksrechten bij een wisselend bronbeeld zichtbaar in ÉÉN bedienbare beeldproef!
+  // Twee volledige varianten (Casus A & Casus B) met omgekeerde uitsnede, ander eindformaat, andere norm en andere webmaten.
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Espressobar (A3 · ≥300 ppi)',
+      shortBtn: 'Casus A · A3 + IG 4:5',
+      sceneName: 'Espressobar voorjaarsproeverij',
+      targetMmW: 297,
+      targetFormatLabel: 'A3 (297×420 mm)',
+      ppiNorm: 300,
+      testSizes: [
+        { id: 'a6', label: 'A6 (105 mm)', mmW: 105 },
+        { id: 'a5', label: 'A5 (148 mm)', mmW: 148 },
+        { id: 'target', label: 'A3 (297 mm)', mmW: 297 }
+      ],
+      sources: [
+        { id: 'wa_low', label: 'WhatsApp-foto (1050×1485 px)', pxW: 1050, pxH: 1485, metaPpi: 72, licensed: false, licenseTxt: 'Geen licentie (onbekende blog)', wm: 'GEEN LICENTIE' },
+        { id: 'stock_wm', label: 'Stockproef met watermerk (4600×6480 px)', pxW: 4600, pxH: 6480, metaPpi: 300, licensed: false, licenseTxt: 'Proefbeeld zonder gebruiksrecht', wm: 'WATERMERK · GEEN RECHT' },
+        { id: 'meta300', label: 'WhatsApp + metadata op 300 ppi (1050×1485 px)', pxW: 1050, pxH: 1485, metaPpi: 300, licensed: false, licenseTxt: 'Geen licentie + 0% winst door metadata', wm: 'GEEN LICENTIE' },
+        { id: 'master', label: 'Studio-master (4600×6480 px · #IJ-2026-12)', pxW: 4600, pxH: 6480, metaPpi: 300, licensed: true, licenseTxt: 'Gelicentieerd · #IJ-2026-12', wm: '' }
+      ],
+      // In Casus A staat de barista met quitclaim LINKS en de bezoeker+kind zonder quitclaim RECHTS!
+      safeSide: 'left',
+      validCrop: 'crop_left',
+      crops: [
+        { id: 'full', label: 'Volledig beeld (100%)', factor: 1.0, avgOk: false, rect: { x: 24, y: 74, w: 324, h: 186 } },
+        { id: 'crop_right', label: 'Uitsnede rechts (80%)', factor: 0.8, avgOk: false, rect: { x: 90, y: 74, w: 258, h: 186 } },
+        { id: 'crop_left', label: 'Uitsnede links · barista (80%)', factor: 0.8, avgOk: true, rect: { x: 24, y: 74, w: 258, h: 186 } },
+        { id: 'crop_tight', label: 'Krap ingezoomd op kop (35%)', factor: 0.35, avgOk: true, rect: { x: 64, y: 122, w: 114, h: 98 } }
+      ],
+      webName: 'Instagram 4:5',
+      expectWebW: 1080,
+      expectWebH: 1350,
+      files: [
+        { id: 'f1', name: 'NK_posterA3_cmyk_v2.tif', sub: '3680 px na uitsnede · CMYK PSO v3', want: 'keep' },
+        { id: 'f2', name: 'NK_ig_1080x1350_srgb.jpg', sub: '1080×1350 px · sRGB · 260 KB', want: 'keep' },
+        { id: 'f3', name: 'licentie_IJ2026_12_quitclaim.pdf', sub: 'Rechten- & AVG-bewijs (#QC-04)', want: 'keep' },
+        { id: 'f4', name: 'noordkade_wa_lowres.jpg', sub: '1050×1485 px (90 eff. ppi — afgekeurd)', want: 'trash' },
+        { id: 'f5', name: 'stock_watermerk_proef.jpg', sub: 'Zonder commercieel gebruiksrecht', want: 'trash' }
+      ],
+      hints: {
+        source: 'Kies de gelicentieerde Studio-master (4600×6480 px · #IJ-2026-12), test op eindformaat A3 en zet het drukprofiel op CMYK PSO Coated v3.',
+        crop: 'De bezoeker + kind zonder quitclaim staan rechts. Kies Uitsnede links (80%): zo verdwijnen niet-toegestane portretten én blijft de effectieve ppi ≥ 300 (krap 35% zakt onder 300 ppi!).',
+        web: 'Instagram 4:5 vraagt exact 1080 × 1350 px in kleurruimte sRGB als JPG/WebP.',
+        cleanup: 'Behoud de 3 goedgekeurde bestanden (CMYK-master, sRGB webbeeld en rechten/quitclaim-PDF) en verwijder de low-res en watermerkproef.'
+      }
+    },
+    B: {
+      id: 'B',
+      label: 'Casus B · Koffieterras (B2 · ≥150 ppi)',
+      shortBtn: 'Casus B · B2 + Scherm 16:9',
+      sceneName: 'Koffieterras NDSM-kade',
+      targetMmW: 500,
+      targetFormatLabel: 'B2-bord (500×700 mm)',
+      ppiNorm: 150,
+      testSizes: [
+        { id: 'a5', label: 'A5 (148 mm)', mmW: 148 },
+        { id: 'a3', label: 'A3 (297 mm)', mmW: 297 },
+        { id: 'target', label: 'B2 (500 mm)', mmW: 500 }
+      ],
+      sources: [
+        { id: 'stock_wm', label: 'Stockfoto zonder licentie (4200×5880 px)', pxW: 4200, pxH: 5880, metaPpi: 300, licensed: false, licenseTxt: 'Geen commercieel gebruiksrecht', wm: 'GEEN LICENTIE' },
+        { id: 'wa_low', label: 'Chatfoto terras (1200×1680 px)', pxW: 1200, pxH: 1680, metaPpi: 72, licensed: false, licenseTxt: 'Te laag (61 ppi) & onbekende bron', wm: 'GEEN LICENTIE' },
+        { id: 'master', label: 'Studio-master terras (4200×5880 px · #IJ-2026-19)', pxW: 4200, pxH: 5880, metaPpi: 300, licensed: true, licenseTxt: 'Gelicentieerd · #IJ-2026-19', wm: '' },
+        { id: 'meta300', label: 'Chatfoto + metadata 300 ppi (1200×1680 px)', pxW: 1200, pxH: 1680, metaPpi: 300, licensed: false, licenseTxt: 'Metadata voegt 0 echte pixels toe', wm: 'GEEN LICENTIE' }
+      ],
+      // In Casus B staat de bezoeker zonder quitclaim LINKS en de koffiebrander met quitclaim RECHTS!
+      safeSide: 'right',
+      validCrop: 'crop_right',
+      crops: [
+        { id: 'full', label: 'Volledig beeld (100%)', factor: 1.0, avgOk: false, rect: { x: 24, y: 74, w: 324, h: 186 } },
+        { id: 'crop_left', label: 'Uitsnede links (80%)', factor: 0.8, avgOk: false, rect: { x: 24, y: 74, w: 258, h: 186 } },
+        { id: 'crop_tight', label: 'Krap ingezoomd op bonen (35%)', factor: 0.35, avgOk: true, rect: { x: 204, y: 122, w: 114, h: 98 } },
+        { id: 'crop_right', label: 'Uitsnede rechts · brander (80%)', factor: 0.8, avgOk: true, rect: { x: 90, y: 74, w: 258, h: 186 } }
+      ],
+      webName: 'Winkelscherm 16:9',
+      expectWebW: 1920,
+      expectWebH: 1080,
+      files: [
+        { id: 'f1', name: 'NK_bordB2_cmyk_v2.tif', sub: '3360 px na uitsnede · CMYK PSO v3', want: 'keep' },
+        { id: 'f2', name: 'NK_scherm_1920x1080_srgb.jpg', sub: '1920×1080 px · sRGB · 310 KB', want: 'keep' },
+        { id: 'f3', name: 'licentie_IJ2026_19_quitclaim.pdf', sub: 'Rechten- & AVG-bewijs (#QC-09)', want: 'keep' },
+        { id: 'f4', name: 'terras_chat_1200px.jpg', sub: '1200×1680 px (61 eff. ppi — afgekeurd)', want: 'trash' },
+        { id: 'f5', name: 'onbekende_blogfoto_oud.jpg', sub: 'Zonder licentiebewijs', want: 'trash' }
+      ],
+      hints: {
+        source: 'Kies de gelicentieerde Studio-master terras (4200×5880 px · #IJ-2026-19) op eindformaat B2 (500 mm) in CMYK PSO Coated v3.',
+        crop: 'Let op: in Casus B staat de bezoeker zonder quitclaim juist LINKS! Kies Uitsnede rechts (80%) zodat de brander (#QC-09) scherp op 171 eff. ppi blijft.',
+        web: 'Winkelscherm 16:9 vraagt exact 1920 × 1080 px in sRGB als JPG/WebP.',
+        cleanup: 'Behoud het B2-masterbestand, het 1920×1080 sRGB-beeld en de licentie/quitclaim-PDF; verwijder de chatfoto en blogfoto.'
+      }
+    }
   };
 
-  const CLEANUP_FILES = [
-    { id: 'f1', name: 'NK_posterA3_cmyk_v2.tif', sub: '3600×5080 px · CMYK PSO Coated v3', want: 'keep' },
-    { id: 'f2', name: 'NK_ig_1080x1350_srgb_v2.jpg', sub: '1080×1350 px · sRGB · 280 KB', want: 'keep' },
-    { id: 'f3', name: 'licentie_en_quitclaims.pdf', sub: 'Fictief rechten- & AVG-bewijs', want: 'keep' },
-    { id: 'f4', name: 'noordkade_wa_lowres.jpg', sub: '1050×1485 px (90 eff. ppi — afgekeurd)', want: 'trash' },
-    { id: 'f5', name: 'koffie_oud_kopie2.jpg', sub: 'Verouderde werkversie zonder rechten', want: 'trash' }
+  const STEPS = [
+    { id: 'source', shortLabel: 'Bronbeeld, ppi & rechten' },
+    { id: 'crop', shortLabel: 'Uitsnede & AVG in proef' },
+    { id: 'web', shortLabel: 'Webpixel-export' },
+    { id: 'cleanup', shortLabel: 'Asset-map opschonen' }
   ];
 
   G.registerExercise({
     id: 'ex2',
-    shortTitle: 'Beeldbewerking, effectieve ppi & rechten',
+    shortTitle: 'Beeldproef: uitsnede, eff. ppi & rechten',
     title: 'Oefening 2 — Beeldbewerking, effectieve ppi & rechtencheck',
     code: 'B1-K2-W1',
     pdfPage: 'KD p. 10 (vakkennis p. 9–10)',
-    totalSteps: 5,
-    menuDesc: 'Test op de PPI-werkbank hoe plaatsingsformaat (A6/A5/A3) en echte pixels de effectieve ppi bepalen, stel webpixelmaten in, los een fictieve auteurs-/AVG-check op en ruim de map op.',
-    context: 'Verwerk de campagne-assets voor Koffiebranderij Noordkade met echte werkbank-instellingen: effectieve ppi op eindformaat, webpixelmaten voor Instagram, fictieve rechtencheck en versiebeheer.',
+    totalSteps: 4,
+    menuDesc: 'Bedien één live beeldproef met wisselend bronbeeld: zie direct hoe uitsnede, eindformaat, echte pixels en rechten/AVG op elkaar inwerken, stel webpixels in en schoon de map op.',
+    context: 'Beoordeel en bewerk het wisselende bronbeeld in één bedienbare beeldproef: uitsnede beïnvloedt zowel AVG als effectieve ppi, en metadata-trucs leveren 0% scherptewinst op.',
     glossary: [
-      { term: 'Effectieve ppi', def: 'Formule: echte pixels ÷ (eindformaat in mm ÷ 25,4). Hoe groter het eindformaat, hoe lager de effectieve ppi bij gelijke pixels; metadata wijzigen geeft 0% kwaliteitswinst.' },
-      { term: 'sRGB vs. CMYK', def: 'sRGB voor web/Instagram op exacte pixelmaten; CMYK (casus: PSO Coated v3) voor drukwerk bij NoordPrint.' },
-      { term: 'Auteursrecht', def: 'Zonder geldige licentie of toestemming van de maker mag je geen foto commercieel gebruiken.' },
-      { term: 'AVG & quitclaim', def: 'Herkenbare personen (en zeker minderjarigen) mag je alleen met schriftelijke toestemming tonen; anders uitsnijden of anonimiseren.' }
+      { term: 'Effectieve ppi na uitsnede', def: 'Formule: (echte pixels × uitsnedefactor) ÷ (eindformaat in mm ÷ 25,4). Te ver inzoomen verlaagt de effectieve ppi; metadata wijzigen doet niets.' },
+      { term: 'sRGB vs. CMYK', def: 'CMYK (PSO Coated v3) voor drukwerk bij NoordPrint; sRGB op exacte pixelmaten voor Instagram of winkelscherm.' },
+      { term: 'Auteursrecht', def: 'Een scherp stockbeeld met watermerk of zonder geldige licentie mag je niet commercieel inzetten.' },
+      { term: 'AVG & quitclaim', def: 'Herkenbare bezoekers (zeker kinderen) zonder schriftelijke quitclaim moet je wegsnijden of anonimiseren.' }
     ],
-    mount: function (bodyEl, rootEl) {
+    mount: function (bodyEl, rootEl, opts) {
+      const initCase = opts && opts.variantIdx === 1 ? 'B' : 'A';
       const state = {
+        caseId: initCase,
         stepIdx: 0,
-        lastSvgStep: null,
         solved: {},
         errors: 0,
-        ppiSize: 'a3',         // 'a6' | 'a5' | 'a3'
-        ppiSource: 'whatsapp', // 'whatsapp' | 'metadata300' | 'master'
-        ppiColor: 'srgb',      // 'srgb' | 'cmyk'
-        webSize: '4000x5000',
+        showHint: false,
+        sourceId: 'wa_low',
+        sizeId: 'target',
+        printColor: 'srgb',
+        cropId: 'full',
+        webW: '',
+        webH: '',
         webColor: 'cmyk',
         webFmt: 'tiff',
-        crChoice: null,
-        avgTool: 'none',
         fileAction: { f1: 'keep', f2: 'keep', f3: 'keep', f4: 'keep', f5: 'keep' }
       };
 
+      function curCase() { return CASES[state.caseId]; }
+      function curSource() {
+        const c = curCase();
+        return c.sources.find(function (s) { return s.id === state.sourceId; }) || c.sources[0];
+      }
+      function curCrop() {
+        const c = curCase();
+        return c.crops.find(function (cr) { return cr.id === state.cropId; }) || c.crops[0];
+      }
+      function curSize() {
+        const c = curCase();
+        return c.testSizes.find(function (sz) { return sz.id === state.sizeId; }) || c.testSizes[2];
+      }
       function solvedCount() { return Object.keys(state.solved).length; }
       function nextOpenStep() {
         for (let i = 0; i < STEPS.length; i++) if (!state.solved[STEPS[i].id]) return i;
@@ -1707,559 +1976,432 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       }
 
       function calcEffPpi() {
-        const pxW = state.ppiSource === 'master' ? 3600 : 1050;
-        const mmW = SIZES[state.ppiSize].mmW;
-        return Math.round(pxW / (mmW / 25.4));
+        const src = curSource();
+        const cr = curCrop();
+        const sz = curSize();
+        const effectivePxW = Math.round(src.pxW * cr.factor);
+        return Math.round(effectivePxW / (sz.mmW / 25.4));
       }
 
-      // Bouw persistente SVG per stap zodat animaties binnen elke stap vloeiend werken!
-      function buildStepSVG(sid) {
-        if (sid === 'ppi') {
-          return (
-            '<svg id="ex2-svg" viewBox="0 0 600 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactieve effectieve PPI-werkbank met formaatkeuze A6, A5 en A3">' +
-              '<rect width="600" height="332" fill="#E9EEF4"/>' +
-              '<rect x="14" y="14" width="572" height="304" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-              '<rect x="14" y="14" width="572" height="36" rx="12" fill="#36404D"/><rect x="14" y="36" width="572" height="14" fill="#36404D"/>' +
-              '<text id="e2-hdr" x="28" y="37" fill="#FFFFFF" font-size="12.5" font-weight="700">PPI-werkbank · Eindformaat A3 (297 × 420 mm · Casus NoordPrint)</text>' +
-              '<text id="e2-loupe-lbl" x="34" y="76" fill="#36404D" font-size="11" font-weight="700">100% Detail-loep (A3)</text>' +
-              /* Korrelig detail-overlay (fade uit bij scherp beeld) */
-              '<g id="e2-sharp" class="svg-anim">' +
-                '<rect x="34" y="86" width="164" height="148" rx="6" fill="#FAF4EC" stroke="#D6C7B2"/>' +
-                '<path d="M98 110 Q94 100 102 94 M116 108 Q112 97 120 91 M134 110 Q130 100 138 94" stroke="#C85A32" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-                '<ellipse cx="116" cy="184" rx="46" ry="10" fill="#D9C5B0"/>' +
-                '<path d="M84 132 H148 V162 C148 178 134 186 116 186 C98 186 84 178 84 162 Z" fill="#3B2314"/>' +
-                '<path d="M148 140 C162 140 162 164 148 164" fill="none" stroke="#3B2314" stroke-width="5"/>' +
-                '<ellipse cx="116" cy="132" rx="32" ry="8" fill="#8C5A34"/>' +
-                '<path d="M106 132 Q116 124 126 132 Q116 138 106 132 Z" fill="#FAF4EC"/>' +
-              '</g>' +
-              '<g id="e2-pixelated" class="svg-anim">' +
-                '<rect x="34" y="86" width="164" height="126" rx="4" fill="#7C5638"/>' +
-                '<rect x="34" y="86" width="41" height="32" fill="#9A6B46"/><rect x="75" y="86" width="41" height="32" fill="#B6845C"/><rect x="116" y="86" width="41" height="32" fill="#6F4A2E"/><rect x="157" y="86" width="41" height="32" fill="#C99D73"/>' +
-                '<rect x="34" y="118" width="41" height="32" fill="#634027"/><rect x="75" y="118" width="41" height="32" fill="#3B2314"/><rect x="116" y="118" width="41" height="32" fill="#4E2F1B"/><rect x="157" y="118" width="41" height="32" fill="#8C5E3C"/>' +
-                '<rect x="34" y="150" width="41" height="32" fill="#C49A6C"/><rect x="75" y="150" width="41" height="32" fill="#DFC3A6"/><rect x="116" y="150" width="41" height="32" fill="#5E3C23"/><rect x="157" y="150" width="41" height="32" fill="#3B2314"/>' +
-                '<rect x="34" y="182" width="41" height="30" fill="#8C5E3C"/><rect x="75" y="182" width="41" height="30" fill="#6F4A2E"/><rect x="116" y="182" width="41" height="30" fill="#9A6B46"/><rect x="157" y="182" width="41" height="30" fill="#B6845C"/>' +
-              '</g>' +
-              '<rect id="e2-badge-bg" class="svg-anim" x="34" y="210" width="164" height="24" fill="#9A3412"/>' +
-              '<text id="e2-badge-txt" x="116" y="226" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">GEPIXELD · 90 EFF. PPI</text>' +
-              /* Rechter uitleg- & meterkaart */
-              '<rect x="218" y="66" width="350" height="234" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-              '<text x="234" y="90" fill="#36404D" font-size="11.5" font-weight="800">Effectieve ppi = echte pixels ÷ (mm ÷ 25,4)</text>' +
-              '<text x="234" y="114" fill="#586575" font-size="11.5">Echte pixels: <tspan id="e2-px" fill="#36404D" font-weight="700"></tspan></text>' +
-              '<text x="234" y="134" fill="#586575" font-size="11.5">PPI-metadata: <tspan id="e2-meta" fill="#36404D" font-weight="700"></tspan></text>' +
-              '<text x="234" y="154" fill="#586575" font-size="11.5">Kleurprofiel: <tspan id="e2-col" fill="#B45309" font-weight="700"></tspan></text>' +
-              '<text x="234" y="180" fill="#586575" font-size="11.5">Effectieve ppi: <tspan id="e2-eff" fill="#C2410C" font-weight="800" font-size="14"></tspan> (norm ≥ 300)</text>' +
-              '<rect x="234" y="192" width="284" height="16" rx="8" fill="#E2E8F0"/>' +
-              '<rect id="e2-bar" class="svg-anim" x="234" y="192" width="73" height="16" rx="8" fill="#C2410C"/>' +
-              '<line x1="' + (234 + Math.round(284 * 300 / 350)) + '" y1="186" x2="' + (234 + Math.round(284 * 300 / 350)) + '" y2="214" stroke="#36404D" stroke-width="2" stroke-dasharray="3,2"/>' +
-              '<text x="' + (234 + Math.round(284 * 300 / 350)) + '" y="227" text-anchor="middle" fill="#36404D" font-size="9.5" font-weight="700">300 eff. ppi</text>' +
-              '<rect id="e2-note-bg" class="svg-anim" x="234" y="240" width="318" height="46" rx="7" fill="#F0F9FF" stroke="#7DD3FC"/>' +
-              '<text id="e2-note-1" x="244" y="259" fill="#0369A1" font-size="10.5" font-weight="700"></text>' +
-              '<text id="e2-note-2" x="244" y="276" fill="#0369A1" font-size="9.8"></text>' +
-            '</svg>'
-          );
-        }
+      function switchCase(newId) {
+        if (state.caseId === newId) return;
+        state.caseId = newId;
+        state.stepIdx = 0;
+        state.solved = {};
+        state.errors = 0;
+        state.showHint = false;
+        state.sourceId = 'wa_low';
+        state.sizeId = 'target';
+        state.printColor = 'srgb';
+        state.cropId = 'full';
+        state.webW = '';
+        state.webH = '';
+        state.webColor = 'cmyk';
+        state.webFmt = 'tiff';
+        state.fileAction = { f1: 'keep', f2: 'keep', f3: 'keep', f4: 'keep', f5: 'keep' };
+        renderAll();
+      }
 
-        if (sid === 'web') {
-          return (
-            '<svg id="ex2-svg" viewBox="0 0 600 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Instagram webpixel-export preview op telefoon">' +
-              '<rect width="600" height="332" fill="#E9EEF4"/>' +
-              '<rect x="14" y="14" width="572" height="304" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-              '<rect x="14" y="14" width="572" height="36" rx="12" fill="#36404D"/><rect x="14" y="36" width="572" height="14" fill="#36404D"/>' +
-              '<text x="28" y="37" fill="#FFFFFF" font-size="12.5" font-weight="700">Social-export · Webpixelmaten &amp; sRGB (Instagram 4:5)</text>' +
-              '<rect x="44" y="68" width="144" height="232" rx="18" fill="#1E293B"/>' +
-              '<rect x="92" y="76" width="48" height="5" rx="3" fill="#475569"/>' +
-              '<rect id="e2w-screen" class="svg-anim" x="54" y="90" width="124" height="155" rx="4" fill="#CBD5E1"/>' +
-              '<circle id="e2w-dot" class="svg-anim" cx="116" cy="148" r="28" fill="#7C7C8A"/>' +
-              '<circle cx="116" cy="148" r="18" fill="#FAF4EC"/>' +
-              '<text x="116" y="198" text-anchor="middle" fill="#3B2314" font-size="11" font-weight="800">Noordkade</text>' +
-              '<text id="e2w-px" x="116" y="216" text-anchor="middle" fill="#9A3412" font-size="10" font-weight="700"></text>' +
-              '<text id="e2w-col" x="116" y="232" text-anchor="middle" fill="#9A3412" font-size="9.5" font-weight="700"></text>' +
-              '<rect x="218" y="68" width="350" height="232" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-              '<text x="234" y="94" fill="#36404D" font-size="12.5" font-weight="800">Live export-controle</text>' +
-              '<text x="234" y="124" fill="#586575" font-size="12">Webpixelmaat: <tspan id="e2w-l1" font-weight="700"></tspan></text>' +
-              '<text x="234" y="152" fill="#586575" font-size="12">Kleurruimte: <tspan id="e2w-l2" font-weight="700"></tspan></text>' +
-              '<text x="234" y="180" fill="#586575" font-size="12">Bestandsformaat: <tspan id="e2w-l3" font-weight="700"></tspan></text>' +
-              '<text x="234" y="208" fill="#586575" font-size="12">Geschatte grootte: <tspan id="e2w-l4" fill="#36404D" font-weight="700"></tspan></text>' +
-              '<rect id="e2w-box" class="svg-anim" x="234" y="228" width="318" height="52" rx="8" fill="#F0F9FF" stroke="#7DD3FC"/>' +
-              '<text id="e2w-b1" x="246" y="250" font-size="11" font-weight="700"></text>' +
-              '<text id="e2w-b2" x="246" y="267" font-size="10.5"></text>' +
-            '</svg>'
-          );
-        }
+      // ÉÉN geïntegreerde, bedienbare Beeldproef-SVG (uitsnede + 100% loep + rechten + AVG + asset-balk!)
+      function buildUnifiedProofSVG() {
+        const c = curCase();
+        const src = curSource();
+        const cr = curCrop();
+        const sz = curSize();
+        const effPxW = Math.round(src.pxW * cr.factor);
+        const effPpi = calcEffPpi();
+        const isSharp = effPpi >= c.ppiNorm;
+        const ppiRatio = Math.min(1, effPpi / (c.ppiNorm * 1.25));
+        const ppiBarW = Math.round(176 * ppiRatio);
+        const ppiColor = isSharp ? '#15803D' : effPpi >= Math.round(c.ppiNorm * 0.6) ? '#D97706' : '#C2410C';
+        const isSafeLeft = c.safeSide === 'left';
 
-        if (sid === 'copyright') {
-          return (
-            '<svg id="ex2-svg" viewBox="0 0 600 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fictieve auteursrechtcheck op koffiebonenfoto">' +
-              '<rect width="600" height="332" fill="#E9EEF4"/>' +
-              '<rect x="14" y="14" width="572" height="304" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-              '<rect x="14" y="14" width="572" height="36" rx="12" fill="#36404D"/><rect x="14" y="36" width="572" height="14" fill="#36404D"/>' +
-              '<text x="28" y="37" fill="#FFFFFF" font-size="12.5" font-weight="700">Fictieve auteursrechtcheck · Beeldmateriaal koffiebonen</text>' +
-              '<rect id="e2c-photo" class="svg-anim" x="34" y="70" width="230" height="222" rx="10" fill="#57463B" stroke="#C2410C" stroke-width="2.5"/>' +
-              '<ellipse cx="96" cy="138" rx="28" ry="18" transform="rotate(-25 96 138)" fill="#2D190E"/>' +
-              '<path d="M74 146 Q96 132 118 130" stroke="#A47148" stroke-width="2.5" fill="none"/>' +
-              '<ellipse cx="168" cy="148" rx="30" ry="19" transform="rotate(20 168 148)" fill="#2D190E"/>' +
-              '<path d="M144 140 Q168 152 192 156" stroke="#A47148" stroke-width="2.5" fill="none"/>' +
-              '<ellipse cx="132" cy="208" rx="32" ry="20" transform="rotate(-10 132 208)" fill="#2D190E"/>' +
-              '<path d="M104 212 Q132 204 160 204" stroke="#A47148" stroke-width="2.5" fill="none"/>' +
-              '<g id="e2c-wm" class="svg-anim" transform="rotate(-18 149 180)"><rect x="46" y="158" width="206" height="36" rx="6" fill="#9A3412" fill-opacity="0.92"/><text x="149" y="181" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">GEEN LICENTIEBEWIJS</text></g>' +
-              '<g id="e2c-seal" class="svg-anim" opacity="0"><rect x="46" y="250" width="206" height="28" rx="14" fill="#15803D"/><text x="149" y="268" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">✓ LICENTIE #IJ-2026-12</text></g>' +
-              '<rect x="284" y="70" width="284" height="222" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-              '<text x="300" y="98" fill="#36404D" font-size="12.5" font-weight="800">Fictief beeld-dossier</text>' +
-              '<text x="300" y="128" fill="#586575" font-size="11.5">Bestand: <tspan id="e2c-f" fill="#36404D" font-weight="700"></tspan></text>' +
-              '<text x="300" y="156" fill="#586575" font-size="11.5">Maker: <tspan id="e2c-m" fill="#36404D" font-weight="700"></tspan></text>' +
-              '<text x="300" y="184" fill="#586575" font-size="11.5">Gebruiksrecht: <tspan id="e2c-r" font-weight="700"></tspan></text>' +
-              '<rect id="e2c-box" class="svg-anim" x="300" y="212" width="252" height="60" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>' +
-              '<text id="e2c-b1" x="312" y="236" font-size="11" font-weight="700"></text>' +
-              '<text id="e2c-b2" x="312" y="254" font-size="10"></text>' +
-            '</svg>'
-          );
-        }
+        // Posities van barista/brander (met quitclaim) vs. bezoeker+kind (zonder quitclaim) spiegelen per casus!
+        const safeX = isSafeLeft ? 102 : 272;
+        const guestX = isSafeLeft ? 276 : 98;
+        const r = cr.rect;
 
-        if (sid === 'avg') {
-          return (
-            '<svg id="ex2-svg" viewBox="0 0 600 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fictieve AVG-portretcheck in de koffiebar met uitsnijkader">' +
-              '<rect width="600" height="332" fill="#E9EEF4"/>' +
-              '<rect x="14" y="14" width="572" height="304" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-              '<rect x="14" y="14" width="572" height="36" rx="12" fill="#36404D"/><rect x="14" y="36" width="572" height="14" fill="#36404D"/>' +
-              '<text x="28" y="37" fill="#FFFFFF" font-size="12.5" font-weight="700">Fictieve AVG-portretcheck · Foto buurtproeverij</text>' +
-              '<rect x="34" y="68" width="532" height="226" rx="10" fill="#F3ECE3" stroke="#CBD5E1" stroke-width="1.5"/>' +
-              '<rect x="34" y="220" width="532" height="74" fill="#7C5638"/>' +
-              '<circle cx="152" cy="142" r="24" fill="#E8C3A0"/>' +
-              '<path d="M116 220 C116 184 188 184 188 220 Z" fill="#3B2314"/>' +
-              '<rect x="74" y="82" width="156" height="26" rx="13" fill="#15803D"/>' +
-              '<text x="152" y="99" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">✓ Barista · Quitclaim #QC-04</text>' +
-              '<rect x="220" y="168" width="66" height="52" rx="6" fill="#475569"/>' +
-              '<rect x="232" y="182" width="42" height="18" rx="3" fill="#CBD5E1"/>' +
-              '<g id="e2a-guests" class="svg-anim">' +
-                '<circle cx="394" cy="138" r="22" fill="#DEB896"/>' +
-                '<path d="M362 220 C362 184 426 184 426 220 Z" fill="#334155"/>' +
-                '<circle cx="476" cy="164" r="16" fill="#E6C2A3"/>' +
-                '<path d="M452 220 C452 194 500 194 500 220 Z" fill="#0369A1"/>' +
-              '</g>' +
-              '<g id="e2a-warn" class="svg-anim">' +
-                '<rect x="346" y="106" width="182" height="122" rx="8" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="6,4"/>' +
-                '<rect x="346" y="78" width="196" height="24" rx="12" fill="#C2410C"/>' +
-                '<text x="444" y="94" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">⚠ Bezoeker + kind · GEEN quitclaim</text>' +
-              '</g>' +
-              '<g id="e2a-crop" class="svg-anim" opacity="0">' +
-                '<rect x="328" y="68" width="238" height="226" fill="#1E293B" fill-opacity="0.78"/>' +
-                '<rect x="34" y="68" width="294" height="226" fill="none" stroke="#15803D" stroke-width="3.5" stroke-dasharray="8,4"/>' +
-                '<rect x="356" y="156" width="184" height="44" rx="8" fill="#15803D"/>' +
-                '<text x="448" y="175" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">✓ UITGESNEDEN / GEBLURD</text>' +
-                '<text x="448" y="191" text-anchor="middle" fill="#DCFCE7" font-size="9.5">Geen herkenbare bezoekers in beeld</text>' +
-              '</g>' +
-            '</svg>'
-          );
-        }
+        // Asset-map onderbalk
+        const keptCnt = c.files.filter(function (f) { return state.fileAction[f.id] === 'keep'; }).length;
+        const trashCnt = c.files.length - keptCnt;
 
-        // Stap 5: Map opschonen met strakke vector-iconen (geen emoji's, geen afgekapte extensies!)
         return (
-          '<svg id="ex2-svg" viewBox="0 0 600 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projectmap Studio IJ-Oever met goedgekeurde bestanden en prullenbak">' +
-            '<rect width="600" height="332" fill="#E9EEF4"/>' +
-            '<rect x="14" y="14" width="572" height="304" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>' +
-            '<rect x="14" y="14" width="572" height="36" rx="12" fill="#36404D"/><rect x="14" y="36" width="572" height="14" fill="#36404D"/>' +
-            '<text x="28" y="37" fill="#FFFFFF" font-size="12.5" font-weight="700">Versiebeheer · Asset-map opschonen</text>' +
-            /* Links: Eindmap (264px breed) */
-            '<rect id="e2f-keep-box" class="svg-anim" x="28" y="66" width="264" height="236" rx="10" fill="#ECFDF5" stroke="#86EFAC" stroke-width="2"/>' +
-            /* Vector map-icoon */
-            '<path d="M44 80 h8 l3 3 h10 v13 h-21 z" fill="#15803D"/>' +
-            '<text id="e2f-keep-hdr" x="72" y="92" fill="#14532D" font-size="11.5" font-weight="800">Goedgekeurde eindmap (5)</text>' +
-            /* Rechts: Prullenbak (264px breed) */
-            '<rect x="308" y="66" width="264" height="236" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>' +
-            /* Vector prullenbak-icoon */
-            '<path d="M322 82 h14 M325 82 v-2 h8 v2 M324 85 l1 11 h8 l1 -11" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<text id="e2f-trash-hdr" x="344" y="92" fill="#9A3412" font-size="11.5" font-weight="800">Verwijderen (0)</text>' +
-            '<g id="e2f-items"></g>' +
+          '<svg id="ex2-svg" viewBox="0 0 600 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bedienbare beeldproef met uitsnede, effectieve ppi-loep en gebruiksrechten">' +
+            '<rect width="600" height="374" fill="#1E293B"/>' +
+            /* Bovenbalk */
+            '<rect x="10" y="8" width="580" height="32" rx="7" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="22" y="28" fill="#F8FAFC" font-size="11.2" font-weight="800">Beeldproef Studio IJ-Oever · ' + G.esc(c.sceneName) + '</text>' +
+            '<text x="578" y="28" text-anchor="end" fill="#94A3B8" font-size="9.6" font-weight="700">' + G.esc(sz.label) + ' · Norm ≥ ' + c.ppiNorm + ' eff. ppi</text>' +
+
+            /* LINKERVLAK: BEDIENBARE BEELDPROEF (bronfoto + uitsnijkader + watermerk + 100%-loep) */
+            '<rect x="14" y="48" width="344" height="242" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text x="24" y="65" fill="#36404D" font-size="10.2" font-weight="800">Live Beeldproef (klik uitsnede of gebruik knoppen rechts)</text>' +
+
+            /* Fotoscène */
+            '<rect x="24" y="74" width="324" height="186" rx="6" fill="' + (c.id === 'A' ? '#F3ECE3' : '#E8F0EC') + '" stroke="#94A3B8"/>' +
+            /* Achtergrond-balie / terras */
+            '<rect x="24" y="204" width="324" height="56" fill="' + (c.id === 'A' ? '#7C5638' : '#64748B') + '"/>' +
+            /* Espressomachine / koffiebrander midden */
+            '<rect x="160" y="160" width="52" height="44" rx="5" fill="#334155"/>' +
+            '<rect x="170" y="172" width="32" height="14" rx="2" fill="#CBD5E1"/>' +
+            '<path d="M178 156 Q176 148 182 144 M192 155 Q190 147 196 143" stroke="#C85A32" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+
+            /* Goedgekeurd persoon (Barista / Brander met quitclaim) */
+            '<g>' +
+              '<circle cx="' + safeX + '" cy="138" r="20" fill="#E8C3A0"/>' +
+              '<path d="M' + (safeX - 30) + ' 204 C' + (safeX - 30) + ' 172 ' + (safeX + 30) + ' 172 ' + (safeX + 30) + ' 204 Z" fill="#3B2314"/>' +
+              '<rect x="' + (safeX - 58) + '" y="84" width="116" height="20" rx="10" fill="#15803D"/>' +
+              '<text x="' + safeX + '" y="97" text-anchor="middle" fill="#FFFFFF" font-size="8.6" font-weight="700">✓ ' + (c.id === 'A' ? 'Barista · #QC-04' : 'Brander · #QC-09') + '</text>' +
+            '</g>' +
+
+            /* Bezoeker + kind zonder quitclaim */
+            '<g>' +
+              '<circle cx="' + (guestX - 14) + '" cy="136" r="18" fill="#DEB896"/>' +
+              '<path d="M' + (guestX - 40) + ' 204 C' + (guestX - 40) + ' 174 ' + (guestX + 12) + ' 174 ' + (guestX + 12) + ' 204 Z" fill="#334155"/>' +
+              '<circle cx="' + (guestX + 32) + '" cy="158" r="13" fill="#E6C2A3"/>' +
+              '<path d="M' + (guestX + 14) + ' 204 C' + (guestX + 14) + ' 184 ' + (guestX + 50) + ' 184 ' + (guestX + 50) + ' 204 Z" fill="#0369A1"/>' +
+              '<rect x="' + (guestX - 46) + '" y="110" width="106" height="92" rx="6" fill="none" stroke="' + (cr.avgOk ? '#94A3B8' : '#C2410C') + '" stroke-width="2" stroke-dasharray="5,3"/>' +
+              '<rect x="' + (guestX - 56) + '" y="84" width="126" height="20" rx="10" fill="' + (cr.avgOk ? '#475569' : '#C2410C') + '"/>' +
+              '<text x="' + (guestX + 7) + '" y="97" text-anchor="middle" fill="#FFFFFF" font-size="8.2" font-weight="700">' + (cr.avgOk ? 'Buiten uitsnede ✓' : 'Bezoeker · geen quitclaim') + '</text>' +
+            '</g>' +
+
+            /* Buiten-uitsnede verduistering (4 stroken rondom actief uitsnijkader r) */
+            '<g opacity="0.62" fill="#0F172A">' +
+              '<rect class="svg-anim" x="24" y="74" width="324" height="' + Math.max(0, r.y - 74) + '"/>' +
+              '<rect class="svg-anim" x="24" y="' + (r.y + r.h) + '" width="324" height="' + Math.max(0, 260 - (r.y + r.h)) + '"/>' +
+              '<rect class="svg-anim" x="24" y="' + r.y + '" width="' + Math.max(0, r.x - 24) + '" height="' + r.h + '"/>' +
+              '<rect class="svg-anim" x="' + (r.x + r.w) + '" y="' + r.y + '" width="' + Math.max(0, 348 - (r.x + r.w)) + '" height="' + r.h + '"/>' +
+            '</g>' +
+            /* Actief uitsnijkader */
+            '<rect id="e2-crop-frame" class="svg-anim" x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="' + (cr.avgOk && isSharp ? '#22C55E' : '#F59E0B') + '" stroke-width="2.6" stroke-dasharray="6,3"/>' +
+
+            /* Watermerk of Licentiestempel */
+            (!src.licensed
+              ? '<g transform="rotate(-14 186 164)"><rect x="78" y="148" width="216" height="28" rx="5" fill="#9A3412" fill-opacity="0.9"/><text x="186" y="166" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">' + G.esc(src.wm) + '</text></g>'
+              : '<g><rect x="228" y="232" width="114" height="22" rx="11" fill="#15803D"/><text x="285" y="246" text-anchor="middle" fill="#FFFFFF" font-size="8.6" font-weight="800">✓ ' + (c.id === 'A' ? '#IJ-2026-12' : '#IJ-2026-19') + '</text></g>') +
+
+            /* 100% Detail-Loep (linksonder in beeldproef — toont letterlijk gepixeld vs scherp!) */
+            '<g>' +
+              '<rect x="28" y="190" width="90" height="66" rx="7" fill="#FFFFFF" stroke="' + ppiColor + '" stroke-width="2.4"/>' +
+              (isSharp
+                ? '<rect x="33" y="195" width="80" height="40" rx="3" fill="#FAF4EC"/>' +
+                  '<path d="M58 208 H88 V220 C88 228 81 232 73 232 C65 232 58 228 58 220 Z" fill="#3B2314"/>' +
+                  '<ellipse cx="73" cy="208" rx="15" ry="4" fill="#C85A32"/>'
+                : '<rect x="33" y="195" width="20" height="20" fill="#7C5638"/><rect x="53" y="195" width="20" height="20" fill="#3B2314"/><rect x="73" y="195" width="20" height="20" fill="#B6845C"/><rect x="93" y="195" width="20" height="20" fill="#6F4A2E"/>' +
+                  '<rect x="33" y="215" width="20" height="20" fill="#C49A6C"/><rect x="53" y="215" width="20" height="20" fill="#5E3C23"/><rect x="73" y="215" width="20" height="20" fill="#3B2314"/><rect x="93" y="215" width="20" height="20" fill="#9A6B46"/>') +
+              '<rect x="33" y="236" width="80" height="16" rx="3" fill="' + ppiColor + '"/>' +
+              '<text id="e2-loupe-ppi" x="73" y="247" text-anchor="middle" fill="#FFFFFF" font-size="8.4" font-weight="800">' + (isSharp ? 'SCHERP' : 'GEPIXELD') + ' ' + effPpi + ' ppi</text>' +
+            '</g>' +
+
+            /* Ondertitel onder beeldproef */
+            '<text x="24" y="279" fill="#586575" font-size="9" font-weight="700">Bron: ' + src.pxW + '×' + src.pxH + ' px · Na uitsnede (' + Math.round(cr.factor * 100) + '%): ' + effPxW + ' px · Metadata: ' + src.metaPpi + ' ppi</text>' +
+
+            /* RECHTERVLAK: LIVE METERS (Effectieve PPI + Rechten/AVG + Kleur/Web) */
+            '<rect x="368" y="48" width="222" height="242" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text x="380" y="68" fill="#36404D" font-size="10.8" font-weight="800">Live Beeldanalyse</text>' +
+
+            /* Meter 1: Effectieve PPI */
+            '<text x="380" y="90" fill="#586575" font-size="9.5" font-weight="700">1. Effectieve ppi op ' + G.esc(sz.label) + '</text>' +
+            '<text id="e2-eff-txt" x="578" y="90" text-anchor="end" fill="' + ppiColor + '" font-size="11.5" font-weight="800">' + effPpi + ' ppi</text>' +
+            '<rect x="380" y="97" width="198" height="12" rx="6" fill="#E2E8F0"/>' +
+            '<rect class="svg-anim" x="380" y="97" width="' + Math.min(198, ppiBarW) + '" height="12" rx="6" fill="' + ppiColor + '"/>' +
+            '<line x1="' + (380 + Math.round(176 * (1 / 1.25))) + '" y1="93" x2="' + (380 + Math.round(176 * (1 / 1.25))) + '" y2="113" stroke="#36404D" stroke-width="1.8" stroke-dasharray="2,2"/>' +
+            '<text x="380" y="122" fill="#586575" font-size="8.4">' + effPxW + ' px ÷ (' + sz.mmW + ' ÷ 25,4) · norm ≥ ' + c.ppiNorm + '</text>' +
+
+            /* Meter 2: Gebruiksrechten & AVG */
+            '<line x1="380" y1="132" x2="578" y2="132" stroke="#E2E8F0"/>' +
+            '<text x="380" y="148" fill="#586575" font-size="9.5" font-weight="700">2. Rechten &amp; AVG</text>' +
+            '<rect x="380" y="156" width="198" height="22" rx="5" fill="' + (src.licensed ? '#ECFDF5' : '#FFF7ED') + '" stroke="' + (src.licensed ? '#86EFAC' : '#FDBA74') + '"/>' +
+            '<text x="388" y="170" fill="' + (src.licensed ? '#15803D' : '#9A3412') + '" font-size="8.8" font-weight="700">Auteursrecht: ' + G.esc(src.licensed ? 'Geldige licentie ✓' : 'Ontbreekt / watermerk') + '</text>' +
+            '<rect x="380" y="184" width="198" height="22" rx="5" fill="' + (cr.avgOk ? '#ECFDF5' : '#FFF7ED') + '" stroke="' + (cr.avgOk ? '#86EFAC' : '#FDBA74') + '"/>' +
+            '<text x="388" y="198" fill="' + (cr.avgOk ? '#15803D' : '#9A3412') + '" font-size="8.8" font-weight="700">AVG-portretten: ' + (cr.avgOk ? 'Alleen met quitclaim ✓' : 'Bezoeker zonder quitclaim') + '</text>' +
+
+            /* Meter 3: Drukprofiel & Webexport */
+            '<line x1="380" y1="216" x2="578" y2="216" stroke="#E2E8F0"/>' +
+            '<text x="380" y="232" fill="#586575" font-size="9.5" font-weight="700">3. Profiel &amp; Online Export</text>' +
+            '<text x="380" y="250" fill="#36404D" font-size="9.2">Druk: <tspan font-weight="800" fill="' + (state.printColor === 'cmyk' ? '#15803D' : '#9A3412') + '">' + (state.printColor === 'cmyk' ? 'CMYK PSO Coated v3' : 'sRGB (scherm)') + '</tspan></text>' +
+            '<text x="380" y="268" fill="#36404D" font-size="9.2">Web: <tspan font-weight="800" fill="' + (state.solved.web ? '#15803D' : '#586575') + '">' + (state.webW || '—') + '×' + (state.webH || '—') + ' px · ' + state.webColor.toUpperCase() + '</tspan></text>' +
+
+            /* ONDERBALK: ASSET-MAP OVERZICHT */
+            '<rect x="14" y="298" width="576" height="64" rx="9" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="26" y="317" fill="#F8FAFC" font-size="10.2" font-weight="800">Projectmap Studio IJ-Oever · Eindmap (' + keptCnt + ') vs. Prullenbak (' + trashCnt + ')</text>' +
+            c.files.map(function (f, i) {
+              const x = 26 + i * 112;
+              const isKeep = state.fileAction[f.id] === 'keep';
+              const shortN = f.name.length > 15 ? f.name.slice(0, 14) + '…' : f.name;
+              return (
+                '<rect x="' + x + '" y="325" width="106" height="28" rx="5" fill="' + (isKeep ? '#14532D' : '#431407') + '" stroke="' + (isKeep ? '#22C55E' : '#EA580C') + '"/>' +
+                '<text x="' + (x + 6) + '" y="337" fill="#F8FAFC" font-size="7.6" font-weight="700">' + G.esc(shortN) + '</text>' +
+                '<text x="' + (x + 6) + '" y="348" fill="' + (isKeep ? '#86EFAC' : '#FDBA74') + '" font-size="7.2">' + (isKeep ? 'Behouden' : 'Verwijderen') + '</text>'
+              );
+            }).join('') +
           '</svg>'
         );
       }
 
-      function syncSVG() {
-        const sid = STEPS[state.stepIdx].id;
-        const stage = bodyEl.querySelector('[data-svg-stage]');
-        if (state.lastSvgStep !== sid) {
-          stage.innerHTML = buildStepSVG(sid);
-          state.lastSvgStep = sid;
-        }
-        const svg = stage.querySelector('#ex2-svg');
-        if (!svg) return;
-
-        if (sid === 'ppi') {
-          const isMaster = state.ppiSource === 'master';
-          const isMeta = state.ppiSource === 'metadata300';
-          const effPpi = calcEffPpi();
-          const sz = SIZES[state.ppiSize];
-          const isSharp = effPpi >= 300;
-          const barW = Math.round(284 * Math.min(1, effPpi / 350));
-          const barCol = isSharp ? '#15803D' : effPpi >= 180 ? '#D97706' : '#C2410C';
-          const readyForA3 = state.ppiSize === 'a3' && isMaster && state.ppiColor === 'cmyk';
-
-          svg.querySelector('#e2-hdr').textContent = 'PPI-werkbank · Eindformaat ' + sz.label + ' · Casus NoordPrint';
-          svg.querySelector('#e2-loupe-lbl').textContent = '100% Detail-loep (' + state.ppiSize.toUpperCase() + ')';
-          svg.querySelector('#e2-pixelated').setAttribute('opacity', isSharp ? '0' : '1');
-          svg.querySelector('#e2-badge-bg').setAttribute('fill', barCol);
-          svg.querySelector('#e2-badge-txt').textContent = (isSharp ? 'SCHERP · ' : 'TE GROF · ') + effPpi + ' EFF. PPI';
-          svg.querySelector('#e2-px').textContent = isMaster ? '3600 × 5080 px (master.tif)' : '1050 × 1485 px (WhatsApp)';
-          const mEl = svg.querySelector('#e2-meta');
-          mEl.textContent = isMaster ? '300 ppi (echt detail)' : isMeta ? '300 ppi (alleen metadata!)' : '72 ppi';
-          mEl.setAttribute('fill', isMeta ? '#9A3412' : '#36404D');
-          const cEl = svg.querySelector('#e2-col');
-          cEl.textContent = state.ppiColor === 'cmyk' ? 'CMYK · PSO Coated v3' : 'sRGB (schermprofiel)';
-          cEl.setAttribute('fill', state.ppiColor === 'cmyk' ? '#15803D' : '#B45309');
-          const eEl = svg.querySelector('#e2-eff');
-          eEl.textContent = effPpi + ' eff. ppi';
-          eEl.setAttribute('fill', barCol);
-          const bar = svg.querySelector('#e2-bar');
-          bar.setAttribute('width', String(barW));
-          bar.setAttribute('fill', barCol);
-
-          const nBg = svg.querySelector('#e2-note-bg');
-          const n1 = svg.querySelector('#e2-note-1');
-          const n2 = svg.querySelector('#e2-note-2');
-          if (isMeta) {
-            nBg.setAttribute('fill', '#FFF7ED'); nBg.setAttribute('stroke', '#FDBA74');
-            n1.setAttribute('fill', '#9A3412'); n2.setAttribute('fill', '#9A3412');
-            n1.textContent = '⚠ Metadata = 300 ppi, maar pixels blijven 1050×1485!';
-            n2.textContent = 'Op ' + state.ppiSize.toUpperCase() + ' blijft de echte scherpte ' + effPpi + ' eff. ppi (0% winst).';
-          } else if (readyForA3) {
-            nBg.setAttribute('fill', '#ECFDF5'); nBg.setAttribute('stroke', '#86EFAC');
-            n1.setAttribute('fill', '#15803D'); n2.setAttribute('fill', '#15803D');
-            n1.textContent = '✓ Voldoet aan opdracht A3 + casus NoordPrint';
-            n2.textContent = 'Klik op Controleer drukfoto om deze asset goed te keuren.';
-          } else if (state.ppiSize !== 'a3') {
-            nBg.setAttribute('fill', '#F0F9FF'); nBg.setAttribute('stroke', '#7DD3FC');
-            n1.setAttribute('fill', '#0369A1'); n2.setAttribute('fill', '#0369A1');
-            n1.textContent = 'Zie je het? Kleiner formaat = hogere effectieve ppi!';
-            n2.textContent = 'Voor deze opdracht (A3-poster) moet je op A3 ≥ 300 halen.';
-          } else {
-            nBg.setAttribute('fill', '#F0F9FF'); nBg.setAttribute('stroke', '#7DD3FC');
-            n1.setAttribute('fill', '#0369A1'); n2.setAttribute('fill', '#0369A1');
-            n1.textContent = 'Test formaat (A6/A5/A3) of metadata vs. master.';
-            n2.textContent = 'Kies voor oplevering: A3 + Masterbestand + CMYK.';
-          }
-          return;
-        }
-
-        if (sid === 'web') {
-          const szOk = state.webSize === '1080x1350';
-          const colOk = state.webColor === 'srgb';
-          const fmtOk = state.webFmt === 'jpg';
-          const allOk = szOk && colOk && fmtOk;
-          const kb = state.webFmt === 'tiff' ? '78 MB (te zwaar!)' : state.webSize === '4000x5000' ? '4,8 MB' : state.webSize === '600x750' ? '95 KB (wazig)' : '280 KB (optimaal)';
-          svg.querySelector('#e2w-screen').setAttribute('fill', colOk ? '#FAF4EC' : '#CBD5E1');
-          svg.querySelector('#e2w-dot').setAttribute('fill', colOk ? '#C85A32' : '#7C7C8A');
-          svg.querySelector('#e2w-px').textContent = state.webSize.replace('x', ' × ') + ' px';
-          svg.querySelector('#e2w-px').setAttribute('fill', szOk ? '#15803D' : '#9A3412');
-          svg.querySelector('#e2w-col').textContent = colOk ? 'sRGB' : 'CMYK!';
-          svg.querySelector('#e2w-col').setAttribute('fill', colOk ? '#15803D' : '#9A3412');
-          const l1 = svg.querySelector('#e2w-l1'); l1.textContent = state.webSize.replace('x', ' × ') + ' px ' + (szOk ? '✓' : '!'); l1.setAttribute('fill', szOk ? '#15803D' : '#C2410C');
-          const l2 = svg.querySelector('#e2w-l2'); l2.textContent = colOk ? 'sRGB ✓' : 'CMYK (kleurfout) !'; l2.setAttribute('fill', colOk ? '#15803D' : '#C2410C');
-          const l3 = svg.querySelector('#e2w-l3'); l3.textContent = fmtOk ? 'JPG / WebP ✓' : 'TIFF (78 MB) !'; l3.setAttribute('fill', fmtOk ? '#15803D' : '#C2410C');
-          svg.querySelector('#e2w-l4').textContent = kb;
-          const box = svg.querySelector('#e2w-box');
-          box.setAttribute('fill', allOk ? '#ECFDF5' : '#F0F9FF'); box.setAttribute('stroke', allOk ? '#86EFAC' : '#7DD3FC');
-          const b1 = svg.querySelector('#e2w-b1'); b1.textContent = allOk ? '✓ Alle 3 webinstellingen kloppen!' : 'Online draait om pixelmaten + sRGB,'; b1.setAttribute('fill', allOk ? '#15803D' : '#0369A1');
-          const b2 = svg.querySelector('#e2w-b2'); b2.textContent = allOk ? 'Klik op Exporteer webbeeld om af te ronden.' : 'niet om een "72 ppi"-instelling.'; b2.setAttribute('fill', allOk ? '#15803D' : '#0369A1');
-          return;
-        }
-
-        if (sid === 'copyright') {
-          const ok = Boolean(state.solved.copyright);
-          svg.querySelector('#e2c-photo').setAttribute('fill', ok ? '#4A2C1A' : '#57463B');
-          svg.querySelector('#e2c-photo').setAttribute('stroke', ok ? '#15803D' : '#C2410C');
-          svg.querySelector('#e2c-wm').setAttribute('opacity', ok ? '0' : '1');
-          svg.querySelector('#e2c-seal').setAttribute('opacity', ok ? '1' : '0');
-          svg.querySelector('#e2c-f').textContent = ok ? 'bonen_sanne_vermeer.tif' : 'koffiebonen-gratis-site.jpg';
-          svg.querySelector('#e2c-m').textContent = ok ? 'Sanne Vermeer (eigen opdracht)' : 'Onbekend (blog-download)';
-          const r = svg.querySelector('#e2c-r'); r.textContent = ok ? 'Gedocumenteerd ✓' : 'Ontbreekt ⚠'; r.setAttribute('fill', ok ? '#15803D' : '#C2410C');
-          const bx = svg.querySelector('#e2c-box'); bx.setAttribute('fill', ok ? '#ECFDF5' : '#FFF7ED'); bx.setAttribute('stroke', ok ? '#86EFAC' : '#FDBA74');
-          const b1 = svg.querySelector('#e2c-b1'); b1.textContent = ok ? '✓ Rechtmatig gebruik geborgd' : '⚠ Risico op auteursrechtclaim'; b1.setAttribute('fill', ok ? '#15803D' : '#9A3412');
-          const b2 = svg.querySelector('#e2c-b2'); b2.textContent = ok ? 'Licentie opgeslagen in projectmap.' : 'Kies rechts de juiste herstelactie.'; b2.setAttribute('fill', ok ? '#15803D' : '#9A3412');
-          return;
-        }
-
-        if (sid === 'avg') {
-          const cropped = state.avgTool === 'blur_crop';
-          svg.querySelector('#e2a-guests').setAttribute('opacity', cropped ? '0.2' : '1');
-          svg.querySelector('#e2a-warn').setAttribute('opacity', cropped ? '0' : '1');
-          svg.querySelector('#e2a-crop').setAttribute('opacity', cropped ? '1' : '0');
-          return;
-        }
-
-        // Stap 5: Volledige bestandsnamen zonder afkapping
-        const kept = CLEANUP_FILES.filter(function (f) { return state.fileAction[f.id] === 'keep'; });
-        const trashed = CLEANUP_FILES.filter(function (f) { return state.fileAction[f.id] === 'trash'; });
-        const allRight = CLEANUP_FILES.every(function (f) { return state.fileAction[f.id] === f.want; });
-        svg.querySelector('#e2f-keep-box').setAttribute('stroke', allRight && state.solved.cleanup ? '#15803D' : '#86EFAC');
-        svg.querySelector('#e2f-keep-hdr').textContent = 'Goedgekeurde eindmap (' + kept.length + ')';
-        svg.querySelector('#e2f-trash-hdr').textContent = 'Verwijderen (' + trashed.length + ')';
-        const itemsHtml =
-          kept.map(function (f, i) {
-            const bad = f.want === 'trash';
-            return '<rect x="40" y="' + (106 + i * 36) + '" width="240" height="28" rx="6" fill="#FFFFFF" stroke="' + (bad ? '#FDBA74' : '#86EFAC') + '"/>' +
-              '<text x="50" y="' + (124 + i * 36) + '" fill="#36404D" font-size="10" font-weight="700">' + G.esc(f.name) + '</text>';
-          }).join('') +
-          trashed.map(function (f, i) {
-            return '<rect x="320" y="' + (106 + i * 36) + '" width="240" height="28" rx="6" fill="#FFFFFF" stroke="#FDBA74"/>' +
-              '<text x="330" y="' + (124 + i * 36) + '" fill="#7C2D12" font-size="10" font-weight="600">' + G.esc(f.name) + '</text>';
-          }).join('');
-        svg.querySelector('#e2f-items').innerHTML = itemsHtml;
-      }
-
-      function renderRightOnly(fb) {
-        G.updateHud(rootEl, solvedCount(), STEPS.length, state.errors);
-        bodyEl.querySelector('[data-step-badge]').textContent = STEPS[state.stepIdx].shortLabel;
-        syncSVG();
-
+      function renderRightPanel() {
+        const c = curCase();
         const sid = STEPS[state.stepIdx].id;
         const isSolved = Boolean(state.solved[sid]);
         const nextIdx = nextOpenStep();
         const stepper = G.renderStepper(STEPS, state.stepIdx, function (st) { return state.solved[st.id] ? 'solved' : 'open'; });
-        const nextBtnHtml = isSolved && nextIdx !== -1
+        const nextBtn = isSolved && nextIdx !== -1
           ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende stap →</button>'
           : '';
+        const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(c.hints[sid]) + '</div>' : '';
 
-        const rp = bodyEl.querySelector('[data-right-pane]');
-        if (sid === 'ppi') {
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>Drukfoto A3 (casus NoordPrint: ≥ 300 eff. ppi, CMYK PSO Coated v3)</h4><p style="margin:0;">Schakel gerust tussen A6, A5 en A3 én test metadata vs. master om het effect op effectieve ppi live te zien. Lever af voor de gevraagde <strong>A3-poster</strong>.</p></div>' +
+        let html = stepper + hintHtml;
+
+        if (sid === 'source') {
+          html +=
+            '<div class="spec-box"><h4>Stap 1 · Bronbeeld, effectieve ppi &amp; auteursrecht</h4><p style="margin:0;">Kies een bruikbaar bronbeeld voor <strong>' + G.esc(c.targetFormatLabel) + '</strong> (norm ≥ ' + c.ppiNorm + ' eff. ppi), controleer het plaatsingsformaat en stel het drukprofiel in.</p></div>' +
             '<div class="control-group">' +
-              '<div class="control-group-title">1. Plaatsingsformaat (opdracht = A3)</div>' +
+              '<div class="control-group-title">1. Wissel bronbeeld (zie loep &amp; licentie links)</div>' +
               '<div class="chip-row">' +
-                '<button type="button" class="choice-chip ' + (state.ppiSize === 'a6' ? 'selected' : '') + '" data-ppi-sz="a6" ' + (isSolved ? 'disabled' : '') + '>A6 (105×148 mm)</button>' +
-                '<button type="button" class="choice-chip ' + (state.ppiSize === 'a5' ? 'selected' : '') + '" data-ppi-sz="a5" ' + (isSolved ? 'disabled' : '') + '>A5 (148×210 mm)</button>' +
-                '<button type="button" class="choice-chip ' + (state.ppiSize === 'a3' ? 'selected' : '') + '" data-ppi-sz="a3" ' + (isSolved ? 'disabled' : '') + '>A3 (297×420 mm)</button>' +
+                c.sources.map(function (s) {
+                  return '<button type="button" class="choice-chip ' + (state.sourceId === s.id ? 'selected' : '') + '" data-src="' + s.id + '" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(s.label) + '</button>';
+                }).join('') +
               '</div>' +
             '</div>' +
             '<div class="control-group">' +
-              '<div class="control-group-title">2. Bronbeeld &amp; kleurprofiel</div>' +
+              '<div class="control-group-title">2. Test plaatsingsformaat &amp; drukprofiel</div>' +
+              '<div class="chip-row" style="margin-bottom:8px;">' +
+                c.testSizes.map(function (sz) {
+                  return '<button type="button" class="choice-chip ' + (state.sizeId === sz.id ? 'selected' : '') + '" data-sz="' + sz.id + '" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(sz.label) + '</button>';
+                }).join('') +
+              '</div>' +
               '<div class="chip-row">' +
-                '<button type="button" class="choice-chip ' + (state.ppiSource === 'whatsapp' ? 'selected' : '') + '" data-ppi-src="whatsapp" ' + (isSolved ? 'disabled' : '') + '>WhatsApp (1050×1485 px)</button>' +
-                '<button type="button" class="choice-chip ' + (state.ppiSource === 'metadata300' ? 'selected-warn' : '') + '" data-ppi-src="metadata300" ' + (isSolved ? 'disabled' : '') + '>Alleen metadata 72 → 300 ppi</button>' +
-                '<button type="button" class="choice-chip ' + (state.ppiSource === 'master' ? 'selected' : '') + '" data-ppi-src="master" ' + (isSolved ? 'disabled' : '') + '>Masterbestand (3600×5080 px)</button>' +
-                '<button type="button" class="choice-chip ' + (state.ppiColor === 'srgb' ? 'selected' : '') + '" data-ppi-col="srgb" ' + (isSolved ? 'disabled' : '') + '>sRGB</button>' +
-                '<button type="button" class="choice-chip ' + (state.ppiColor === 'cmyk' ? 'selected' : '') + '" data-ppi-col="cmyk" ' + (isSolved ? 'disabled' : '') + '>CMYK (PSO Coated v3)</button>' +
+                '<button type="button" class="choice-chip ' + (state.printColor === 'srgb' ? 'selected' : '') + '" data-pcol="srgb" ' + (isSolved ? 'disabled' : '') + '>sRGB (scherm)</button>' +
+                '<button type="button" class="choice-chip ' + (state.printColor === 'cmyk' ? 'selected' : '') + '" data-pcol="cmyk" ' + (isSolved ? 'disabled' : '') + '>CMYK PSO Coated v3</button>' +
               '</div>' +
             '</div>' +
-            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-ppi>Controleer drukfoto</button>' : nextBtnHtml) + '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-source>Keur bronbeeld &amp; profiel goed</button>' : nextBtn) + '</div>' +
+            '<div data-feedback></div>';
+        } else if (sid === 'crop') {
+          html +=
+            '<div class="spec-box"><h4>Stap 2 · Uitsnede &amp; AVG-portretcheck in de beeldproef</h4><p style="margin:0;">Stel het uitsnijkader links zo in dat personen zonder quitclaim uit beeld vallen, terwijl de effectieve ppi op <strong>' + G.esc(c.targetFormatLabel) + '</strong> ≥ ' + c.ppiNorm + ' blijft.</p></div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">Bedien uitsnijkader (live effect op AVG én ppi links)</div>' +
+              '<div class="chip-row">' +
+                c.crops.map(function (cr) {
+                  return '<button type="button" class="choice-chip ' + (state.cropId === cr.id ? 'selected' : '') + '" data-crop="' + cr.id + '" ' + (isSolved ? 'disabled' : '') + '>' + G.esc(cr.label) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-crop>Bevestig uitsnede &amp; AVG</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         } else if (sid === 'web') {
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>Instagram-carrousel (4:5 portret)</h4><p style="margin:0;">Ruwe bron: 4000 × 5000 px CMYK TIFF (78 MB). Stel hieronder webpixelmaten, kleurruimte en bestandsformaat in.</p></div>' +
+          html +=
+            '<div class="spec-box"><h4>Stap 3 · Online webpixel-export (' + G.esc(c.webName) + ')</h4><p style="margin:0;">Voer de exacte webpixelmaten voor <strong>' + G.esc(c.webName) + '</strong> in (' + c.expectWebW + ' × ' + c.expectWebH + ' px) en kies kleurruimte + webformaat.</p></div>' +
             '<div class="control-group">' +
-              '<div class="control-group-title">1. Webpixelmaten</div>' +
-              '<div class="chip-row">' +
-                '<button type="button" class="choice-chip ' + (state.webSize === '600x750' ? 'selected' : '') + '" data-web-sz="600x750" ' + (isSolved ? 'disabled' : '') + '>600 × 750 px</button>' +
-                '<button type="button" class="choice-chip ' + (state.webSize === '1080x1350' ? 'selected' : '') + '" data-web-sz="1080x1350" ' + (isSolved ? 'disabled' : '') + '>1080 × 1350 px</button>' +
-                '<button type="button" class="choice-chip ' + (state.webSize === '4000x5000' ? 'selected' : '') + '" data-web-sz="4000x5000" ' + (isSolved ? 'disabled' : '') + '>4000 × 5000 px</button>' +
+              '<div class="control-group-title">Exportinstellingen online kanaal</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item"><label for="ex2-webw">Breedte (px)</label><input id="ex2-webw" class="field-input" type="number" min="100" max="4000" placeholder="px" value="' + G.esc(state.webW) + '" ' + (isSolved ? 'disabled' : '') + '/></div>' +
+                '<div class="field-item"><label for="ex2-webh">Hoogte (px)</label><input id="ex2-webh" class="field-input" type="number" min="100" max="4000" placeholder="px" value="' + G.esc(state.webH) + '" ' + (isSolved ? 'disabled' : '') + '/></div>' +
+              '</div>' +
+              '<div class="field-grid">' +
+                '<div class="field-item"><label for="ex2-wcol">Kleurruimte</label><select id="ex2-wcol" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                  '<option value="cmyk"' + (state.webColor === 'cmyk' ? ' selected' : '') + '>CMYK</option>' +
+                  '<option value="srgb"' + (state.webColor === 'srgb' ? ' selected' : '') + '>sRGB</option>' +
+                '</select></div>' +
+                '<div class="field-item"><label for="ex2-wfmt">Bestandsformaat</label><select id="ex2-wfmt" class="field-select" ' + (isSolved ? 'disabled' : '') + '>' +
+                  '<option value="tiff"' + (state.webFmt === 'tiff' ? ' selected' : '') + '>TIFF (ongecomprimeerd)</option>' +
+                  '<option value="jpg"' + (state.webFmt === 'jpg' ? ' selected' : '') + '>JPG / WebP</option>' +
+                  '<option value="eps"' + (state.webFmt === 'eps' ? ' selected' : '') + '>EPS (drukvector)</option>' +
+                '</select></div>' +
               '</div>' +
             '</div>' +
-            '<div class="control-group">' +
-              '<div class="control-group-title">2. Kleurruimte &amp; formaat</div>' +
-              '<div class="chip-row">' +
-                '<button type="button" class="choice-chip ' + (state.webColor === 'cmyk' ? 'selected' : '') + '" data-web-col="cmyk" ' + (isSolved ? 'disabled' : '') + '>CMYK (72 ppi)</button>' +
-                '<button type="button" class="choice-chip ' + (state.webColor === 'srgb' ? 'selected' : '') + '" data-web-col="srgb" ' + (isSolved ? 'disabled' : '') + '>sRGB</button>' +
-                '<button type="button" class="choice-chip ' + (state.webFmt === 'tiff' ? 'selected' : '') + '" data-web-fmt="tiff" ' + (isSolved ? 'disabled' : '') + '>TIFF (78 MB)</button>' +
-                '<button type="button" class="choice-chip ' + (state.webFmt === 'jpg' ? 'selected' : '') + '" data-web-fmt="jpg" ' + (isSolved ? 'disabled' : '') + '>JPG / WebP</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-web>Exporteer webbeeld</button>' : nextBtnHtml) + '</div>' +
-            '<div data-feedback></div>';
-        } else if (sid === 'copyright') {
-          const opts = [
-            { id: 'credit', txt: 'Blogfoto gebruiken en de naam van de blog klein onderin de poster vermelden.' },
-            { id: 'replace', txt: 'Afkeuren en vervangen door de eigen opname van fotograaf Sanne Vermeer + licentie #IJ-2026-12 opslaan.' },
-            { id: 'crop', txt: 'Foto spiegelen, bijsnijden en kleur corrigeren zodat hij als eigen bewerking geldt.' }
-          ];
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>Fictieve auteursrechtcheck</h4><p style="margin:0;">koffiebonen-gratis-site.jpg komt van een willekeurige blog zonder licentie of toestemming.</p></div>' +
-            '<div class="option-list">' +
-              opts.map(function (o, i) {
-                const cls = 'option-btn' + (isSolved && o.id === 'replace' ? ' is-correct' : state.crChoice === o.id ? ' is-selected' : '');
-                return '<button type="button" class="' + cls + '" data-cr="' + o.id + '" ' + (isSolved ? 'disabled' : '') + '><span class="opt-letter">' + ['A', 'B', 'C'][i] + '</span><span>' + G.esc(o.txt) + '</span></button>';
-              }).join('') +
-            '</div>' +
-            '<div class="action-bar">' +
-              (!isSolved
-                ? '<button type="button" class="btn btn-primary" data-check-cr ' + (!state.crChoice ? 'disabled' : '') + '>Bevestig rechtenkeuze</button>' + (!state.crChoice ? '<span class="hint-inline">Kies eerst A, B of C</span>' : '')
-                : nextBtnHtml) +
-            '</div>' +
-            '<div data-feedback></div>';
-        } else if (sid === 'avg') {
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>Fictieve AVG-portretcheck</h4><p style="margin:0;">Links staat barista Daan Koster (quitclaim #QC-2026-04). Rechts staan een klant en een minderjarig kind zonder toestemming.</p></div>' +
-            '<div class="control-group">' +
-              '<div class="control-group-title">Kies AVG-bewerking op de foto (live voorbeeld links)</div>' +
-              '<div class="chip-row">' +
-                '<button type="button" class="choice-chip ' + (state.avgTool === 'none' ? 'selected' : '') + '" data-avg="none" ' + (isSolved ? 'disabled' : '') + '>Gehele foto onbewerkt plaatsen</button>' +
-                '<button type="button" class="choice-chip ' + (state.avgTool === 'blur_crop' ? 'selected' : '') + '" data-avg="blur_crop" ' + (isSolved ? 'disabled' : '') + '>Uitsnijden / bezoekers anonimiseren</button>' +
-                '<button type="button" class="choice-chip ' + (state.avgTool === 'public_list' ? 'selected' : '') + '" data-avg="public_list" ' + (isSolved ? 'disabled' : '') + '>E-mailadressen openbaar bewaren</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-avg>Bevestig AVG-maatregel</button>' : nextBtnHtml) + '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-web>Exporteer webbeeld</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         } else {
-          rp.innerHTML =
-            stepper +
-            '<div class="spec-box"><h4>Versiebeheer &amp; opschonen</h4><p style="margin:0;">Bepaal per bestand of het in de goedgekeurde eindmap blijft (<strong>Bewaren</strong>) of weg mag (<strong>Verwijderen</strong>).</p></div>' +
-            CLEANUP_FILES.map(function (f) {
-              const cur = state.fileAction[f.id];
+          html +=
+            '<div class="spec-box"><h4>Stap 4 · Asset-map opschonen</h4><p style="margin:0;">Houd alleen goedgekeurde masters, webbeelden en rechtenbewijzen in de eindmap en verwijder afgekeurde/verouderde bestanden.</p></div>' +
+            c.files.map(function (f) {
+              const act = state.fileAction[f.id];
               return (
                 '<div class="sort-row">' +
-                  '<div><span class="sort-file">' + G.esc(f.name) + '</span><span class="sort-sub">' + G.esc(f.sub) + '</span></div>' +
+                  '<div><div class="sort-file">' + G.esc(f.name) + '</div><div style="font-size:0.8rem;color:#586575;">' + G.esc(f.sub) + '</div></div>' +
                   '<div class="sort-controls">' +
-                    '<button type="button" class="choice-chip ' + (cur === 'keep' ? 'selected' : '') + '" data-fa="' + f.id + ':keep" ' + (isSolved ? 'disabled' : '') + '>Bewaren</button>' +
-                    '<button type="button" class="choice-chip ' + (cur === 'trash' ? 'selected' : '') + '" data-fa="' + f.id + ':trash" ' + (isSolved ? 'disabled' : '') + '>Verwijderen</button>' +
+                    '<button type="button" class="btn btn-sm ' + (act === 'keep' ? 'btn-tool-active' : 'btn-secondary') + '" data-fact="' + f.id + ':keep" ' + (isSolved ? 'disabled' : '') + '>Behouden</button>' +
+                    '<button type="button" class="btn btn-sm ' + (act === 'trash' ? 'btn-tool-active' : 'btn-secondary') + '" data-fact="' + f.id + ':trash" ' + (isSolved ? 'disabled' : '') + '>Verwijderen</button>' +
                   '</div>' +
                 '</div>'
               );
             }).join('') +
-            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-clean>Controleer projectmap</button>' : nextBtnHtml) + '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-cleanup>Bevestig opschoning</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         }
-
-        if (fb) G.renderFeedback(rp.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
-
-        const sumSlot = bodyEl.querySelector('[data-summary-slot]');
-        if (solvedCount() === STEPS.length) {
-          sumSlot.innerHTML =
-            '<div class="summary-banner anim-ok" role="status">' +
-              '<h3>✓ Oefening 2 afgerond — Alle assets technisch én rechtmatig op orde</h3>' +
-              '<p style="margin:0;">308 eff. ppi op A3 in CMYK (PSO Coated v3), Instagram op 1080 × 1350 px sRGB, rechten/AVG geborgd en map opgeschoond (fouten: ' + state.errors + ').</p>' +
-              (!window.STANDALONE_EXERCISE_ID
-                ? '<div class="summary-actions"><button type="button" class="btn btn-primary" data-next-ex="ex3">Door naar Oefening 3 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button></div>'
-                : '') +
-            '</div>';
-          const nBtn = sumSlot.querySelector('[data-next-ex]');
-          if (nBtn) nBtn.addEventListener('click', function () { G.mountExercise(nBtn.getAttribute('data-next-ex')); });
-          const mBtn = sumSlot.querySelector('[data-back-menu]');
-          if (mBtn) mBtn.addEventListener('click', function () { G.renderMenu(); });
-        } else {
-          sumSlot.innerHTML = '';
-        }
-
-        bindRight(rp);
+        return html;
       }
 
-      function markSolved(id, title, detail) {
+      function renderSummary() {
+        if (solvedCount() < STEPS.length) return '';
+        const otherId = state.caseId === 'A' ? 'B' : 'A';
+        return (
+          '<div class="summary-banner anim-ok" role="status">' +
+            '<h3>✓ Oefening 2 afgerond — ' + G.esc(curCase().label) + '</h3>' +
+            '<p style="margin:0;">Bronbeeld, uitsnede, effectieve ppi, rechten/AVG, webexport en asset-map zijn volledig op orde (fouten: ' + state.errors + '). Probeer ook de andere casus met omgekeerde uitsnede en ander eindformaat!</p>' +
+            '<div class="summary-actions">' +
+              '<button type="button" class="btn btn-secondary" data-switch-case="' + otherId + '">Oefen ' + G.esc(CASES[otherId].shortBtn) + '</button>' +
+              (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-primary" data-next-ex="ex3">Door naar Oefening 3 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function syncProofOnly() {
+        const slot = bodyEl.querySelector('[data-svg-stage]');
+        if (slot) slot.innerHTML = buildUnifiedProofSVG();
+      }
+
+      function renderAll(fb) {
+        G.updateHud(rootEl, solvedCount(), STEPS.length, state.errors);
+        bodyEl.innerHTML =
+          '<div class="case-bar">' +
+            '<div class="case-bar-group">' +
+              '<span style="font-size:0.84rem;font-weight:700;color:#586575;">Bronbeeld-casus:</span>' +
+              '<button type="button" class="btn btn-sm ' + (state.caseId === 'A' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="A">' + G.esc(CASES.A.shortBtn) + '</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.caseId === 'B' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="B">' + G.esc(CASES.B.shortBtn) + '</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-toggle-hint aria-expanded="' + String(state.showHint) + '">' + (state.showHint ? 'Verberg hint' : 'Optionele hint') + '</button>' +
+          '</div>' +
+          '<div class="workspace-grid">' +
+            '<div class="panel-card">' +
+              '<div class="panel-heading"><span>Bedienbare beeldproef (uitsnede · ppi · rechten)</span><span class="tag">' + G.esc(curCase().targetFormatLabel) + '</span></div>' +
+              '<div class="svg-stage" data-svg-stage>' + buildUnifiedProofSVG() + '</div>' +
+            '</div>' +
+            '<div class="panel-card" data-right-pane>' + renderRightPanel() + '</div>' +
+          '</div>' +
+          renderSummary();
+
+        if (fb) G.renderFeedback(bodyEl.querySelector('[data-feedback]'), fb.kind, fb.title, fb.detail, fb.rec);
+        bindAll();
+      }
+
+      function pass(id, title, detail) {
         state.solved[id] = true;
         const allDone = solvedCount() === STEPS.length;
         G.playTone(allDone ? 'win' : 'ok');
         if (allDone) G.saveProgress('ex2', { completed: true, errors: state.errors });
-        renderRightOnly({ kind: 'ok', title: title, detail: detail });
+        renderAll({ kind: 'ok', title: title, detail: detail });
       }
-
-      function markError(title, detail, rec) {
+      function fail(title, detail, rec) {
         state.errors += 1;
         G.playTone('err');
-        renderRightOnly({ kind: 'err', title: title, detail: detail, rec: rec });
+        renderAll({ kind: 'err', title: title, detail: detail, rec: rec });
       }
 
-      function bindRight(rp) {
-        rp.querySelectorAll('[data-step]').forEach(function (b) {
-          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderRightOnly(); });
+      function bindAll() {
+        bodyEl.querySelectorAll('[data-switch-case]').forEach(function (b) {
+          b.addEventListener('click', function () { switchCase(b.getAttribute('data-switch-case')); });
         });
-        const gotoBtn = rp.querySelector('[data-goto-step]');
-        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderRightOnly(); });
+        const hBtn = bodyEl.querySelector('[data-toggle-hint]');
+        if (hBtn) hBtn.addEventListener('click', function () { state.showHint = !state.showHint; renderAll(); });
 
-        rp.querySelectorAll('[data-ppi-sz]').forEach(function (b) {
-          b.addEventListener('click', function () { state.ppiSize = b.getAttribute('data-ppi-sz'); renderRightOnly(); });
+        bodyEl.querySelectorAll('[data-step]').forEach(function (b) {
+          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderAll(); });
         });
-        rp.querySelectorAll('[data-ppi-src]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            state.ppiSource = b.getAttribute('data-ppi-src');
-            if (state.ppiSource === 'metadata300') {
-              renderRightOnly({ kind: 'info', title: 'Metadata-effect zichtbaar op de meter links', detail: 'Alleen het metadata-getal staat op 300 ppi, maar de echte pixels blijven 1050 × 1485 px. Op ' + state.ppiSize.toUpperCase() + ' blijft de effectieve ppi exact ' + calcEffPpi() + '!' });
+        const gotoBtn = bodyEl.querySelector('[data-goto-step]');
+        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderAll(); });
+
+        bodyEl.querySelectorAll('[data-src]').forEach(function (b) {
+          b.addEventListener('click', function () { state.sourceId = b.getAttribute('data-src'); renderAll(); });
+        });
+        bodyEl.querySelectorAll('[data-sz]').forEach(function (b) {
+          b.addEventListener('click', function () { state.sizeId = b.getAttribute('data-sz'); renderAll(); });
+        });
+        bodyEl.querySelectorAll('[data-pcol]').forEach(function (b) {
+          b.addEventListener('click', function () { state.printColor = b.getAttribute('data-pcol'); renderAll(); });
+        });
+
+        const checkSrc = bodyEl.querySelector('[data-check-source]');
+        if (checkSrc) {
+          checkSrc.addEventListener('click', function () {
+            const c = curCase();
+            const src = curSource();
+            const effPpi = calcEffPpi();
+            if (state.sourceId === 'meta300') {
+              fail('Metadata op 300 ppi geeft 0% kwaliteitswinst', 'Gevolg: het aantal echte pixels (' + src.pxW + ' px) blijft gelijk; de effectieve ppi op ' + curSize().label + ' blijft ' + effPpi + ' ppi én de licentie ontbreekt.', 'Kies het gelicentieerde hoge-resolutie masterbestand.');
+            } else if (!src.licensed) {
+              fail('Gebruiksrecht ontbreekt (' + src.licenseTxt + ')', 'Gevolg: commercieel gebruik zonder geldige licentie of met watermerk leidt tot een auteursrechtclaim.', 'Kies de gelicentieerde Studio-master.');
+            } else if (state.sizeId !== 'target') {
+              fail('Controleer op het echte eindformaat (' + c.targetFormatLabel + ')', 'Op een kleiner testformaat lijkt de ppi hoger, maar je levert af op ' + c.targetFormatLabel + '.', 'Zet het plaatsingsformaat op ' + c.targetFormatLabel + ' en controleer opnieuw.');
+            } else if (effPpi < c.ppiNorm) {
+              fail('Effectieve ppi te laag (' + effPpi + ' ppi < ' + c.ppiNorm + ')', 'Gevolg: het drukwerk wordt zichtbaar korrelig op ' + c.targetFormatLabel + '.', 'Kies de Studio-master en voorkom te krap inzoomen.');
+            } else if (state.printColor !== 'cmyk') {
+              fail('Kleurprofiel staat nog op sRGB', 'Gevolg: drukkerij NoordPrint verwacht CMYK PSO Coated v3 voor kleurgetrouw drukwerk.', 'Schakel het drukprofiel naar CMYK PSO Coated v3.');
             } else {
-              renderRightOnly();
-            }
-          });
-        });
-        rp.querySelectorAll('[data-ppi-col]').forEach(function (b) {
-          b.addEventListener('click', function () { state.ppiColor = b.getAttribute('data-ppi-col'); renderRightOnly(); });
-        });
-        const checkPpi = rp.querySelector('[data-check-ppi]');
-        if (checkPpi) {
-          checkPpi.addEventListener('click', function () {
-            if (state.ppiSize === 'a3' && state.ppiSource === 'master' && state.ppiColor === 'cmyk') {
-              markSolved('ppi', 'Drukfoto voldoet aan casus NoordPrint (A3)', '3600 × 5080 echte pixels leveren 308 effectieve ppi op A3 in CMYK (PSO Coated v3).');
-            } else if (state.ppiSize !== 'a3') {
-              markError('Verkeerd eindformaat geselecteerd', 'Gevolg: op ' + state.ppiSize.toUpperCase() + ' is de eff. ppi wel hoger, maar de opdracht vraagt een A3-raamposter (297 × 420 mm).', 'Zet het eindformaat op A3 (297×420 mm), koppel het masterbestand en kies CMYK (PSO Coated v3).');
-            } else if (state.ppiSource === 'metadata300') {
-              markError('Metadata wijzigen geeft 0% kwaliteitswinst', 'Gevolg: op A3-eindformaat blijft het beeld 90 effectieve ppi en drukt het onscherp af.', 'Kies het masterbestand (3600 × 5080 px) én CMYK (PSO Coated v3).');
-            } else if (state.ppiSource !== 'master') {
-              markError('Effectieve ppi te laag op A3 (90 eff. ppi)', 'Gevolg: met 1050 × 1485 px is de foto te grof voor A3.', 'Koppel het hoge-resolutie masterbestand (3600 × 5080 px) en kies CMYK (PSO Coated v3).');
-            } else {
-              markError('Kleurprofiel staat nog op sRGB', 'Gevolg: sRGB wijkt af van het CMYK-profiel van drukkerij NoordPrint.', 'Zet het kleurprofiel om naar CMYK (PSO Coated v3).');
+              pass('source', 'Bronbeeld, resolutie & licentie akkoord!', 'Gelicentieerde master op ' + c.targetFormatLabel + ' (' + effPpi + ' eff. ppi) in CMYK PSO Coated v3.');
             }
           });
         }
 
-        rp.querySelectorAll('[data-web-sz]').forEach(function (b) { b.addEventListener('click', function () { state.webSize = b.getAttribute('data-web-sz'); renderRightOnly(); }); });
-        rp.querySelectorAll('[data-web-col]').forEach(function (b) { b.addEventListener('click', function () { state.webColor = b.getAttribute('data-web-col'); renderRightOnly(); }); });
-        rp.querySelectorAll('[data-web-fmt]').forEach(function (b) { b.addEventListener('click', function () { state.webFmt = b.getAttribute('data-web-fmt'); renderRightOnly(); }); });
-        const checkWeb = rp.querySelector('[data-check-web]');
+        bodyEl.querySelectorAll('[data-crop]').forEach(function (b) {
+          b.addEventListener('click', function () { state.cropId = b.getAttribute('data-crop'); renderAll(); });
+        });
+        const checkCrop = bodyEl.querySelector('[data-check-crop]');
+        if (checkCrop) {
+          checkCrop.addEventListener('click', function () {
+            const c = curCase();
+            const cr = curCrop();
+            const effPpi = calcEffPpi();
+            if (!cr.avgOk) {
+              fail('AVG-risico: herkenbare bezoeker zonder quitclaim in beeld', 'Gevolg: zonder schriftelijke toestemming (quitclaim) mag je deze personen niet publiceren.', 'Verplaats het uitsnijkader weg van de bezoeker zonder quitclaim.');
+            } else if (effPpi < c.ppiNorm) {
+              fail('Te krap uitgesneden: effectieve ppi zakt naar ' + effPpi + ' ppi!', 'Gevolg: door op 35% in te zoomen blijven te weinig echte pixels over voor ' + c.targetFormatLabel + ' (norm ≥ ' + c.ppiNorm + ' ppi).', 'Kies de 80%-uitsnede rond het goedgekeurde onderwerp zodat zowel AVG als scherpte kloppen.');
+            } else {
+              pass('crop', 'Uitsnede & AVG-check geslaagd (' + effPpi + ' eff. ppi)!', 'Alleen personen met quitclaim staan in beeld en de scherpte blijft ruim boven ' + c.ppiNorm + ' eff. ppi.');
+            }
+          });
+        }
+
+        const wInp = bodyEl.querySelector('#ex2-webw');
+        const hInp = bodyEl.querySelector('#ex2-webh');
+        const cSel = bodyEl.querySelector('#ex2-wcol');
+        const fSel = bodyEl.querySelector('#ex2-wfmt');
+        if (wInp) wInp.addEventListener('input', function () { state.webW = wInp.value; syncProofOnly(); });
+        if (hInp) hInp.addEventListener('input', function () { state.webH = hInp.value; syncProofOnly(); });
+        if (cSel) cSel.addEventListener('change', function () { state.webColor = cSel.value; syncProofOnly(); });
+        if (fSel) fSel.addEventListener('change', function () { state.webFmt = fSel.value; syncProofOnly(); });
+
+        const checkWeb = bodyEl.querySelector('[data-check-web]');
         if (checkWeb) {
           checkWeb.addEventListener('click', function () {
-            if (state.webSize === '1080x1350' && state.webColor === 'srgb' && state.webFmt === 'jpg') {
-              markSolved('web', 'Webbeeld geëxporteerd voor Instagram', 'Exacte webpixelmaten (1080 × 1350 px), kleurruimte sRGB en licht JPG/WebP-formaat.');
+            const c = curCase();
+            if (Number(state.webW) === c.expectWebW && Number(state.webH) === c.expectWebH && state.webColor === 'srgb' && state.webFmt === 'jpg') {
+              pass('web', 'Webpixel-export correct ingesteld!', c.webName + ' staat op ' + c.expectWebW + ' × ' + c.expectWebH + ' px in sRGB als JPG/WebP.');
             } else {
-              const issues = [];
-              if (state.webSize !== '1080x1350') issues.push('pixelmaat (1080 × 1350 px)');
-              if (state.webColor !== 'srgb') issues.push('kleurruimte (sRGB)');
-              if (state.webFmt !== 'jpg') issues.push('formaat (JPG/WebP)');
-              markError('Webexport klopt nog niet', 'Gevolg: onjuiste pixelmaat, kleurruimte of bestandsgrootte geeft onscherpte, kleurfouten of uploadproblemen.', 'Corrigeer: ' + issues.join(', ') + '.');
+              fail('Webexport voldoet nog niet aan ' + c.webName, 'Gevolg: verkeerde pixelmaten, CMYK of TIFF/EPS geven kleurverschuiving, bijsnijdfouten of te zware bestanden.', 'Stel ' + c.expectWebW + ' × ' + c.expectWebH + ' px, sRGB en JPG/WebP in.');
             }
           });
         }
 
-        rp.querySelectorAll('[data-cr]').forEach(function (b) { b.addEventListener('click', function () { state.crChoice = b.getAttribute('data-cr'); renderRightOnly(); }); });
-        const checkCr = rp.querySelector('[data-check-cr]');
-        if (checkCr) {
-          checkCr.addEventListener('click', function () {
-            if (state.crChoice === 'replace') markSolved('copyright', 'Auteursrecht geborgd', 'Eigen opname van Sanne Vermeer geplaatst met vastgelegde gebruikslicentie #IJ-2026-12.');
-            else markError('Auteursrechtrisico blijft bestaan', 'Gevolg: naamsvermelding of bewerken geeft geen gebruiksrecht; de opdrachtgever en studio riskeren een claim.', 'Vervang door de gelicentieerde opname van Sanne Vermeer en bewaar het licentiebewijs.');
+        bodyEl.querySelectorAll('[data-fact]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const parts = b.getAttribute('data-fact').split(':');
+            state.fileAction[parts[0]] = parts[1];
+            renderAll();
           });
-        }
-
-        rp.querySelectorAll('[data-avg]').forEach(function (b) { b.addEventListener('click', function () { state.avgTool = b.getAttribute('data-avg'); renderRightOnly(); }); });
-        const checkAvg = rp.querySelector('[data-check-avg]');
-        if (checkAvg) {
-          checkAvg.addEventListener('click', function () {
-            if (state.avgTool === 'blur_crop') markSolved('avg', 'AVG & portretrecht in orde', 'Alleen de barista met quitclaim #QC-2026-04 blijft herkenbaar in beeld; bezoekers zonder toestemming zijn uitgesneden/geanonimiseerd.');
-            else if (state.avgTool === 'public_list') markError('AVG-overtreding op persoonsgegevens', 'Gevolg: e-mailadressen openbaar opslaan is onzorgvuldig omgaan met persoonsgegevens.', 'Snijd niet-goedgekeurde bezoekers weg of anonimiseer ze, en bewaar quitclaims veilig.');
-            else markError('Herkenbare personen zonder toestemming', 'Gevolg: plaatsen van een klant en minderjarig kind zonder quitclaim schendt AVG en portretrecht.', 'Activeer de tool Uitsnijden / bezoekers anonimiseren.');
-          });
-        }
-
-        rp.querySelectorAll('[data-fa]').forEach(function (b) {
-          b.addEventListener('click', function () { const p = b.getAttribute('data-fa').split(':'); state.fileAction[p[0]] = p[1]; renderRightOnly(); });
         });
-        const checkClean = rp.querySelector('[data-check-clean]');
+        const checkClean = bodyEl.querySelector('[data-check-cleanup]');
         if (checkClean) {
           checkClean.addEventListener('click', function () {
-            const wrong = CLEANUP_FILES.filter(function (f) { return state.fileAction[f.id] !== f.want; });
-            if (wrong.length === 0) markSolved('cleanup', 'Asset-map netjes opgeschoond', 'Alleen de goedgekeurde druk-, web- en rechtenbestanden blijven in de eindmap staan.');
-            else markError('Mapbeheer nog niet op orde', 'Gevolg: afgekeurde low-res/oude kopieën in de eindmap leiden tot fouten, of een eindbestand/licentie verdwijnt.', 'Bewaar de 3 v2/licentie-bestanden en verwijder de low-res en oude kopie.');
+            const bad = curCase().files.filter(function (f) { return state.fileAction[f.id] !== f.want; });
+            if (bad.length === 0) {
+              pass('cleanup', 'Asset-map professioneel opgeschoond!', 'Alleen de goedgekeurde masters, webexport en rechtenbewijzen blijven in de eindmap.');
+            } else {
+              fail('Bestandsselectie klopt nog niet', 'Gevolg: afgekeurde low-res/watermerkbeelden in de eindmap (of verwijderde rechtenbewijzen) veroorzaken fouten bij opmaak.', 'Behoud de 3 goedgekeurde bestanden (CMYK-master, sRGB webbeeld en licentie/quitclaim-PDF) en verwijder de 2 afgekeurde bestanden.');
+            }
           });
         }
+
+        const nextEx = bodyEl.querySelector('[data-next-ex]');
+        if (nextEx) nextEx.addEventListener('click', function () { G.mountExercise(nextEx.getAttribute('data-next-ex')); });
+        const backMenu = bodyEl.querySelector('[data-back-menu]');
+        if (backMenu) backMenu.addEventListener('click', function () { G.renderMenu(); });
       }
 
-      bodyEl.innerHTML =
-        '<div class="workspace-grid">' +
-          '<div class="panel-card">' +
-            '<div class="panel-heading"><span>Live beeld- &amp; rechtenwerkbank</span><span class="tag" data-step-badge></span></div>' +
-            '<div class="svg-stage" data-svg-stage></div>' +
-          '</div>' +
-          '<div class="panel-card" data-right-pane></div>' +
-        '</div>' +
-        '<div data-summary-slot></div>';
-
-      renderRightOnly();
+      renderAll();
     }
   });
 })();

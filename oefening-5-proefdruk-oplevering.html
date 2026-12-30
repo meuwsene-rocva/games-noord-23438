@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 5 — Digitale proefdruk, export & archivering · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -53,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.48;
@@ -1128,6 +1125,176 @@ body {
   color: var(--brand-text-muted);
 }
 
+/* H33: Hands-on invoervelden, casuswissel, optionele hint & onbewerkte klantmail */
+.case-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+}
+
+.case-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #F0F9FF;
+  border: 1.5px solid #7DD3FC;
+  color: #0C4A6E;
+  font-size: 0.88rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.field-item label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 2px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus {
+  border-color: #0369A1;
+}
+
+.raw-mail-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--brand-border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.raw-mail-head {
+  background: #36404D;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+.raw-mail-head strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.raw-mail-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raw-mail-line {
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #E2E8F0;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.raw-mail-line:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+}
+
+.raw-mail-line.is-picked {
+  background: #EFF6FF;
+  border-color: #0369A1;
+  color: #0C4A6E;
+  font-weight: 600;
+}
+
+.raw-mail-line.is-verified-ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok);
+  color: #14532D;
+}
+
+.raw-mail-line.is-verified-err {
+  background: var(--tech-err-bg);
+  border-color: var(--tech-err);
+  color: #7C2D12;
+}
+
+.mail-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 2px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #FFFFFF;
+}
+
+.raw-mail-line.is-picked .mail-check {
+  background: #0369A1;
+  border-color: #0369A1;
+  color: #FFFFFF;
+}
+
+.raw-mail-line.is-verified-ok .mail-check {
+  background: var(--tech-ok);
+  border-color: var(--tech-ok);
+  color: #FFFFFF;
+}
+
+.budget-alert {
+  background: var(--tech-warn-bg);
+  border: 2px solid var(--tech-warn);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.89rem;
+  color: #78350F;
+}
+
 /* Footer */
 .site-footer {
   background: var(--brand-surface);
@@ -1211,6 +1378,8 @@ body.is-embed .main-wrap {
   body.has-certificate .site-header,
   body.has-certificate .site-footer,
   body.has-certificate .compact-bar,
+  body.has-certificate .case-bar,
+  body.has-certificate .hint-box,
   body.has-certificate .workspace-grid,
   body.has-certificate .summary-banner,
   body.has-certificate .no-print {
@@ -1258,7 +1427,7 @@ body.is-embed .main-wrap {
       </div>
       <div class="header-controls">
         
-        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" >Opnieuw</button>
+        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" title="Opnieuw spelen (wisselt van variant)" aria-label="Opnieuw spelen en wissel variant" >Opnieuw</button>
         <button type="button" id="btn-sound" class="btn btn-ghost btn-sm" aria-pressed="true">Geluid: Aan</button>
       </div>
     </div>
@@ -1285,6 +1454,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     soundEnabled: true,
     isEmbed: false,
     progress: {},
+    replayCount: {},
     audioCtx: null
   });
 
@@ -1471,10 +1641,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     );
   }
 
-  function mountExercise(id) {
+  function mountExercise(id, opts) {
     const def = App.exercises[id];
     if (!def) return;
     App.currentId = id;
+    const mountOpts = Object.assign({ variantIdx: (App.replayCount[id] || 0) % 2 }, opts || {});
     document.body.classList.remove('has-certificate');
     setHeaderTitle(def.title, def.code + ' · ' + def.pdfPage);
 
@@ -1514,7 +1685,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     if (resetBtn) resetBtn.hidden = false;
 
     const bodyEl = mount.querySelector('[data-ex-body]');
-    def.mount(bodyEl, mount);
+    def.mount(bodyEl, mount, mountOpts);
   }
 
   const MENU_ICONS = {
@@ -1605,7 +1776,10 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        if (App.currentId) mountExercise(App.currentId);
+        if (App.currentId) {
+          App.replayCount[App.currentId] = ((App.replayCount[App.currentId] || 0) + 1) % 2;
+          mountExercise(App.currentId, { variantIdx: App.replayCount[App.currentId] });
+        }
       });
     }
     if (menuBtn) {
@@ -1646,123 +1820,206 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   'use strict';
   const G = window.MediaGame;
 
+  // H87: Drukvel, exportkeuze en overdrachtsarchief reageren TEGELIJK in één gekoppelde werkplek-SVG!
+  // Twee casussen met verschillend drukprofiel (Coated vs. Uncoated) en een ontbrekend bestand dat hersteld moet worden.
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · FSC Gecoat (PSO Coated v3)',
+      shortBtn: 'Casus A · Gecoat (PSO Coated)',
+      paperName: 'FSC mat gestreken 170 g/m²',
+      maxInk: 300,
+      targetProfile: 'pso_coated',
+      targetProfileLabel: 'CMYK PSO Coated v3',
+      wrongProfileNote: 'Op gestreken FSC-papier hoort PSO Coated v3 (niet sRGB of Uncoated).',
+      webTarget: 'ig_srgb',
+      webTargetLabel: '1080 × 1350 px · sRGB · JPG/WebP',
+      webChannelName: 'Instagram 4:5',
+      missingFile: 'licenties_en_quitclaims.pdf',
+      missingFolder: '01_Bronnen_Rechten',
+      printPdfName: 'NK_flyerA5_Coated_PDFX4.pdf',
+      archiveItems: [
+        { id: 'a1', name: 'licenties_en_quitclaims.pdf', want: '01_Bronnen_Rechten', isMissing: true },
+        { id: 'a2', name: 'NK_campagne_package.indd', want: '02_Werkbestanden' },
+        { id: 'a3', name: 'NK_flyerA5_Coated_PDFX4.pdf', want: '03_Oplevering' },
+        { id: 'a4', name: 'flyer_test_FINAL2_oud.pdf', want: 'Verwijderen' }
+      ],
+      hints: {
+        fold: 'Pagina 4 staat 180° ondersteboven op het drukvel. Gebruik de draaiknop zodat beide zijden rechtop staan.',
+        ink: 'Zet 9 pt broodtekst altijd op 100% K (0/0/0/100) om passerfouten en >300% inktdekking te voorkomen.',
+        pdf: 'Voor gestreken FSC-papier bij NoordPrint: PDF/X-4 + 3 mm afloop & snijtekens + CMYK PSO Coated v3.',
+        web: 'Instagram 4:5 vraagt 1080 × 1350 px in sRGB als JPG/WebP.',
+        arch: 'Herstel eerst het ontbrekende rechtenbestand (licenties_en_quitclaims.pdf) en sorteer daarna alle 4 bestanden naar de juiste map.'
+      }
+    },
+    B: {
+      id: 'B',
+      label: 'Casus B · Ongestreken Kraft (PSO Uncoated v3)',
+      shortBtn: 'Casus B · Kraft (PSO Uncoated)',
+      paperName: 'Gerecycled kraft ongestreken 200 g/m²',
+      maxInk: 260,
+      targetProfile: 'pso_uncoated',
+      targetProfileLabel: 'CMYK PSO Uncoated v3 (FOGRA52)',
+      wrongProfileNote: 'Op ongestreken kraft-papier geeft PSO Coated v3 te veel inkt en puntverbreding! Kies PSO Uncoated v3.',
+      webTarget: 'screen_srgb',
+      webTargetLabel: '1920 × 1080 px · sRGB · JPG/WebP',
+      webChannelName: 'Winkelscherm 16:9',
+      missingFile: 'quitclaim_barista.pdf',
+      missingFolder: '01_Bronnen_Rechten',
+      printPdfName: 'NK_kaartA5_Uncoated_PDFX4.pdf',
+      archiveItems: [
+        { id: 'a1', name: 'quitclaim_barista.pdf', want: '01_Bronnen_Rechten', isMissing: true },
+        { id: 'a2', name: 'NK_kraftkaart_package.indd', want: '02_Werkbestanden' },
+        { id: 'a3', name: 'NK_kaartA5_Uncoated_PDFX4.pdf', want: '03_Oplevering' },
+        { id: 'a4', name: 'kaart_proef_oud_v1.pdf', want: 'Verwijderen' }
+      ],
+      hints: {
+        fold: 'Draai pagina 4 met 180° zodat achterzijde en voorzijde gelijk op het drukvel staan.',
+        ink: 'Ongestreken kraft heeft een lagere inktlimiet (max. 260%). Zet kleine broodtekst op 100% K (0/0/0/100).',
+        pdf: 'Let op het andere drukprofiel in Casus B: PDF/X-4 + 3 mm afloop & snijtekens + CMYK PSO Uncoated v3 (FOGRA52)!',
+        web: 'In Casus B lever je voor het winkelscherm 16:9 aan: 1920 × 1080 px in sRGB als JPG/WebP.',
+        arch: 'Herstel eerst het ontbrekende bestand quitclaim_barista.pdf uit de bronnen en wijs alle 4 bestanden toe aan de juiste map.'
+      }
+    }
+  };
+
   const STEPS = [
     { id: 'fold', shortLabel: 'Vouw-inslag (180°)' },
-    { id: 'ink', shortLabel: 'Inktdekking & zwart' },
-    { id: 'pdf', shortLabel: 'Druk-export NoordPrint' },
-    { id: 'web', shortLabel: 'Web-export Instagram' },
-    { id: 'arch', shortLabel: 'Projectarchief sorteren' }
-  ];
-
-  const ARCHIVE_ITEMS = [
-    { id: 'a1', name: 'licenties_en_quitclaims.pdf', want: '01_Bronnen_Rechten' },
-    { id: 'a2', name: 'NK_campagne_package.indd', want: '02_Werkbestanden' },
-    { id: 'a3', name: 'NK_flyerA5_NoordPrint_PDFX4.pdf', want: '03_Oplevering' },
-    { id: 'a4', name: 'flyer_test_FINAL2_oud.pdf', want: 'Verwijderen' }
+    { id: 'ink', shortLabel: 'Inktdekking & 100% K' },
+    { id: 'pdf', shortLabel: 'Drukprofiel & PDF/X-4' },
+    { id: 'web', shortLabel: 'Web-export' },
+    { id: 'arch', shortLabel: 'Ontbrekend bestand & archief' }
   ];
 
   G.registerExercise({
     id: 'ex5',
-    shortTitle: 'Digitale proefdruk, export & archivering',
-    title: 'Oefening 5 — Digitale proefdruk, export & archivering',
+    shortTitle: 'Proefdruk, drukprofiel & overdrachtsarchief',
+    title: 'Oefening 5 — Digitale proefdruk, export & overdrachtsarchief',
     code: 'B1-K2-W3',
     pdfPage: 'KD p. 11',
     totalSteps: 5,
-    menuDesc: 'Bedien de digitale proefdruk-lichttafel: roteer pagina 4 vloeiend rechtop, vervang 350% registratiezwart door 100% K, stel PDF/X-4 + webexport in en sorteer het archief.',
-    context: 'Controleer de gevouwen A5-flyer en de campagne-exports digitaal op de softproof-lichttafel (geen machinebediening). Herstel vouw-inslag en inktdekking, kies exportpresets en sorteer het projectarchief.',
+    menuDesc: 'Zie drukvel, exportpreset en overdrachtsarchief tegelijk reageren op de digitale lichttafel. Herstel vouw-inslag, inktdekking, ander drukprofiel (Coated/Uncoated) en een ontbrekend archiefbestand.',
+    context: 'Controleer de gevouwen A5-uiting op de digitale proefdruk-lichttafel. Elke wijziging werkt direct door in het drukvel, de exportverpakker én de mappenboom van het overdrachtsarchief.',
     glossary: [
-      { term: 'Digitale proefdruk (softproof)', def: 'Digitale controle op scherm van vouw-inslag, afloop, snijtekens en kleur/inktdekking vóór het drukken.' },
-      { term: '100% K vs. diep-/registratiezwart', def: 'Kleine broodtekst (9 pt) zet je op 100% K (0/0/0/100) om passerfouten en te hoge inktdekking (NoordPrint max. 300%) te voorkomen.' },
-      { term: 'PDF/X-4', def: 'Drukwerk-PDF-standaard met ingesloten fonts, transparantie, 3 mm afloop en afgesproken CMYK-profiel.' },
-      { term: 'Opleverarchief', def: 'Vaste mappenstructuur (Bronnen/Rechten, Werkbestanden, Oplevering) zonder verouderde kopieën.' }
+      { term: 'PSO Coated vs. Uncoated', def: 'Gestreken papier vraagt PSO Coated v3 (max. ~300% inkt); ongestreken kraft/natuurpapier vraagt PSO Uncoated v3 (lagere inktlimiet ~260%).' },
+      { term: '100% K broodtekst', def: 'Kleine broodtekst (9 pt) zet je op 100% K (0/0/0/100) om passerfouten en te hoge inktdekking te voorkomen.' },
+      { term: 'PDF/X-4', def: 'Drukwerk-PDF met ingesloten fonts, 3 mm afloop, snijtekens met offset en het afgesproken CMYK-drukprofiel.' },
+      { term: 'Overdrachtsarchief', def: 'Volledige mappenstructuur (01_Bronnen_Rechten, 02_Werkbestanden, 03_Oplevering) zonder ontbrekende rechten of oude testversies.' }
     ],
-    mount: function (bodyEl, rootEl) {
+    mount: function (bodyEl, rootEl, opts) {
+      const initCase = opts && opts.variantIdx === 1 ? 'B' : 'A';
       const state = {
+        caseId: initCase,
         stepIdx: 0,
         solved: {},
         errors: 0,
-        overlay: 'all', // 'all' | 'ink' | 'marks'
-        // Stap 1: Pagina 4 hoek (180 of 0)
+        showHint: false,
+        overlay: 'all',
         p4Angle: 180,
-        // Stap 2: Inktkeuze ('reg350' | 'rich240' | 'k100')
         inkMode: 'reg350',
-        // Stap 3: PDF preset builder
-        pdfStd: 'small',      // 'small' | 'pdfx4'
-        pdfBleed: '0mm',      // '0mm' | '3mm_marks'
-        pdfProfile: 'srgb',   // 'srgb' | 'pso'
-        // Stap 4: Web preset
-        webPreset: 'png_cmyk', // 'png_cmyk' | 'ig_srgb' | 'pdfx4'
-        // Stap 5: Archive map choices
-        archMap: { a1: '03_Oplevering', a2: '03_Oplevering', a3: '03_Oplevering', a4: '03_Oplevering' }
+        pdfStd: 'small',
+        pdfBleed: '0mm',
+        pdfProfile: initCase === 'A' ? 'srgb' : 'pso_coated', // In Casus B start hij expres op verkeerde Coated!
+        webPreset: 'png_cmyk',
+        missingRestored: false,
+        archMap: { a1: '03_Oplevering', a2: '03_Oplevering', a3: '02_Werkbestanden', a4: '03_Oplevering' }
       };
 
+      function curCase() { return CASES[state.caseId]; }
       function solvedCount() { return Object.keys(state.solved).length; }
       function nextOpenStep() {
         for (let i = 0; i < STEPS.length; i++) if (!state.solved[STEPS[i].id]) return i;
         return -1;
       }
 
-      // Persistente SVG-lichttafel zodat rotatie (180° -> 0°) vloeiend animeert!
+      function switchCase(newId) {
+        if (state.caseId === newId) return;
+        state.caseId = newId;
+        state.stepIdx = 0;
+        state.solved = {};
+        state.errors = 0;
+        state.showHint = false;
+        state.overlay = 'all';
+        state.p4Angle = 180;
+        state.inkMode = 'reg350';
+        state.pdfStd = 'small';
+        state.pdfBleed = '0mm';
+        state.pdfProfile = newId === 'A' ? 'srgb' : 'pso_coated';
+        state.webPreset = 'png_cmyk';
+        state.missingRestored = false;
+        state.archMap = { a1: '03_Oplevering', a2: '03_Oplevering', a3: '02_Werkbestanden', a4: '03_Oplevering' };
+        renderRightOnly();
+      }
+
+      // Persistente SVG: Drukvel + Exportverpakker + Live Mappenboom Overdrachtsarchief reageren TEGELIJK!
       function buildSoftproofShell() {
         return (
-          '<svg id="ex5-svg" viewBox="0 0 600 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Digitale proefdruk-lichttafel voor gevouwen A5-flyer">' +
-            '<rect width="600" height="370" fill="#1E293B"/>' +
-            '<text x="20" y="28" fill="#F8FAFC" font-size="12.5" font-weight="700">Digitale proefdruk · A5-tweeluik (buitenzijde)</text>' +
-            '<text x="580" y="28" text-anchor="end" fill="#94A3B8" font-size="10.5">Casus NoordPrint · Max. inkt 300%</text>' +
-            /* Afloop kader */
-            '<rect id="s5-bleed" x="44" y="48" width="352" height="224" fill="#FAF4EC" stroke="#E6007E" stroke-width="1.5" stroke-dasharray="5,3"/>' +
-            /* Netto snijkader */
-            '<rect x="54" y="58" width="332" height="204" fill="#FAF4EC" stroke="#334155" stroke-width="1.4"/>' +
+          '<svg id="ex5-svg" viewBox="0 0 600 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gekoppelde digitale proefdruk-lichttafel met drukvel, exportverpakker en overdrachtsarchief">' +
+            '<rect width="600" height="412" fill="#1E293B"/>' +
+            '<text id="s5-hdr-l" x="18" y="25" fill="#F8FAFC" font-size="11.5" font-weight="800"></text>' +
+            '<text id="s5-hdr-r" x="582" y="25" text-anchor="end" fill="#94A3B8" font-size="9.6" font-weight="700"></text>' +
+
+            /* BOVEN-LINKS: DRUKVEL OP LICHTTAFEL */
+            '<rect id="s5-bleed" class="svg-anim" x="34" y="42" width="356" height="214" fill="#FAF4EC" stroke="#E6007E" stroke-width="1.6" stroke-dasharray="5,3"/>' +
+            '<rect id="s5-sheet" class="svg-anim" x="44" y="52" width="336" height="194" fill="#FAF4EC" stroke="#334155" stroke-width="1.4"/>' +
+            /* ICC-profiel strip bovenaan drukvel (verkleurt live met profielkeuze!) */
+            '<rect id="s5-icc-bar" class="svg-anim" x="44" y="52" width="336" height="18" fill="#9A3412"/>' +
+            '<text id="s5-icc-txt" x="212" y="64" text-anchor="middle" fill="#FFFFFF" font-size="8.6" font-weight="800"></text>' +
             /* Vouwlijn */
-            '<line x1="220" y1="42" x2="220" y2="278" stroke="#009FE3" stroke-width="2" stroke-dasharray="6,4"/>' +
-            '<text x="220" y="294" text-anchor="middle" fill="#7DD3FC" font-size="10.5" font-weight="700">Vouwlijn (rillen)</text>' +
+            '<line x1="212" y1="36" x2="212" y2="262" stroke="#009FE3" stroke-width="2" stroke-dasharray="6,4"/>' +
             /* Snijtekens */
             '<g id="s5-marks" stroke="#F8FAFC" stroke-width="1.5" opacity="0" class="svg-anim">' +
-              '<line x1="54" y1="36" x2="54" y2="45"/><line x1="30" y1="58" x2="41" y2="58"/>' +
-              '<line x1="386" y1="36" x2="386" y2="45"/><line x1="399" y1="58" x2="410" y2="58"/>' +
-              '<line x1="54" y1="275" x2="54" y2="284"/><line x1="30" y1="262" x2="41" y2="262"/>' +
-              '<line x1="386" y1="275" x2="386" y2="284"/><line x1="399" y1="262" x2="410" y2="262"/>' +
+              '<line x1="44" y1="30" x2="44" y2="39"/><line x1="20" y1="52" x2="31" y2="52"/>' +
+              '<line x1="380" y1="30" x2="380" y2="39"/><line x1="393" y1="52" x2="402" y2="52"/>' +
+              '<line x1="44" y1="259" x2="44" y2="268"/><line x1="20" y1="246" x2="31" y2="246"/>' +
+              '<line x1="380" y1="259" x2="380" y2="268"/><line x1="393" y1="246" x2="402" y2="246"/>' +
             '</g>' +
-            /* Linkerpaneel: Pagina 4 (draait vloeiend om middelpunt 137, 148!) */
+
+            /* Pagina 4 (draait vloeiend 180° -> 0°!) */
             '<g class="svg-hotspot" data-svg-step="0" tabindex="0" role="button" aria-label="Inspecteer pagina 4">' +
-              '<rect id="s5-p4-border" class="svg-anim" x="64" y="70" width="146" height="180" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>' +
-              '<g id="s5-p4-rot" class="svg-anim" style="transform-origin: 137px 148px; transform: rotate(180deg);">' +
-                '<text x="137" y="92" text-anchor="middle" fill="#3B2314" font-size="10.5" font-weight="800">Pagina 4 · Achterzijde</text>' +
-                '<text x="137" y="109" text-anchor="middle" fill="#586575" font-size="9">NDSM-kade 42 · Noord</text>' +
-                '<rect id="s5-ink-box" class="svg-anim" x="76" y="122" width="122" height="58" rx="4" fill="#FCA5A5" stroke="#DC2626"/>' +
-                '<text x="84" y="140" fill="#1E293B" font-size="9" font-weight="600">Openingstijden proeverij:</text>' +
-                '<text x="84" y="154" fill="#1E293B" font-size="9">Zaterdag 10:00–17:00</text>' +
-                '<text id="s5-ink-lbl" x="84" y="170" fill="#991B1B" font-size="8.8" font-weight="800">! 350% registratiezwart</text>' +
+              '<rect id="s5-p4-border" class="svg-anim" x="54" y="76" width="148" height="162" rx="4" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>' +
+              '<g id="s5-p4-rot" class="svg-anim" style="transform-origin: 128px 146px; transform: rotate(180deg);">' +
+                '<text x="128" y="96" text-anchor="middle" fill="#3B2314" font-size="10" font-weight="800">Pagina 4 · Achterzijde</text>' +
+                '<text x="128" y="111" text-anchor="middle" fill="#586575" font-size="8.6">NDSM-kade 42 · Noord</text>' +
+                '<rect id="s5-ink-box" class="svg-anim" x="64" y="122" width="128" height="54" rx="4" fill="#FCA5A5" stroke="#DC2626"/>' +
+                '<text x="72" y="138" fill="#1E293B" font-size="8.6" font-weight="600">Openingstijden proeverij:</text>' +
+                '<text x="72" y="151" fill="#1E293B" font-size="8.6">Zaterdag 10:00–17:00</text>' +
+                '<text id="s5-ink-lbl" x="72" y="167" fill="#991B1B" font-size="8.4" font-weight="800"></text>' +
               '</g>' +
-              '<g id="s5-p4-warn"><rect x="72" y="218" width="130" height="22" rx="4" fill="#C2410C"/><text x="137" y="233" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">! Pagina 4 ondersteboven</text></g>' +
-              '<text id="s5-p4-ok" x="137" y="236" text-anchor="middle" fill="#15803D" font-size="10" font-weight="700" opacity="0">✓ Inslag rechtop</text>' +
+              '<g id="s5-p4-warn"><rect x="64" y="210" width="128" height="20" rx="4" fill="#C2410C"/><text x="128" y="223" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="700">! Pagina 4 ondersteboven</text></g>' +
+              '<text id="s5-p4-ok" x="128" y="225" text-anchor="middle" fill="#15803D" font-size="9.4" font-weight="700" opacity="0">✓ Inslag rechtop</text>' +
             '</g>' +
-            /* Rechterpaneel: Pagina 1 (rijkere voorzijde) */
+
+            /* Pagina 1 (voorzijde) */
             '<g class="svg-hotspot" data-svg-step="1">' +
-              '<rect x="230" y="70" width="146" height="180" rx="4" fill="#3B2314"/>' +
-              '<text x="303" y="96" text-anchor="middle" fill="#E9D8C4" font-size="9.5" font-weight="700">Pagina 1 · Voorzijde</text>' +
-              '<path d="M293 122 Q291 115 296 112 M303 120 Q301 113 306 110 M313 122 Q311 115 316 112" stroke="#FAF4EC" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-              '<circle cx="303" cy="154" r="28" fill="#C85A32"/>' +
-              '<path d="M286 144 H320 V158 C320 166 312 171 303 171 C294 171 286 166 286 158 Z" fill="#FAF4EC"/>' +
-              '<text x="303" y="206" text-anchor="middle" fill="#FAF4EC" font-size="12" font-weight="800">Noordkade</text>' +
-              '<text x="303" y="222" text-anchor="middle" fill="#E9D8C4" font-size="9.5">Voorjaarsproeverij</text>' +
+              '<rect id="s5-p1-bg" class="svg-anim" x="222" y="76" width="148" height="162" rx="4" fill="#3B2314"/>' +
+              '<text x="296" y="96" text-anchor="middle" fill="#E9D8C4" font-size="9.2" font-weight="700">Pagina 1 · Voorzijde</text>' +
+              '<circle cx="296" cy="144" r="24" fill="#C85A32"/>' +
+              '<path d="M282 136 H310 V148 C310 155 303 159 296 159 C289 159 282 155 282 148 Z" fill="#FAF4EC"/>' +
+              '<text x="296" y="192" text-anchor="middle" fill="#FAF4EC" font-size="11.5" font-weight="800">Noordkade</text>' +
+              '<text id="s5-p1-paper" x="296" y="209" text-anchor="middle" fill="#E9D8C4" font-size="8.4"></text>' +
+              /* CMYK kleurbalk onderaan pagina 1 */
+              '<rect x="256" y="220" width="18" height="8" fill="#009FE3"/><rect x="276" y="220" width="18" height="8" fill="#E6007E"/><rect x="296" y="220" width="18" height="8" fill="#EAB308"/><rect x="316" y="220" width="18" height="8" fill="#0F172A"/>' +
             '</g>' +
-            /* Statuslijst rechts */
-            '<rect x="416" y="48" width="168" height="224" rx="10" fill="#0F172A" stroke="#334155"/>' +
-            '<text x="428" y="72" fill="#F8FAFC" font-size="11.5" font-weight="700">Proefdruk &amp; Export</text>' +
-            ['1. Vouw-inslag', '2. Inktdekking', '3. Druk-PDF/X-4', '4. Web-export', '5. Archiveren'].map(function (lbl, i) {
-              const y = 86 + i * 36;
+
+            /* BOVEN-RECHTS: LIVE EXPORT-VERPAKKER */
+            '<rect x="406" y="42" width="180" height="214" rx="9" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="418" y="63" fill="#F8FAFC" font-size="10.8" font-weight="800">Live Export-verpakker</text>' +
+            ['1. Vouw-inslag', '2. Inkt 100% K', '3. Druk-PDF/X-4', '4. Web-export', '5. Archief &amp; bron'].map(function (lbl, i) {
+              const y = 74 + i * 34;
               return (
-                '<g class="svg-hotspot" data-svg-step="' + i + '">' +
-                  '<rect id="s5-st-r' + i + '" class="svg-anim" x="426" y="' + y + '" width="148" height="28" rx="6" fill="#1E293B" stroke="#475569"/>' +
-                  '<text id="s5-st-t' + i + '" x="434" y="' + (y + 18) + '" fill="#F8FAFC" font-size="10.5" font-weight="700">! ' + lbl + '</text>' +
+                '<g class="svg-hotspot" data-svg-step="' + i + '" tabindex="0" role="button" aria-label="Stap ' + (i + 1) + '">' +
+                  '<rect id="s5-st-r' + i + '" class="svg-anim" x="416" y="' + y + '" width="160" height="27" rx="5" fill="#1E293B" stroke="#475569"/>' +
+                  '<text id="s5-st-t' + i + '" x="424" y="' + (y + 17) + '" fill="#F8FAFC" font-size="9.6" font-weight="700">' + lbl + '</text>' +
                 '</g>'
               );
             }).join('') +
-            /* Onderbalk */
-            '<rect x="20" y="310" width="560" height="44" rx="8" fill="#0F172A" stroke="#334155"/>' +
-            '<text id="s5-bot-1" x="34" y="329" fill="#E2E8F0" font-size="10.5" font-weight="700">Drukwerk: nog instellen  |  Web: nog instellen</text>' +
-            '<text id="s5-bot-2" x="34" y="346" fill="#94A3B8" font-size="10">Archief: 4 bestanden nog sorteren</text>' +
+
+            /* ONDERAAN: LIVE OVERDRACHTSARCHIEF (3 MAPPEN REAGEREN DIRECT MEE!) */
+            '<rect x="14" y="270" width="572" height="132" rx="9" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="26" y="289" fill="#F8FAFC" font-size="10.5" font-weight="800">Live Overdrachtsarchief (reageert direct op export &amp; herstel)</text>' +
+            '<text id="s5-arch-badge" x="574" y="289" text-anchor="end" fill="#FDBA74" font-size="9.2" font-weight="800"></text>' +
+            '<g id="s5-folders-slot"></g>' +
           '</svg>'
         );
       }
@@ -1770,15 +2027,33 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       function syncSVG() {
         const svg = bodyEl.querySelector('#ex5-svg');
         if (!svg) return;
+        const c = curCase();
         const showInk = state.overlay === 'all' || state.overlay === 'ink';
         const showMarks = state.overlay === 'all' || state.overlay === 'marks';
 
+        svg.querySelector('#s5-hdr-l').textContent = 'Lichttafel · ' + c.label;
+        svg.querySelector('#s5-hdr-r').textContent = c.paperName + ' · Max. inkt ' + c.maxInk + '%';
+
+        // Papierkleur op drukvel
+        const sheetFill = c.id === 'B' ? '#EFE3D1' : '#FAF4EC';
+        svg.querySelector('#s5-bleed').setAttribute('fill', sheetFill);
+        svg.querySelector('#s5-sheet').setAttribute('fill', sheetFill);
+        svg.querySelector('#s5-p1-paper').textContent = c.id === 'B' ? 'Kraft 200 g/m² Uncoated' : 'FSC mat 170 g/m² Coated';
+
+        // ICC-profielbalk op het drukvel reageert direct op exportkeuze!
+        const profMatch = state.pdfProfile === c.targetProfile;
+        const profLabel = state.pdfProfile === 'pso_coated' ? 'PSO Coated v3' : state.pdfProfile === 'pso_uncoated' ? 'PSO Uncoated v3 (FOGRA52)' : 'sRGB (schermprofiel)';
+        svg.querySelector('#s5-icc-bar').setAttribute('fill', profMatch ? '#15803D' : '#9A3412');
+        svg.querySelector('#s5-icc-txt').textContent = 'ICC op drukvel: ' + profLabel + (profMatch ? ' ✓' : ' — komt niet overeen met papier!');
+
+        // Pagina 4 rotatie
         const p4Angle = state.solved.fold ? 0 : state.p4Angle;
         svg.querySelector('#s5-p4-rot').style.transform = 'rotate(' + p4Angle + 'deg)';
         svg.querySelector('#s5-p4-border').setAttribute('stroke', p4Angle === 0 ? '#15803D' : '#EA580C');
         svg.querySelector('#s5-p4-warn').setAttribute('opacity', p4Angle === 0 ? '0' : '1');
         svg.querySelector('#s5-p4-ok').setAttribute('opacity', p4Angle === 0 ? '1' : '0');
 
+        // Inktdekking
         const ink = state.solved.ink ? 'k100' : state.inkMode;
         const inkBox = svg.querySelector('#s5-ink-box');
         const inkLbl = svg.querySelector('#s5-ink-lbl');
@@ -1793,35 +2068,86 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
           inkLbl.textContent = '! 350% registratiezwart'; inkLbl.setAttribute('fill', '#991B1B');
         }
 
-        const pdfReady = state.solved.pdf || (state.pdfStd === 'pdfx4' && state.pdfBleed === '3mm_marks' && state.pdfProfile === 'pso');
+        const pdfReady = state.solved.pdf || (state.pdfStd === 'pdfx4' && state.pdfBleed === '3mm_marks' && profMatch);
         svg.querySelector('#s5-bleed').setAttribute('stroke', showMarks ? '#E6007E' : '#64748B');
         svg.querySelector('#s5-marks').setAttribute('opacity', showMarks && pdfReady ? '1' : '0');
 
-        const labels = ['1. Vouw-inslag', '2. Inktdekking', '3. Druk-PDF/X-4', '4. Web-export', '5. Archiveren'];
+        const labels = ['1. Vouw-inslag', '2. Inkt 100% K', '3. Druk-PDF/X-4', '4. Web-export', '5. Archief & bron'];
         STEPS.forEach(function (st, i) {
           const ok = Boolean(state.solved[st.id]);
           const r = svg.querySelector('#s5-st-r' + i);
           const t = svg.querySelector('#s5-st-t' + i);
           r.setAttribute('fill', ok ? '#14532D' : state.stepIdx === i ? '#075985' : '#1E293B');
           r.setAttribute('stroke', ok ? '#22C55E' : '#475569');
-          t.textContent = (ok ? '✓ ' : '! ') + labels[i];
+          t.textContent = (ok ? '✓ ' : '• ') + labels[i];
         });
 
-        svg.querySelector('#s5-bot-1').textContent =
-          'Drukwerk: ' + (state.solved.pdf ? '✓ PDF/X-4 (3 mm + PSO Coated v3)' : 'nog instellen') +
-          '  |  Web: ' + (state.solved.web ? '✓ 1080×1350 px sRGB' : 'nog instellen');
-        svg.querySelector('#s5-bot-2').textContent =
-          'Archief: ' + (state.solved.arch ? '✓ 01_Bronnen_Rechten · 02_Werkbestanden · 03_Oplevering schoon' : '4 bestanden nog toewijzen aan mappen');
+        // Live Mappenboom Overdrachtsarchief (3 mappen naast elkaar, tonen live welk bestand erin zit + ontbrekend bestand!)
+        const folderDefs = [
+          { id: '01_Bronnen_Rechten', x: 26, w: 176 },
+          { id: '02_Werkbestanden', x: 212, w: 176 },
+          { id: '03_Oplevering', x: 398, w: 176 }
+        ];
+        const archBadge = svg.querySelector('#s5-arch-badge');
+        archBadge.textContent = !state.missingRestored
+          ? '! Ontbrekend: ' + c.missingFile
+          : state.solved.arch
+            ? '✓ Overdrachtsarchief compleet'
+            : '✓ Bron hersteld · sorteer mappen';
+        archBadge.setAttribute('fill', !state.missingRestored ? '#FCA5A5' : state.solved.arch ? '#86EFAC' : '#7DD3FC');
+
+        const foldersHtml = folderDefs.map(function (fd) {
+          const itemsIn = c.archiveItems.filter(function (it) {
+            if (it.isMissing && !state.missingRestored) return false;
+            return state.archMap[it.id] === fd.id;
+          });
+          const hasMissingWarn = fd.id === c.missingFolder && !state.missingRestored;
+          const borderCol = hasMissingWarn ? '#DC2626' : state.solved.arch ? '#22C55E' : '#475569';
+          let inner = '';
+          if (hasMissingWarn) {
+            inner += '<rect x="' + (fd.x + 8) + '" y="324" width="' + (fd.w - 16) + '" height="22" rx="4" fill="#7F1D1D" stroke="#EF4444"/>' +
+              '<text x="' + (fd.x + 14) + '" y="338" fill="#FEE2E2" font-size="8" font-weight="800">! ONTBREEKT: ' + G.esc(c.missingFile.slice(0, 14)) + '…</text>';
+          }
+          itemsIn.forEach(function (it, idx) {
+            const ry = (hasMissingWarn ? 350 : 324) + idx * 20;
+            if (ry > 376) return;
+            const okSpot = it.want === fd.id;
+            const pdfNotReady = it.id === 'a3' && !pdfReady;
+            const pillFill = pdfNotReady ? '#78350F' : okSpot ? '#14532D' : '#334155';
+            const txtLabel = it.name.length > 22 ? it.name.slice(0, 21) + '…' : it.name;
+            inner += '<rect x="' + (fd.x + 8) + '" y="' + ry + '" width="' + (fd.w - 16) + '" height="17" rx="3" fill="' + pillFill + '"/>' +
+              '<text x="' + (fd.x + 13) + '" y="' + (ry + 11.5) + '" fill="#F8FAFC" font-size="7.6" font-weight="700">' + G.esc(txtLabel) + '</text>';
+          });
+          if (!hasMissingWarn && itemsIn.length === 0) {
+            inner += '<text x="' + (fd.x + 12) + '" y="342" fill="#64748B" font-size="8.2">(leeg)</text>';
+          }
+          return (
+            '<rect x="' + fd.x + '" y="298" width="' + fd.w + '" height="94" rx="6" fill="#1E293B" stroke="' + borderCol + '" stroke-width="1.5"/>' +
+            '<text x="' + (fd.x + 10) + '" y="314" fill="#E2E8F0" font-size="9" font-weight="800">' + G.esc(fd.id) + '</text>' +
+            inner
+          );
+        }).join('');
+        svg.querySelector('#s5-folders-slot').innerHTML = foldersHtml;
       }
 
       function renderRightOnly(fb) {
+        const c = curCase();
         G.updateHud(rootEl, solvedCount(), STEPS.length, state.errors);
         syncSVG();
-        // Update overlay button states (neutraal donker #36404D i.p.v. merkrrood)
+
         bodyEl.querySelectorAll('[data-ov]').forEach(function (b) {
           const active = b.getAttribute('data-ov') === state.overlay;
           b.className = 'btn btn-sm ' + (active ? 'btn-tool-active' : 'btn-secondary');
         });
+        bodyEl.querySelectorAll('[data-switch-case]').forEach(function (b) {
+          const active = b.getAttribute('data-switch-case') === state.caseId;
+          b.className = 'btn btn-sm ' + (active ? 'btn-tool-active' : 'btn-secondary');
+        });
+        const hBtn = bodyEl.querySelector('[data-toggle-hint]');
+        if (hBtn) {
+          hBtn.textContent = state.showHint ? 'Verberg hint' : 'Optionele hint';
+          hBtn.setAttribute('aria-expanded', String(state.showHint));
+        }
 
         const sid = STEPS[state.stepIdx].id;
         const isSolved = Boolean(state.solved[sid]);
@@ -1830,12 +2156,13 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         const nextBtn = isSolved && nextIdx !== -1
           ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende controle →</button>'
           : '';
+        const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(c.hints[sid]) + '</div>' : '';
 
-        let html = stepper;
+        let html = stepper + hintHtml;
 
         if (sid === 'fold') {
           html +=
-            '<div class="spec-box"><h4>1. Vouw-inslag op digitale proefdruk</h4><p style="margin:0;">Pagina 4 (achterzijde) staat ondersteboven naast pagina 1. Gebruik de draaiknop en controleer de proefdruk links.</p></div>' +
+            '<div class="spec-box"><h4>1. Vouw-inslag op digitale proefdruk</h4><p style="margin:0;">Pagina 4 (achterzijde) staat ondersteboven naast pagina 1. Roteer pagina 4 en controleer het drukvel links.</p></div>' +
             '<div class="control-group">' +
               '<div class="control-group-title">Oriëntatie pagina 4 (huidig: ' + state.p4Angle + '°)</div>' +
               '<div class="chip-row">' +
@@ -1846,41 +2173,46 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
             '<div data-feedback></div>';
         } else if (sid === 'ink') {
           html +=
-            '<div class="spec-box"><h4>2. Inktdekking &amp; zwart-opbouw (broodtekst 9 pt)</h4><p style="margin:0;">Casus NoordPrint: max. 300% totale inktdekking. De kleine broodtekst op pagina 4 staat nu op 350% registratiezwart.</p></div>' +
+            '<div class="spec-box"><h4>2. Inktdekking &amp; zwart-opbouw (9 pt broodtekst)</h4><p style="margin:0;">' + G.esc(c.paperName) + ' (max. <strong>' + c.maxInk + '%</strong> inkt). De kleine tekst op pagina 4 staat nu op 350% registratiezwart.</p></div>' +
             '<div class="control-group">' +
               '<div class="control-group-title">Kies zwart-opbouw voor 9 pt broodtekst</div>' +
               '<div class="chip-row">' +
-                '<button type="button" class="choice-chip ' + (state.inkMode === 'reg350' ? 'selected' : '') + '" data-ink="reg350" ' + (isSolved ? 'disabled' : '') + '>Registratiezwart (350%)</button>' +
                 '<button type="button" class="choice-chip ' + (state.inkMode === 'rich240' ? 'selected' : '') + '" data-ink="rich240" ' + (isSolved ? 'disabled' : '') + '>Diepzwart C60 M40 Y40 K100 (240%)</button>' +
                 '<button type="button" class="choice-chip ' + (state.inkMode === 'k100' ? 'selected' : '') + '" data-ink="k100" ' + (isSolved ? 'disabled' : '') + '>100% K (0/0/0/100, overdruk aan)</button>' +
+                '<button type="button" class="choice-chip ' + (state.inkMode === 'reg350' ? 'selected' : '') + '" data-ink="reg350" ' + (isSolved ? 'disabled' : '') + '>Registratiezwart (350%)</button>' +
               '</div>' +
             '</div>' +
             '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-ink>Controleer zwart-opbouw</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         } else if (sid === 'pdf') {
           html +=
-            '<div class="spec-box"><h4>3. Drukwerk-exportpreset (Casus NoordPrint)</h4><p style="margin:0;">Stel de 3 drukwerk-exportopties correct in voor verzending naar drukkerij NoordPrint.</p></div>' +
+            '<div class="spec-box"><h4>3. Drukprofiel &amp; PDF-export (' + G.esc(c.paperName) + ')</h4><p style="margin:0;">Stel de druk-PDF en het juiste <strong>ICC-drukprofiel</strong> voor <strong>' + G.esc(c.paperName) + '</strong> in — kijk links hoe het drukvel én het archief meereageren!</p></div>' +
             '<div class="control-group">' +
               '<div class="control-group-title">Exportinstellingen druk-PDF</div>' +
-              '<div class="chip-row">' +
+              '<div class="chip-row" style="margin-bottom:8px;">' +
                 '<button type="button" class="choice-chip ' + (state.pdfStd === 'small' ? 'selected' : '') + '" data-pstd="small" ' + (isSolved ? 'disabled' : '') + '>PDF Kleinste grootte</button>' +
                 '<button type="button" class="choice-chip ' + (state.pdfStd === 'pdfx4' ? 'selected' : '') + '" data-pstd="pdfx4" ' + (isSolved ? 'disabled' : '') + '>PDF/X-4</button>' +
                 '<button type="button" class="choice-chip ' + (state.pdfBleed === '0mm' ? 'selected' : '') + '" data-pbl="0mm" ' + (isSolved ? 'disabled' : '') + '>Geen afloop/tekens</button>' +
                 '<button type="button" class="choice-chip ' + (state.pdfBleed === '3mm_marks' ? 'selected' : '') + '" data-pbl="3mm_marks" ' + (isSolved ? 'disabled' : '') + '>3 mm afloop + snijtekens</button>' +
-                '<button type="button" class="choice-chip ' + (state.pdfProfile === 'srgb' ? 'selected' : '') + '" data-ppr="srgb" ' + (isSolved ? 'disabled' : '') + '>sRGB</button>' +
-                '<button type="button" class="choice-chip ' + (state.pdfProfile === 'pso' ? 'selected' : '') + '" data-ppr="pso" ' + (isSolved ? 'disabled' : '') + '>CMYK PSO Coated v3</button>' +
+              '</div>' +
+              '<div class="control-group-title">ICC-drukprofiel (reageert op papierkeuze!)</div>' +
+              '<div class="chip-row">' +
+                '<button type="button" class="choice-chip ' + (state.pdfProfile === 'srgb' ? 'selected' : '') + '" data-ppr="srgb" ' + (isSolved ? 'disabled' : '') + '>sRGB (scherm)</button>' +
+                '<button type="button" class="choice-chip ' + (state.pdfProfile === 'pso_coated' ? 'selected' : '') + '" data-ppr="pso_coated" ' + (isSolved ? 'disabled' : '') + '>CMYK PSO Coated v3</button>' +
+                '<button type="button" class="choice-chip ' + (state.pdfProfile === 'pso_uncoated' ? 'selected' : '') + '" data-ppr="pso_uncoated" ' + (isSolved ? 'disabled' : '') + '>CMYK PSO Uncoated v3 (FOGRA52)</button>' +
               '</div>' +
             '</div>' +
             '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-pdf>Exporteer druk-PDF</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         } else if (sid === 'web') {
           html +=
-            '<div class="spec-box"><h4>4. Web-export voor Instagram-carrousel</h4><p style="margin:0;">Kies de juiste exportset voor de 4 Instagram-slides van Koffiebranderij Noordkade.</p></div>' +
+            '<div class="spec-box"><h4>4. Online export (' + G.esc(c.webChannelName) + ')</h4><p style="margin:0;">Kies de juiste exportpreset voor <strong>' + G.esc(c.webChannelName) + '</strong> (' + G.esc(c.webTargetLabel) + ').</p></div>' +
             '<div class="control-group">' +
               '<div class="control-group-title">Kies web-exportpreset</div>' +
               '<div class="chip-row">' +
                 '<button type="button" class="choice-chip ' + (state.webPreset === 'png_cmyk' ? 'selected' : '') + '" data-wp="png_cmyk" ' + (isSolved ? 'disabled' : '') + '>300 ppi PNG in CMYK</button>' +
                 '<button type="button" class="choice-chip ' + (state.webPreset === 'ig_srgb' ? 'selected' : '') + '" data-wp="ig_srgb" ' + (isSolved ? 'disabled' : '') + '>1080 × 1350 px · sRGB · JPG/WebP</button>' +
+                '<button type="button" class="choice-chip ' + (state.webPreset === 'screen_srgb' ? 'selected' : '') + '" data-wp="screen_srgb" ' + (isSolved ? 'disabled' : '') + '>1920 × 1080 px · sRGB · JPG/WebP</button>' +
                 '<button type="button" class="choice-chip ' + (state.webPreset === 'pdfx4' ? 'selected' : '') + '" data-wp="pdfx4" ' + (isSolved ? 'disabled' : '') + '>Zelfde druk-PDF/X-4</button>' +
               '</div>' +
             '</div>' +
@@ -1889,12 +2221,19 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         } else {
           const folders = ['01_Bronnen_Rechten', '02_Werkbestanden', '03_Oplevering', 'Verwijderen'];
           html +=
-            '<div class="spec-box"><h4>5. Projectarchief sorteren</h4><p style="margin:0;">Wijs elk bestand toe aan de juiste oplevermap (of kies Verwijderen voor verouderde rommel).</p></div>' +
-            ARCHIVE_ITEMS.map(function (it) {
+            '<div class="spec-box"><h4>5. Ontbrekend bestand herstellen &amp; archief sorteren</h4><p style="margin:0;">In <strong>01_Bronnen_Rechten</strong> ontbreekt <strong>' + G.esc(c.missingFile) + '</strong>. Herstel dit bestand en wijs alle 4 bestanden toe aan de juiste map.</p></div>' +
+            '<div class="control-group">' +
+              '<div class="control-group-title">Ontbrekend rechtenbestand (live zichtbaar onderaan links)</div>' +
+              '<button type="button" class="btn btn-sm ' + (state.missingRestored ? 'btn-tool-active' : 'btn-secondary') + '" data-restore-missing ' + (isSolved || state.missingRestored ? 'disabled' : '') + '>' +
+                (state.missingRestored ? '✓ ' + G.esc(c.missingFile) + ' hersteld uit bronnen' : '+ Herstel ontbrekend bestand (' + G.esc(c.missingFile) + ')') +
+              '</button>' +
+            '</div>' +
+            c.archiveItems.map(function (it) {
+              const hiddenMissing = it.isMissing && !state.missingRestored;
               return (
-                '<div class="sort-row">' +
-                  '<label class="sort-file" for="arch-' + it.id + '">' + G.esc(it.name) + '</label>' +
-                  '<select class="sort-select" id="arch-' + it.id + '" data-arch="' + it.id + '" ' + (isSolved ? 'disabled' : '') + '>' +
+                '<div class="sort-row" style="' + (hiddenMissing ? 'opacity:0.55;' : '') + '">' +
+                  '<label class="sort-file" for="arch-' + it.id + '">' + G.esc(it.name) + (hiddenMissing ? ' (ontbreekt nog)' : '') + '</label>' +
+                  '<select class="sort-select" id="arch-' + it.id + '" data-arch="' + it.id + '" ' + (isSolved || hiddenMissing ? 'disabled' : '') + '>' +
                     folders.map(function (f) {
                       return '<option value="' + f + '"' + (state.archMap[it.id] === f ? ' selected' : '') + '>' + f + '</option>';
                     }).join('') +
@@ -1902,7 +2241,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
                 '</div>'
               );
             }).join('') +
-            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-arch>Archiveer project</button>' : nextBtn) + '</div>' +
+            '<div class="action-bar">' + (!isSolved ? '<button type="button" class="btn btn-primary" data-check-arch>Archiveer &amp; lever overdrachtspakket op</button>' : nextBtn) + '</div>' +
             '<div data-feedback></div>';
         }
 
@@ -1912,14 +2251,18 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
 
         const sumEl = bodyEl.querySelector('[data-summary-slot]');
         if (solvedCount() === STEPS.length) {
+          const otherId = state.caseId === 'A' ? 'B' : 'A';
           sumEl.innerHTML =
             '<div class="summary-banner anim-ok" role="status">' +
-              '<h3>✓ Oefening 5 afgerond — Digitale proefdruk, exports en archief op orde</h3>' +
-              '<p style="margin:0;">Vouw-inslag rechtop, 100% K broodtekst, PDF/X-4 voor NoordPrint, 1080×1350 px sRGB webset en schoon projectarchief (fouten: ' + state.errors + ').</p>' +
-              (!window.STANDALONE_EXERCISE_ID
-                ? '<div class="summary-actions"><button type="button" class="btn btn-primary" data-next-ex="ex6">Door naar Oefening 6 (Praktijkopdracht) →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button></div>'
-                : '') +
+              '<h3>✓ Oefening 5 afgerond — ' + G.esc(c.label) + '</h3>' +
+              '<p style="margin:0;">Drukvel, ' + G.esc(c.targetProfileLabel) + ', webexport én compleet overdrachtsarchief zijn volledig op elkaar afgestemd (fouten: ' + state.errors + ').</p>' +
+              '<div class="summary-actions">' +
+                '<button type="button" class="btn btn-secondary" data-switch-case-sum="' + otherId + '">Oefen ' + G.esc(CASES[otherId].shortBtn) + '</button>' +
+                (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-primary" data-next-ex="ex6">Door naar Oefening 6 (Praktijkopdracht) →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
+              '</div>' +
             '</div>';
+          const sw = sumEl.querySelector('[data-switch-case-sum]');
+          if (sw) sw.addEventListener('click', function () { switchCase(sw.getAttribute('data-switch-case-sum')); });
           const nBtn = sumEl.querySelector('[data-next-ex]');
           if (nBtn) nBtn.addEventListener('click', function () { G.mountExercise(nBtn.getAttribute('data-next-ex')); });
           const mBtn = sumEl.querySelector('[data-back-menu]');
@@ -1967,9 +2310,9 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         const checkInk = rp.querySelector('[data-check-ink]');
         if (checkInk) {
           checkInk.addEventListener('click', function () {
-            if (state.inkMode === 'k100') pass('ink', 'Zwart-opbouw klopt (100% K)', 'Kleine 9 pt broodtekst drukt haarscherp zonder passerfout of overmatige inktdekking.');
-            else if (state.inkMode === 'rich240') fail('Diepzwart is ongeschikt voor 9 pt broodtekst', 'Gevolg: hoewel 240% onder de 300%-grens blijft, geven 4 drukgangen (C+M+Y+K) bij kleine letters zichtbare kleurrandschaduwen (passerprobleem).', 'Gebruik diepzwart alleen voor grote zwarte vlakken, en zet kleine broodtekst op 100% K.');
-            else fail('Inktdekking overschrijdt 300% (350%)', 'Gevolg: registratiezwart smeert en drukt door op ongestreken FSC-papier.', 'Zet broodtekst om naar 100% K (0/0/0/100, overdruk aan).');
+            if (state.inkMode === 'k100') pass('ink', 'Zwart-opbouw klopt (100% K)', 'Kleine 9 pt broodtekst drukt haarscherp zonder passerfout of te hoge inktdekking.');
+            else if (state.inkMode === 'rich240') fail('Diepzwart is ongeschikt voor 9 pt broodtekst', 'Gevolg: 4 drukgangen (C+M+Y+K) geven bij kleine letters zichtbare kleurrandschaduwen (passerprobleem).', 'Zet kleine broodtekst altijd op 100% K.');
+            else fail('Inktdekking overschrijdt ' + curCase().maxInk + '% (350%)', 'Gevolg: registratiezwart smeert en drukt door op ' + curCase().paperName + '.', 'Zet broodtekst om naar 100% K (0/0/0/100, overdruk aan).');
           });
         }
 
@@ -1979,10 +2322,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         const checkPdf = rp.querySelector('[data-check-pdf]');
         if (checkPdf) {
           checkPdf.addEventListener('click', function () {
-            if (state.pdfStd === 'pdfx4' && state.pdfBleed === '3mm_marks' && state.pdfProfile === 'pso') {
-              pass('pdf', 'Druk-PDF/X-4 gereed voor NoordPrint', 'Inclusief 3 mm afloop, snijtekens met offset en kleurprofiel PSO Coated v3.');
+            const c = curCase();
+            if (state.pdfStd === 'pdfx4' && state.pdfBleed === '3mm_marks' && state.pdfProfile === c.targetProfile) {
+              pass('pdf', 'Druk-PDF/X-4 met ' + c.targetProfileLabel + ' gereed!', 'Drukvel, exportverpakker en overdrachtsarchief staan nu synchroon op het juiste drukprofiel.');
             } else {
-              fail('Drukwerk-export voldoet nog niet aan NoordPrint', 'Gevolg: verkeerde PDF-standaard, ontbrekende afloop/snijtekens of sRGB leiden tot afkeur of misdruk.', 'Selecteer PDF/X-4 + 3 mm afloop met snijtekens + CMYK PSO Coated v3.');
+              fail('Drukwerk-export of drukprofiel klopt nog niet', 'Gevolg: ' + (state.pdfProfile !== c.targetProfile ? c.wrongProfileNote : 'verkeerde PDF-standaard of ontbrekende 3 mm afloop/snijtekens leiden tot afkeur.'), 'Kies PDF/X-4 + 3 mm afloop met snijtekens + ' + c.targetProfileLabel + '.');
             }
           });
         }
@@ -1991,29 +2335,56 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         const checkWeb = rp.querySelector('[data-check-web]');
         if (checkWeb) {
           checkWeb.addEventListener('click', function () {
-            if (state.webPreset === 'ig_srgb') pass('web', 'Webset geëxporteerd', 'Alle 4 Instagram-slides staan op exact 1080 × 1350 px in sRGB (JPG/WebP).');
-            else fail('Ongeschikte export voor Instagram', 'Gevolg: CMYK-PNG of PDF/X-4 geeft kleurfouten, te zware bestanden of uploadweigering.', 'Kies 1080 × 1350 px in sRGB als geoptimaliseerde JPG/WebP.');
+            const c = curCase();
+            if (state.webPreset === c.webTarget) pass('web', 'Webset geëxporteerd', c.webChannelName + ' staat op ' + c.webTargetLabel + '.');
+            else fail('Ongeschikte export voor ' + c.webChannelName, 'Gevolg: verkeerde pixelmaat, CMYK-PNG of druk-PDF geeft kleurfouten of verkeerde uitsnede.', 'Kies ' + c.webTargetLabel + '.');
+          });
+        }
+
+        const restBtn = rp.querySelector('[data-restore-missing]');
+        if (restBtn) {
+          restBtn.addEventListener('click', function () {
+            state.missingRestored = true;
+            state.archMap.a1 = '01_Bronnen_Rechten';
+            G.playTone('ok');
+            renderRightOnly();
           });
         }
 
         rp.querySelectorAll('[data-arch]').forEach(function (sel) {
-          sel.addEventListener('change', function () { state.archMap[sel.getAttribute('data-arch')] = sel.value; });
+          sel.addEventListener('change', function () {
+            state.archMap[sel.getAttribute('data-arch')] = sel.value;
+            syncSVG();
+          });
         });
         const checkArch = rp.querySelector('[data-check-arch]');
         if (checkArch) {
           checkArch.addEventListener('click', function () {
-            const bad = ARCHIVE_ITEMS.filter(function (it) { return state.archMap[it.id] !== it.want; });
-            if (bad.length === 0) pass('arch', 'Projectarchief netjes gestructureerd', 'Rechten, werkbestanden en oplevering staan gescheiden en het oude testbestand is verwijderd.');
-            else fail('Archiefindeling nog niet kloppend', 'Gevolg: rechtenbewijzen, werkbestanden en oude test-PDF’s raken door elkaar bij herhaalopdrachten.', 'Zet licenties in 01_Bronnen_Rechten, .indd in 02_Werkbestanden, PDF/X-4 in 03_Oplevering en verwijder het oude testbestand.');
+            const c = curCase();
+            if (!state.missingRestored) {
+              fail('Ontbrekend rechtenbestand nog niet hersteld!', 'Gevolg: zonder ' + c.missingFile + ' in 01_Bronnen_Rechten is het overdrachtsarchief onvolledig en niet rechtsgeldig.', 'Klik eerst op "+ Herstel ontbrekend bestand" en controleer daarna de mapindeling.');
+              return;
+            }
+            const bad = c.archiveItems.filter(function (it) { return state.archMap[it.id] !== it.want; });
+            if (bad.length === 0) pass('arch', 'Overdrachtsarchief volledig hersteld & gesorteerd!', 'Het ontbrekende rechtenbestand is aangevuld, mappen zijn gescheiden en het oude testbestand is verwijderd.');
+            else fail('Archiefindeling klopt nog niet volledig', 'Gevolg: werkbestanden, oplever-PDF en oude testkopieën staan door elkaar.', 'Zet rechten in 01_Bronnen_Rechten, .indd in 02_Werkbestanden, PDF/X-4 in 03_Oplevering en verwijder het oude testbestand.');
           });
         }
       }
 
       bodyEl.innerHTML =
+        '<div class="case-bar">' +
+          '<div class="case-bar-group">' +
+            '<span style="font-size:0.84rem;font-weight:700;color:#586575;">Drukprofiel-casus:</span>' +
+            '<button type="button" class="btn btn-sm ' + (state.caseId === 'A' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="A">' + G.esc(CASES.A.shortBtn) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.caseId === 'B' ? 'btn-tool-active' : 'btn-secondary') + '" data-switch-case="B">' + G.esc(CASES.B.shortBtn) + '</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-toggle-hint aria-expanded="false">Optionele hint</button>' +
+        '</div>' +
         '<div class="workspace-grid">' +
           '<div class="panel-card">' +
             '<div class="panel-heading">' +
-              '<span>Digitale proefdruk-lichttafel</span>' +
+              '<span>Gekoppelde lichttafel, export &amp; archief</span>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
                 '<button type="button" class="btn btn-sm btn-tool-active" data-ov="all">Alles</button>' +
                 '<button type="button" class="btn btn-sm btn-secondary" data-ov="ink">Inktcheck</button>' +
@@ -2026,6 +2397,13 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         '</div>' +
         '<div data-summary-slot></div>';
 
+      bodyEl.querySelectorAll('[data-switch-case]').forEach(function (b) {
+        b.addEventListener('click', function () { switchCase(b.getAttribute('data-switch-case')); });
+      });
+      bodyEl.querySelector('[data-toggle-hint]').addEventListener('click', function () {
+        state.showHint = !state.showHint;
+        renderRightOnly();
+      });
       bodyEl.querySelectorAll('[data-ov]').forEach(function (b) {
         b.addEventListener('click', function () { state.overlay = b.getAttribute('data-ov'); renderRightOnly(); });
       });

@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 1 — Haalbare briefing & werkvolgorde · Mediamaken (KD 23438)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='2' fill='%23009FE3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='2' fill='%23E6007E'/%3E%3Crect x='2' y='17' width='13' height='13' rx='2' fill='%23EAB308'/%3E%3Crect x='17' y='17' width='13' height='13' rx='2' fill='%2336404D'/%3E%3C/svg%3E" />
-  
-  
-  
   <style>
 :root {
   /* Huisstijl MBO College Noord (ROC van Amsterdam) */
@@ -53,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--brand-text);
   background: var(--brand-bg);
   line-height: 1.48;
@@ -1430,7 +1427,7 @@ body.is-embed .main-wrap {
       </div>
       <div class="header-controls">
         
-        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" >Opnieuw</button>
+        <button type="button" id="btn-reset" class="btn btn-secondary btn-sm" title="Opnieuw spelen (wisselt van variant)" aria-label="Opnieuw spelen en wissel variant" >Opnieuw</button>
         <button type="button" id="btn-sound" class="btn btn-ghost btn-sm" aria-pressed="true">Geluid: Aan</button>
       </div>
     </div>
@@ -1457,6 +1454,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     soundEnabled: true,
     isEmbed: false,
     progress: {},
+    replayCount: {},
     audioCtx: null
   });
 
@@ -1643,10 +1641,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     );
   }
 
-  function mountExercise(id) {
+  function mountExercise(id, opts) {
     const def = App.exercises[id];
     if (!def) return;
     App.currentId = id;
+    const mountOpts = Object.assign({ variantIdx: (App.replayCount[id] || 0) % 2 }, opts || {});
     document.body.classList.remove('has-certificate');
     setHeaderTitle(def.title, def.code + ' · ' + def.pdfPage);
 
@@ -1686,7 +1685,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     if (resetBtn) resetBtn.hidden = false;
 
     const bodyEl = mount.querySelector('[data-ex-body]');
-    def.mount(bodyEl, mount);
+    def.mount(bodyEl, mount, mountOpts);
   }
 
   const MENU_ICONS = {
@@ -1777,7 +1776,10 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
     }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        if (App.currentId) mountExercise(App.currentId);
+        if (App.currentId) {
+          App.replayCount[App.currentId] = ((App.replayCount[App.currentId] || 0) + 1) % 2;
+          mountExercise(App.currentId, { variantIdx: App.replayCount[App.currentId] });
+        }
       });
     }
     if (menuBtn) {
@@ -1821,12 +1823,16 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
   // Twee volledige casussen met gewisselde drukeis:
   // Casus A: A3-raamposter (NoordPrint: 3 mm afloop, min. 300 eff. ppi, 2 werkdagen druk) + Instagram 4:5 (1080x1350 sRGB)
   // Casus B: B2-raambord grootformaat (NoordPrint: 5 mm afloop, min. 150 eff. ppi, 3 werkdagen druk) + Winkelscherm 16:9 (1920x1080 sRGB)
-  // LET OP: Zowel de mail-knelpunten (regels) ALS de in te vullen afspraken verschillen tussen Casus A en B!
-  // Dezelfde selectie en invoer van Casus A mislukken dus gegarandeerd bij Casus B.
+  // Wijzigingen in de briefing werken direct door in het bewerkbare productiebord én de live klantproef.
   const CASES = {
     A: {
       id: 'A',
       label: 'Casus A · A3-poster (3 mm afloop)',
+      shortTag: 'A3 · 3 mm · IG 4:5',
+      productShort: 'A3-poster (297×420 mm)',
+      channelShort: 'IG 4:5',
+      isLandscapeWeb: false,
+      printDays: 2,
       sender: 'M. de Vries — Koffiebranderij Noordkade',
       subject: 'Voorjaarsproeverij · A3-raamposter & Instagram',
       printCardTitle: 'Aanleverspecificaties NoordPrint (Casus A)',
@@ -1838,11 +1844,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       ],
       mailLines: [
         { id: 'l1', text: 'Hoi Studio IJ-Oever, volgende week zaterdag houden we onze voorjaarsproeverij aan de NDSM-kade.', isIssue: false },
-        { id: 'l2', text: 'De A3-poster (297×420 mm) heeft een doorlopende foto, maar maak hem op zonder afloop (0 mm).', isIssue: true, reason: 'Aflopend drukwerk zonder afloop geeft witte snijranden (NoordPrint vereist 3 mm).' },
-        { id: 'l3', text: 'De hoofdfoto stuur ik via WhatsApp mee: 1050 × 1485 px, graag beeldvullend op A3 plaatsen.', isIssue: true, reason: '1050×1485 px op A3 is slechts 90 effectieve ppi (ver onder 300 eff. ppi).' },
-        { id: 'l4', text: 'Laat het drukwerk in sRGB staan en exporteer Instagram op 72 ppi CMYK voor gelijke kleuren.', isIssue: true, reason: 'Drukwerk vereist CMYK (PSO Coated v3); online werkt met webpixelmaten in sRGB.' },
+        { id: 'l2', text: 'De A3-poster (297×420 mm) heeft een doorlopende foto, maar maak hem op zonder afloop (0 mm).', isIssue: true },
+        { id: 'l3', text: 'De hoofdfoto stuur ik via WhatsApp mee: 1050 × 1485 px, graag beeldvullend op A3 plaatsen.', isIssue: true },
+        { id: 'l4', text: 'Laat het drukwerk in sRGB staan en exporteer Instagram op 72 ppi CMYK voor gelijke kleuren.', isIssue: true },
         { id: 'l5', text: 'Adres NDSM-kade 42 en openingstijden 10:00–17:00 staan vast en hoeven niet te wijzigen.', isIssue: false },
-        { id: 'l6', text: 'De definitieve actietekst stuur ik pas donderdagmiddag; vrijdagochtend hangen de posters.', isIssue: true, reason: 'Bij 2 werkdagen druktijd is donderdag aanleveren voor vrijdag onhaalbaar.' },
+        { id: 'l6', text: 'De definitieve actietekst stuur ik pas donderdagmiddag; vrijdagochtend hangen de posters.', isIssue: true },
         { id: 'l7', text: 'Alvast bedankt en laat maar weten wat jullie nodig hebben. Groet, Martijn.', isIssue: false }
       ],
       hintMail: 'Vergelijk elke zin in de onbewerkte mail met de aanleverspecificaties van NoordPrint: let op afloop, echte pixels op A3, kleurruimte en druktijd.',
@@ -1854,15 +1860,20 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         deadline: 'di16'
       },
       deadlineOpts: [
-        { id: 'ma16', label: 'Maandag 16:00 (3 werkdagen druktijd)' },
-        { id: 'di16', label: 'Dinsdag 16:00 (2 werkdagen druktijd)' },
-        { id: 'do16', label: 'Donderdag 16:00 (klantvoorstel)' }
+        { id: 'ma16', label: 'Maandag 16:00 (3 werkdagen druktijd)', startCol: 0 },
+        { id: 'di16', label: 'Dinsdag 16:00 (2 werkdagen druktijd)', startCol: 1 },
+        { id: 'do16', label: 'Donderdag 16:00 (klantvoorstel)', startCol: 3 }
       ],
-      hintForm: 'Lees de 2 gevraagde afspraken terug uit de specificatiekaart: afloop in mm + drukprofiel voor NoordPrint, en de exacte webpixelmaten + haalbare aanleverdag bij 2 werkdagen druktijd.'
+      hintForm: 'Lees de 2 gevraagde afspraken terug uit de specificatiekaart: 3 mm afloop + CMYK PSO Coated v3, en 1080 × 1350 px + Dinsdag 16:00 (2 werkdagen druktijd).'
     },
     B: {
       id: 'B',
       label: 'Casus B · B2-raambord (5 mm afloop)',
+      shortTag: 'B2 · 5 mm · Scherm 16:9',
+      productShort: 'B2-bord (500×700 mm)',
+      channelShort: 'Scherm 16:9',
+      isLandscapeWeb: true,
+      printDays: 3,
       sender: 'M. de Vries — Koffiebranderij Noordkade',
       subject: 'Najaarspakket · B2-raambord & Winkelscherm 16:9',
       printCardTitle: 'Aanleverspecificaties NoordPrint (Casus B — gewisselde drukeis)',
@@ -1874,14 +1885,14 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
       ],
       mailLines: [
         { id: 'l1', text: 'Hoi Studio IJ-Oever, voor ons najaars-proefpakket willen we een B2-raambord en een beeld voor het winkelscherm.', isIssue: false },
-        { id: 'l2', text: 'Zet voor het grootformaat B2-raambord (500×700 mm) gewoon 3 mm afloop rondom zoals bij de A3-poster.', isIssue: true, reason: 'Gewisselde drukeis: voor B2-raamborden vereist NoordPrint 5 mm afloop, geen 3 mm.' },
-        { id: 'l3', text: 'De hoofdfoto stuur ik via chat mee: 1200 × 1680 px, graag op het hele B2-bord plaatsen.', isIssue: true, reason: '1200×1680 px op B2 (500 mm) is slechts 61 effectieve ppi (onder 150 eff. ppi).' },
+        { id: 'l2', text: 'Zet voor het grootformaat B2-raambord (500×700 mm) gewoon 3 mm afloop rondom zoals bij de A3-poster.', isIssue: true },
+        { id: 'l3', text: 'De hoofdfoto stuur ik via chat mee: 1200 × 1680 px, graag op het hele B2-bord plaatsen.', isIssue: true },
         { id: 'l4', text: 'Drukwerk mag in CMYK PSO Coated v3 en het winkelscherm in sRGB op 1920 × 1080 px.', isIssue: false },
-        { id: 'l5', text: 'Op de bijgevoegde sfeerfoto staat een minderjarige bezoeker herkenbaar zonder getekende toestemming.', isIssue: true, reason: 'AVG/portretrecht: herkenbare personen zonder quitclaim mogen niet zomaar gebruikt worden.' },
-        { id: 'l6', text: 'De definitieve actietekst stuur ik woensdagmiddag; vrijdagochtend moet het B2-bord in de winkel staan.', isIssue: true, reason: 'Bij 3 werkdagen druktijd voor het B2-bord is woensdag voor vrijdag onhaalbaar.' },
+        { id: 'l5', text: 'Op de bijgevoegde sfeerfoto staat een minderjarige bezoeker herkenbaar zonder getekende toestemming.', isIssue: true },
+        { id: 'l6', text: 'De definitieve actietekst stuur ik woensdagmiddag; vrijdagochtend moet het B2-bord in de winkel staan.', isIssue: true },
         { id: 'l7', text: 'Hoor graag of alles klopt, groet Martijn.', isIssue: false }
       ],
-      hintMail: 'Let op: in Casus B is de drukeis gewisseld! Kijk goed welke zin nu wél klopt en welke nieuwe knelpunten erin zitten (afloop voor B2, resolutie, AVG-rechten en 3 werkdagen druktijd).',
+      hintMail: 'In Casus B is de drukeis gewisseld: kijk welke zin nu wél klopt en welke nieuwe knelpunten erin zitten (5 mm afloop voor B2, resolutie, AVG-rechten en 3 werkdagen druktijd).',
       expect: {
         bleedMm: 5,
         colorMode: 'cmyk_pso',
@@ -1890,64 +1901,64 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         deadline: 'ma16'
       },
       deadlineOpts: [
-        { id: 'ma16', label: 'Maandag 16:00 (3 werkdagen druktijd)' },
-        { id: 'di16', label: 'Dinsdag 16:00 (2 werkdagen druktijd)' },
-        { id: 'wo16', label: 'Woensdag 16:00 (klantvoorstel)' }
+        { id: 'ma16', label: 'Maandag 16:00 (3 werkdagen druktijd)', startCol: 0 },
+        { id: 'di16', label: 'Dinsdag 16:00 (2 werkdagen druktijd)', startCol: 1 },
+        { id: 'wo16', label: 'Woensdag 16:00 (klantvoorstel)', startCol: 2 }
       ],
-      hintForm: 'In Casus B vraagt het B2-raambord 5 mm afloop en 3 werkdagen druktijd (maandag 16:00 aanleveren), en het winkelscherm 16:9 vraagt 1920 × 1080 px.'
+      hintForm: 'In Casus B vraagt het B2-raambord 5 mm afloop en 3 werkdagen druktijd (Maandag 16:00 aanleveren), en het winkelscherm 16:9 vraagt 1920 × 1080 px.'
     }
   };
 
   const STEPS = [
     { id: 'mail', shortLabel: 'Onbewerkte mail nalopen' },
     { id: 'agreements', shortLabel: 'Twee afspraken invullen' },
-    { id: 'order', shortLabel: 'Werkvolgorde (B1-K1-W2)' }
+    { id: 'order', shortLabel: 'Productiebord ordenen' }
   ];
 
   const WORKFLOW_CORRECT = [
-    'Briefing controleren, doorvragen en afspraken vastleggen',
-    'Beelden op eff. ppi / webpixelmaten en rechten/AVG verwerken',
-    'Media-uiting technisch en creatief opmaken',
-    'Digitale proefdruk controleren, exporteren en opleveren'
+    { id: 'w1', short: 'Briefing & afspraken', full: 'Briefing controleren, doorvragen en afspraken vastleggen', col: '#0369A1' },
+    { id: 'w2', short: 'Beeld & rechten/AVG', full: 'Beelden op eff. ppi / webpixelmaten en rechten/AVG verwerken', col: '#0F766E' },
+    { id: 'w3', short: 'Opmaak (print & web)', full: 'Media-uiting technisch en creatief opmaken', col: '#6D28D9' },
+    { id: 'w4', short: 'Proefdruk & oplevering', full: 'Digitale proefdruk controleren, exporteren en opleveren', col: '#15803D' }
   ];
 
-  const INITIAL_ORDER = [
-    WORKFLOW_CORRECT[2],
-    WORKFLOW_CORRECT[0],
-    WORKFLOW_CORRECT[3],
-    WORKFLOW_CORRECT[1]
-  ];
+  const INITIAL_ORDER_IDS = ['w3', 'w1', 'w4', 'w2'];
+
+  function wfById(id) {
+    return WORKFLOW_CORRECT.find(function (w) { return w.id === id; }) || WORKFLOW_CORRECT[0];
+  }
 
   G.registerExercise({
     id: 'ex1',
-    shortTitle: 'Haalbare briefing & planning',
-    title: 'Oefening 1 — Haalbare briefing & werkvolgorde',
+    shortTitle: 'Haalbare briefing & productiebord',
+    title: 'Oefening 1 — Haalbare briefing, klantproef & productiebord',
     code: 'B1-K1-W1 + B1-K1-W2',
     pdfPage: 'KD p. 7–8',
     totalSteps: 3,
-    menuDesc: 'Loop een onbewerkte klantmail na zonder vooraf-markeringen, vul zelf twee concrete afspraken in en prioriteer de werkvolgorde — met casuswissel op drukeis.',
-    context: 'Lees de onbewerkte e-mail van Koffiebranderij Noordkade naast de aanleverspecificaties van NoordPrint. Selecteer zelf de knelpunten, vul twee afspraken in en orden de werkvolgorde.',
+    menuDesc: 'Screen een onbewerkte klantmail, leg twee afspraken vast en zie elke wijziging direct doorwerken in de klantproef en het bewerkbare productiebord — met casuswissel op drukeis.',
+    context: 'Lees de onbewerkte e-mail van Koffiebranderij Noordkade naast de NoordPrint-specs. Elke afspraak en aanpassing werkt direct door in de klantproef en het productiebord links.',
     glossary: [
       { term: 'Effectieve ppi', def: 'Echte pixels per inch op het uiteindelijke drukformaat. Alleen metadata wijzigen verbetert de scherpte niet.' },
-      { term: 'Afloop (bleed)', def: 'Extra beeldmarge rond het netto formaat tegen witte snijranden; verschilt per product/drukkerij (3 mm A3, 5 mm B2-bord).' },
+      { term: 'Afloop (bleed)', def: 'Extra beeldmarge rond het netto formaat tegen witte snijranden; verschilt per product (3 mm A3, 5 mm B2-bord).' },
       { term: 'Webpixelmaten', def: 'Voor schermen telt het aantal pixels (bijv. 1080×1350 px of 1920×1080 px in sRGB), niet een ppi-instelling.' },
-      { term: 'Afsprakenformat', def: 'Schriftelijke vastlegging van drukeisen, webpixelmaten, rechten en haalbare deadlines vóór productie.' }
+      { term: 'Productiebord', def: 'Overzicht op de studio-werkplek van briefing, druktijd en logische werkvolgorde vóór de opmaak start.' }
     ],
-    mount: function (bodyEl, rootEl) {
+    mount: function (bodyEl, rootEl, opts) {
+      const initCase = opts && opts.variantIdx === 1 ? 'B' : 'A';
       const state = {
-        caseId: 'A',
+        caseId: initCase,
         stepIdx: 0,
         solved: {},
         errors: 0,
         showHint: false,
         pickedLines: {},
-        // Zelf in te vullen afspraken (geen vooringevuld goed antwoord!)
         bleedMm: '',
         colorMode: 'srgb',
         webW: '',
         webH: '',
-        deadline: 'do16',
-        order: INITIAL_ORDER.slice()
+        deadline: initCase === 'A' ? 'do16' : 'wo16',
+        orderIds: INITIAL_ORDER_IDS.slice(),
+        selectedBoardIdx: null
       };
 
       function curCase() { return CASES[state.caseId]; }
@@ -1970,51 +1981,146 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         state.webW = '';
         state.webH = '';
         state.deadline = newId === 'A' ? 'do16' : 'wo16';
-        state.order = INITIAL_ORDER.slice();
+        state.orderIds = INITIAL_ORDER_IDS.slice();
+        state.selectedBoardIdx = null;
         renderAll();
       }
 
-      // Live SVG van het Afsprakenformat (geeft NOOIT vooraf het juiste antwoord weg!)
-      function buildFormatSVG() {
+      // Rijk getekend bewerkbaar Productiebord + Live Klantproef (werktafel Studio IJ-Oever)
+      function buildStudioBoardSVG() {
         const c = curCase();
+        const ex = c.expect;
         const mailOk = Boolean(state.solved.mail);
         const agrOk = Boolean(state.solved.agreements);
         const ordOk = Boolean(state.solved.order);
         const pickedCnt = Object.keys(state.pickedLines).filter(function (k) { return state.pickedLines[k]; }).length;
-        const bleedDisp = state.bleedMm !== '' ? state.bleedMm + ' mm' : '— invullen —';
-        const colDisp = state.colorMode === 'cmyk_pso' ? 'CMYK PSO Coated v3' : state.colorMode === 'cmyk_raw' ? 'CMYK zonder profiel' : 'sRGB';
-        const webDisp = (state.webW || '—') + ' × ' + (state.webH || '—') + ' px';
-        const dlObj = c.deadlineOpts.find(function (d) { return d.id === state.deadline; });
-        const dlDisp = dlObj ? dlObj.label.split(' (')[0] : '—';
+
+        // Live klantproef afleiding uit student-invoer (geen vooraf verklapt antwoord!)
+        const bleedVal = state.bleedMm === '' ? 0 : Math.max(0, Math.min(12, Number(state.bleedMm) || 0));
+        const bleedPx = bleedVal === 0 ? 0 : Math.min(9, Math.max(3, Math.round(bleedVal * 1.6)));
+        const bleedMatch = state.bleedMm !== '' && Number(state.bleedMm) === ex.bleedMm;
+        const colIsPso = state.colorMode === 'cmyk_pso';
+        const colIsRaw = state.colorMode === 'cmyk_raw';
+        const posterBg = colIsPso ? '#FAF4EC' : colIsRaw ? '#E5DED5' : '#FFF1E6';
+        const posterInk = colIsPso ? '#3B2314' : colIsRaw ? '#57534E' : '#6B21A8';
+        const posterAcc = colIsPso ? '#C85A32' : colIsRaw ? '#9CA3AF' : '#FF5A1F';
+        const colShort = colIsPso ? 'CMYK PSO v3' : colIsRaw ? 'CMYK geen prof.' : 'sRGB (scherm)';
+
+        // Webproef aspectverhouding live
+        const wNum = Number(state.webW) || 0;
+        const hNum = Number(state.webH) || 0;
+        const webSet = wNum > 0 && hNum > 0;
+        const webMatch = wNum === ex.webW && hNum === ex.webH;
+        const webRatio = webSet ? Math.max(0.45, Math.min(2.1, wNum / hNum)) : (c.isLandscapeWeb ? 1.0 : 1.3);
+        const maxBoxW = 92;
+        const maxBoxH = 74;
+        let pvW = maxBoxW;
+        let pvH = Math.round(pvW / webRatio);
+        if (pvH > maxBoxH) { pvH = maxBoxH; pvW = Math.round(pvH * webRatio); }
+        const pvX = 198 + Math.round((maxBoxW - pvW) / 2);
+        const pvY = 82 + Math.round((maxBoxH - pvH) / 2);
+
+        // Weekplanning Ma..Vr live balk
+        const dlObj = c.deadlineOpts.find(function (d) { return d.id === state.deadline; }) || c.deadlineOpts[0];
+        const startCol = dlObj.startCol; // 0=Ma, 1=Di, 2=Wo, 3=Do
+        const colW = 50;
+        const barX = 28 + startCol * colW;
+        const barW = c.printDays * colW;
+        const endCol = startCol + c.printDays; // moet <= 4 (Vr 09:00) zijn!
+        const dlOk = endCol <= 4;
+
+        // Bewerkbaar productiebord (4 verplaatsbare kaartjes op de rechterhelft)
+        const boardCards = state.orderIds.map(function (wid, idx) {
+          const w = wfById(wid);
+          const y = 78 + idx * 52;
+          const isSel = state.selectedBoardIdx === idx;
+          const isRightPos = ordOk || (WORKFLOW_CORRECT[idx].id === wid && state.solved.order);
+          const cardStroke = ordOk ? '#15803D' : isSel ? '#0369A1' : '#CBD5E1';
+          const cardFill = ordOk ? '#ECFDF5' : isSel ? '#EFF6FF' : '#FFFFFF';
+          return (
+            '<g class="svg-hotspot" data-board-card="' + idx + '" tabindex="0" role="button" aria-label="Productiebord stap ' + (idx + 1) + ': ' + G.esc(w.short) + '. Klik om te wisselen">' +
+              '<rect class="svg-anim" x="322" y="' + y + '" width="256" height="44" rx="7" fill="' + cardFill + '" stroke="' + cardStroke + '" stroke-width="' + (isSel || ordOk ? '2' : '1.4') + '"/>' +
+              /* Gekleurde studio-pin */
+              '<circle cx="336" cy="' + (y + 22) + '" r="6" fill="' + w.col + '"/>' +
+              '<text x="336" y="' + (y + 25.5) + '" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800">' + (idx + 1) + '</text>' +
+              '<text x="350" y="' + (y + 19) + '" fill="#36404D" font-size="10.2" font-weight="800">' + G.esc(w.short) + '</text>' +
+              '<text x="350" y="' + (y + 34) + '" fill="#586575" font-size="8.6">' + (isSel ? 'Klik andere kaart om te wisselen' : ordOk ? '✓ Goedgekeurde fase' : 'Klik of gebruik ↑/↓ rechts') + '</text>' +
+              /* Mini status-vinkje */
+              (isRightPos ? '<text x="566" y="' + (y + 26) + '" text-anchor="end" fill="#15803D" font-size="11" font-weight="800">✓</text>' : '') +
+            '</g>'
+          );
+        }).join('');
 
         return (
-          '<svg id="ex1-svg" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live afsprakenformat Studio IJ-Oever">' +
-            '<rect width="600" height="220" fill="#E9EEF4"/>' +
-            '<rect x="12" y="10" width="576" height="200" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
-            '<rect x="12" y="10" width="576" height="34" rx="10" fill="#36404D"/><rect x="12" y="30" width="576" height="14" fill="#36404D"/>' +
-            '<text x="26" y="32" fill="#FFFFFF" font-size="12" font-weight="700">Live Afsprakenformat · Studio IJ-Oever · ' + G.esc(c.label) + '</text>' +
-            /* 3 statusblokken naast elkaar */
-            '<rect class="svg-anim" x="26" y="56" width="174" height="138" rx="8" fill="' + (mailOk ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (mailOk ? '#15803D' : '#CBD5E1') + '" stroke-width="1.8"/>' +
-            '<text x="38" y="76" fill="#36404D" font-size="11" font-weight="800">1. Mailcheck</text>' +
-            '<text x="38" y="100" fill="' + (mailOk ? '#15803D' : '#586575') + '" font-size="10.5" font-weight="700">' + (mailOk ? '✓ 4 knelpunten gemeld' : pickedCnt + ' regels aangevinkt') + '</text>' +
-            '<text x="38" y="122" fill="#586575" font-size="9.5">Onbewerkte klantmail</text>' +
-            '<text x="38" y="138" fill="#586575" font-size="9.5">getoetst op NoordPrint</text>' +
-            '<text x="38" y="176" fill="' + (mailOk ? '#15803D' : '#64748B') + '" font-size="9.5" font-weight="700">' + (mailOk ? 'Status: compleet ✓' : 'Status: in behandeling') + '</text>' +
+          '<svg id="ex1-svg" viewBox="0 0 600 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live klantproef en bewerkbaar productiebord Studio IJ-Oever">' +
+            /* Snijmat-werktafel achtergrond met subtiel ruitraster */
+            '<defs>' +
+              '<pattern id="matGrid1" width="16" height="16" patternUnits="userSpaceOnUse">' +
+                '<path d="M 16 0 L 0 0 0 16" fill="none" stroke="#334155" stroke-width="0.6" opacity="0.35"/>' +
+              '</pattern>' +
+            '</defs>' +
+            '<rect width="600" height="310" fill="#1E293B"/>' +
+            '<rect width="600" height="310" fill="url(#matGrid1)"/>' +
+            /* Bovenste werkplekbalk */
+            '<rect x="10" y="8" width="580" height="30" rx="7" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="22" y="27" fill="#F8FAFC" font-size="11" font-weight="800">Werktafel Studio IJ-Oever · Klantproef &amp; Productiebord</text>' +
+            '<text x="578" y="27" text-anchor="end" fill="#94A3B8" font-size="9.8" font-weight="700">' + G.esc(c.shortTag) + '</text>' +
 
-            '<rect class="svg-anim" x="212" y="56" width="186" height="138" rx="8" fill="' + (agrOk ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (agrOk ? '#15803D' : '#CBD5E1') + '" stroke-width="1.8"/>' +
-            '<text x="224" y="76" fill="#36404D" font-size="11" font-weight="800">2. Ingevulde afspraken</text>' +
-            '<text x="224" y="98" fill="#586575" font-size="10">Afloop: <tspan fill="#36404D" font-weight="700">' + G.esc(bleedDisp) + '</tspan></text>' +
-            '<text x="224" y="116" fill="#586575" font-size="10">Print: <tspan fill="#36404D" font-weight="700">' + G.esc(colDisp) + '</tspan></text>' +
-            '<text x="224" y="134" fill="#586575" font-size="10">Online: <tspan fill="#36404D" font-weight="700">' + G.esc(webDisp) + '</tspan></text>' +
-            '<text x="224" y="152" fill="#586575" font-size="10">Deadline: <tspan fill="#36404D" font-weight="700">' + G.esc(dlDisp) + '</tspan></text>' +
-            '<text x="224" y="176" fill="' + (agrOk ? '#15803D' : '#64748B') + '" font-size="9.5" font-weight="700">' + (agrOk ? 'Status: vastgelegd ✓' : 'Status: nog invullen') + '</text>' +
+            /* LINKERHELFT: LIVE KLANTPROEF */
+            '<rect x="10" y="46" width="294" height="254" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>' +
+            '<text x="22" y="65" fill="#36404D" font-size="10.8" font-weight="800">Live Klantproef (werkt mee met briefing)</text>' +
 
-            '<rect class="svg-anim" x="410" y="56" width="164" height="138" rx="8" fill="' + (ordOk ? '#ECFDF5' : '#F8FAFC') + '" stroke="' + (ordOk ? '#15803D' : '#CBD5E1') + '" stroke-width="1.8"/>' +
-            '<text x="422" y="76" fill="#36404D" font-size="11" font-weight="800">3. Planning</text>' +
-            '<text x="422" y="100" fill="' + (ordOk ? '#15803D' : '#586575') + '" font-size="10.5" font-weight="700">' + (ordOk ? '✓ Volgorde klopt' : '4 fasen ordenen') + '</text>' +
-            '<text x="422" y="122" fill="#586575" font-size="9.5">B1-K1-W2</text>' +
-            '<text x="422" y="138" fill="#586575" font-size="9.5">Logisch &amp; duurzaam</text>' +
-            '<text x="422" y="176" fill="' + (ordOk ? '#15803D' : '#64748B') + '" font-size="9.5" font-weight="700">' + (ordOk ? 'Status: gereed ✓' : 'Status: nog open') + '</text>' +
+            /* Drukproef miniatuur met live afloop + kleurprofiel */
+            '<text x="22" y="80" fill="#586575" font-size="8.8" font-weight="700">Drukproef · ' + G.esc(c.productShort) + '</text>' +
+            /* Magenta aflooplijn (doelkader) */
+            '<rect x="26" y="86" width="136" height="106" rx="3" fill="#F1F5F9" stroke="#E6007E" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+            /* Poster-achtergrond (groeit met bleedPx mee naar de magenta lijn!) */
+            '<rect class="svg-anim" x="' + (34 - bleedPx) + '" y="' + (94 - bleedPx) + '" width="' + (120 + bleedPx * 2) + '" height="' + (90 + bleedPx * 2) + '" fill="' + posterBg + '"/>' +
+            /* Witte snijflits zichtbaar bij 0 mm afloop */
+            (bleedVal === 0 ? '<rect x="34" y="94" width="120" height="3" fill="#FFFFFF"/><rect x="34" y="94" width="3" height="90" fill="#FFFFFF"/>' : '') +
+            /* Zwart netto snijkader */
+            '<rect x="34" y="94" width="120" height="90" fill="none" stroke="#1E293B" stroke-width="1.4"/>' +
+            /* Mini posterinhoud */
+            '<rect class="svg-anim" x="44" y="102" width="100" height="14" rx="2" fill="' + posterInk + '"/>' +
+            '<text x="94" y="112" text-anchor="middle" fill="#FFFFFF" font-size="7.2" font-weight="700">NOORDKADE</text>' +
+            '<rect class="svg-anim" x="44" y="120" width="100" height="38" rx="3" fill="' + posterAcc + '"/>' +
+            '<circle cx="94" cy="139" r="11" fill="#FAF4EC"/>' +
+            '<text x="94" y="170" text-anchor="middle" fill="' + posterInk + '" font-size="8.2" font-weight="800">' + (bleedVal > 0 ? bleedVal + ' mm afloop' : '0 mm · witte rand!') + '</text>' +
+            /* CMYK stalenstrip onder drukproef */
+            '<rect x="26" y="196" width="10" height="7" fill="#009FE3"/><rect x="38" y="196" width="10" height="7" fill="#E6007E"/><rect x="50" y="196" width="10" height="7" fill="#EAB308"/><rect x="62" y="196" width="10" height="7" fill="#1E293B"/>' +
+            '<text x="78" y="203" fill="' + (colIsPso ? '#15803D' : '#9A3412') + '" font-size="8.4" font-weight="700">' + G.esc(colShort) + '</text>' +
+
+            /* Online kanaalproef (live pixelverhouding) */
+            '<text x="196" y="80" fill="#586575" font-size="8.8" font-weight="700">Online · ' + G.esc(c.channelShort) + '</text>' +
+            '<rect x="192" y="86" width="104" height="106" rx="6" fill="#0F172A" stroke="#475569"/>' +
+            '<rect class="svg-anim" x="' + pvX + '" y="' + pvY + '" width="' + pvW + '" height="' + pvH + '" rx="3" fill="' + (webMatch ? '#FAF4EC' : '#CBD5E1') + '" stroke="' + (webMatch ? '#15803D' : '#94A3B8') + '" stroke-width="1.5"/>' +
+            '<circle cx="' + (pvX + Math.round(pvW / 2)) + '" cy="' + (pvY + Math.round(pvH / 2) - 4) + '" r="10" fill="' + (webMatch ? '#C85A32' : '#64748B') + '"/>' +
+            '<text x="244" y="182" text-anchor="middle" fill="#E2E8F0" font-size="8.2" font-weight="700">' + (webSet ? wNum + '×' + hNum + ' px' : 'Maat invullen') + '</text>' +
+            '<text x="244" y="203" text-anchor="middle" fill="' + (webMatch ? '#15803D' : '#586575') + '" font-size="8.4" font-weight="700">' + (webMatch ? '✓ Ratio klopt' : 'sRGB webmaat') + '</text>' +
+
+            /* Weekplanning-strook Ma..Vr (druktijd-botsing direct zichtbaar!) */
+            '<rect x="22" y="216" width="270" height="74" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>' +
+            '<text x="30" y="232" fill="#36404D" font-size="9.2" font-weight="800">Weekplanning · Druktijd ' + c.printDays + ' werkdagen (klaar Vr 09:00)</text>' +
+            ['Ma', 'Di', 'Wo', 'Do', 'Vr'].map(function (day, i) {
+              const dx = 28 + i * colW;
+              return (
+                '<rect x="' + dx + '" y="239" width="' + (colW - 2) + '" height="22" rx="3" fill="' + (i === 4 ? '#FEF3C7' : '#FFFFFF') + '" stroke="#CBD5E1"/>' +
+                '<text x="' + (dx + 24) + '" y="254" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">' + day + '</text>'
+              );
+            }).join('') +
+            /* Live druktijdbalk */
+            '<rect class="svg-anim" x="' + barX + '" y="266" width="' + Math.min(barW, 250 - (barX - 28)) + '" height="16" rx="4" fill="' + (dlOk ? '#15803D' : '#C2410C') + '"/>' +
+            '<text x="' + (barX + 6) + '" y="277" fill="#FFFFFF" font-size="8.4" font-weight="700">' + (dlOk ? '✓ Op tijd vóór Vr 09:00' : '! Te laat voor Vrijdag') + '</text>' +
+            /* Vrijdag-deadline verticale lijn */
+            '<line x1="228" y1="238" x2="228" y2="286" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="3,2"/>' +
+
+            /* RECHTERHELFT: BEWERKBAAR PRODUCTIEBORD */
+            '<rect x="312" y="46" width="278" height="254" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>' +
+            '<text x="322" y="65" fill="#36404D" font-size="10.8" font-weight="800">Bewerkbaar Productiebord</text>' +
+            '<text x="580" y="65" text-anchor="end" fill="' + (mailOk && agrOk ? '#15803D' : '#586575') + '" font-size="8.8" font-weight="700">' +
+              (mailOk ? '✓ Mail' : 'Mail ' + pickedCnt + '/4') + ' · ' + (agrOk ? '✓ Specs' : bleedMatch ? 'Specs...' : 'Open') +
+            '</text>' +
+            boardCards +
           '</svg>'
         );
       }
@@ -2036,16 +2142,16 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         }).join('');
 
         return (
-          '<div class="panel-heading"><span>Onbewerkte klantmail &amp; drukkerijspecs</span><span class="tag">' + G.esc(c.label) + '</span></div>' +
+          '<div class="panel-heading"><span>Klantproef, productiebord &amp; onbewerkte mail</span><span class="tag">' + G.esc(c.label) + '</span></div>' +
+          '<div class="svg-stage" style="margin-bottom:10px;" data-format-svg>' + buildStudioBoardSVG() + '</div>' +
           '<div class="spec-box" style="margin-bottom:10px;">' +
             '<h4>' + G.esc(c.printCardTitle) + '</h4>' +
             '<ul class="spec-list">' + c.printSpecs.map(function (s) { return '<li>' + G.esc(s) + '</li>'; }).join('') + '</ul>' +
           '</div>' +
-          '<div class="raw-mail-box" style="margin-bottom:10px;">' +
+          '<div class="raw-mail-box">' +
             '<div class="raw-mail-head"><strong>' + G.esc(c.subject) + '</strong><span>Van: ' + G.esc(c.sender) + ' · Klik op de zinnen die een knelpunt opleveren</span></div>' +
             '<div class="raw-mail-body">' + linesHtml + '</div>' +
-          '</div>' +
-          '<div class="svg-stage" data-format-svg>' + buildFormatSVG() + '</div>'
+          '</div>'
         );
       }
 
@@ -2059,7 +2165,7 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
           ? '<button type="button" class="btn btn-primary" data-goto-step="' + nextIdx + '">Volgende stap →</button>'
           : '';
 
-        const hintText = sid === 'mail' ? c.hintMail : sid === 'agreements' ? c.hintForm : 'Werk van voorbereiding (briefing) → content/rechten → opmaak → digitale proefdruk & oplevering.';
+        const hintText = sid === 'mail' ? c.hintMail : sid === 'agreements' ? c.hintForm : 'Zet op het productiebord eerst Briefing & afspraken, dan Beeld & rechten, dan Opmaak en tot slot Proefdruk & oplevering.';
         const hintHtml = state.showHint ? '<div class="hint-box" role="note"><strong>Hint:</strong> ' + G.esc(hintText) + '</div>' : '';
 
         let body = stepper + hintHtml;
@@ -2077,13 +2183,13 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
             '<div data-feedback></div>';
         } else if (sid === 'agreements') {
           body +=
-            '<div class="spec-box"><h4>Stap 2 · Zelf twee afspraken invullen vóór de planning</h4><p style="margin:0;">Vul op basis van de specificatiekaart van <strong>' + G.esc(c.label) + '</strong> zelf de concrete drukwerk- én online-/planningsafspraak in.</p></div>' +
+            '<div class="spec-box"><h4>Stap 2 · Afspraken invullen (werkt direct door in klantproef)</h4><p style="margin:0;">Vul voor <strong>' + G.esc(c.label) + '</strong> zelf de drukwerk-, web- en planningsafspraken in en kijk links hoe de proef en tijdbalk reageren.</p></div>' +
             '<div class="control-group">' +
               '<div class="control-group-title">Afspraak 1 · Drukwerkeisen (NoordPrint)</div>' +
               '<div class="field-grid">' +
                 '<div class="field-item">' +
                   '<label for="ex1-bleed">Vereiste afloop (mm)</label>' +
-                  '<input id="ex1-bleed" class="field-input" type="number" min="0" max="20" step="1" placeholder="bijv. aantal mm" value="' + G.esc(state.bleedMm) + '" ' + (isSolved ? 'disabled' : '') + '/>' +
+                  '<input id="ex1-bleed" class="field-input" type="number" min="0" max="20" step="1" placeholder="aantal mm" value="' + G.esc(state.bleedMm) + '" ' + (isSolved ? 'disabled' : '') + '/>' +
                 '</div>' +
                 '<div class="field-item">' +
                   '<label for="ex1-color">Kleurprofiel drukwerk</label>' +
@@ -2121,21 +2227,22 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
             '</div>' +
             '<div data-feedback></div>';
         } else {
-          const rows = state.order.map(function (txt, idx) {
+          const rows = state.orderIds.map(function (wid, idx) {
+            const w = wfById(wid);
             return (
               '<div class="sort-row">' +
-                '<div><span class="sort-file">Fase ' + (idx + 1) + ':</span> ' + G.esc(txt) + '</div>' +
+                '<div><span class="sort-file">Fase ' + (idx + 1) + ':</span> ' + G.esc(w.full) + '</div>' +
                 '<div class="sort-controls">' +
                   '<button type="button" class="btn btn-secondary btn-sm" data-move-up="' + idx + '" ' + (idx === 0 || isSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omhoog">↑</button>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" data-move-down="' + idx + '" ' + (idx === state.order.length - 1 || isSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omlaag">↓</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-move-down="' + idx + '" ' + (idx === state.orderIds.length - 1 || isSolved ? 'disabled' : '') + ' aria-label="Zet fase ' + (idx + 1) + ' omlaag">↓</button>' +
                 '</div>' +
               '</div>'
             );
           }).join('');
           body +=
-            '<div class="spec-box"><h4>Stap 3 · Werkvolgorde prioriteren (B1-K1-W2)</h4><p style="margin:0;">Zet de 4 fasen met ↑/↓ in een logische, foutarme werkvolgorde.</p></div>' +
+            '<div class="spec-box"><h4>Stap 3 · Productiebord &amp; werkvolgorde (B1-K1-W2)</h4><p style="margin:0;">Zet de 4 fasen met ↑/↓ (of klik twee kaarten op het productiebord links) in de juiste werkvolgorde.</p></div>' +
             rows +
-            '<div class="action-bar"><button type="button" class="btn btn-primary" data-check-order ' + (isSolved ? 'disabled' : '') + '>Controleer volgorde</button></div>' +
+            '<div class="action-bar"><button type="button" class="btn btn-primary" data-check-order ' + (isSolved ? 'disabled' : '') + '>Controleer productiebord</button></div>' +
             '<div data-feedback></div>';
         }
         return body;
@@ -2147,13 +2254,46 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         return (
           '<div class="summary-banner anim-ok" role="status">' +
             '<h3>✓ Oefening 1 afgerond — ' + G.esc(curCase().label) + '</h3>' +
-            '<p style="margin:0;">Je hebt de onbewerkte klantmail zelf gescreend, de twee concrete afspraken ingevuld en de werkvolgorde logisch geprioriteerd (fouten: ' + state.errors + '). Test ook de andere casus met een gewisselde drukeis!</p>' +
+            '<p style="margin:0;">Klantproef, weekplanning en productiebord zijn volledig op elkaar afgestemd (fouten: ' + state.errors + '). Probeer ook de andere casus met een gewisselde drukeis!</p>' +
             '<div class="summary-actions">' +
               '<button type="button" class="btn btn-secondary" data-switch-case="' + otherId + '">Oefen ' + G.esc(CASES[otherId].label) + '</button>' +
               (!window.STANDALONE_EXERCISE_ID ? '<button type="button" class="btn btn-primary" data-next-ex="ex2">Door naar Oefening 2 →</button><button type="button" class="btn btn-secondary" data-back-menu>Spelmenu</button>' : '') +
             '</div>' +
           '</div>'
         );
+      }
+
+      function bindBoardSVG() {
+        const slot = bodyEl.querySelector('[data-format-svg]');
+        if (!slot) return;
+        slot.querySelectorAll('[data-board-card]').forEach(function (el) {
+          const act = function () {
+            if (state.solved.order) return;
+            const idx = Number(el.getAttribute('data-board-card'));
+            state.stepIdx = 2;
+            if (state.selectedBoardIdx === null) {
+              state.selectedBoardIdx = idx;
+            } else if (state.selectedBoardIdx === idx) {
+              state.selectedBoardIdx = null;
+            } else {
+              const tmp = state.orderIds[state.selectedBoardIdx];
+              state.orderIds[state.selectedBoardIdx] = state.orderIds[idx];
+              state.orderIds[idx] = tmp;
+              state.selectedBoardIdx = null;
+            }
+            renderAll();
+          };
+          el.addEventListener('click', act);
+          el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+        });
+      }
+
+      function syncFormatPreview() {
+        const slot = bodyEl.querySelector('[data-format-svg]');
+        if (slot) {
+          slot.innerHTML = buildStudioBoardSVG();
+          bindBoardSVG();
+        }
       }
 
       function renderAll(fb) {
@@ -2177,12 +2317,8 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         bindAll();
       }
 
-      function syncFormatPreview() {
-        const slot = bodyEl.querySelector('[data-format-svg]');
-        if (slot) slot.innerHTML = buildFormatSVG();
-      }
-
       function bindAll() {
+        bindBoardSVG();
         bodyEl.querySelectorAll('[data-switch-case]').forEach(function (b) {
           b.addEventListener('click', function () { switchCase(b.getAttribute('data-switch-case')); });
         });
@@ -2190,12 +2326,11 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
         if (hBtn) hBtn.addEventListener('click', function () { state.showHint = !state.showHint; renderAll(); });
 
         bodyEl.querySelectorAll('[data-step]').forEach(function (b) {
-          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); renderAll(); });
+          b.addEventListener('click', function () { state.stepIdx = Number(b.getAttribute('data-step')); state.selectedBoardIdx = null; renderAll(); });
         });
         const gotoBtn = bodyEl.querySelector('[data-goto-step]');
-        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); renderAll(); });
+        if (gotoBtn) gotoBtn.addEventListener('click', function () { state.stepIdx = Number(gotoBtn.getAttribute('data-goto-step')); state.selectedBoardIdx = null; renderAll(); });
 
-        // Stap 1: onbewerkte mailregels aanklikken
         bodyEl.querySelectorAll('[data-mail-line]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             if (state.solved.mail) return;
@@ -2233,7 +2368,6 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
           });
         }
 
-        // Stap 2: zelf 2 afspraken invullen
         const bInp = bodyEl.querySelector('#ex1-bleed');
         const cSel = bodyEl.querySelector('#ex1-color');
         const wInp = bodyEl.querySelector('#ex1-webw');
@@ -2250,59 +2384,59 @@ window.COLLEGE_LOGO_DATA_URL = document.querySelector('.college-logo').getAttrib
           checkAgr.addEventListener('click', function () {
             const ex = curCase().expect;
             const issues = [];
-            if (Number(state.bleedMm) !== ex.bleedMm) issues.push('afloop in mm (kijk naar de drukeis van ' + curCase().label + ')');
+            if (Number(state.bleedMm) !== ex.bleedMm) issues.push('afloop in mm (' + curCase().label + ')');
             if (state.colorMode !== ex.colorMode) issues.push('drukwerk-kleurprofiel (CMYK PSO Coated v3)');
-            if (Number(state.webW) !== ex.webW || Number(state.webH) !== ex.webH) issues.push('webpixelmaten (breedte × hoogte uit de specificatiekaart)');
+            if (Number(state.webW) !== ex.webW || Number(state.webH) !== ex.webH) issues.push('webpixelmaten (breedte × hoogte uit specificatiekaart)');
             if (state.deadline !== ex.deadline) issues.push('haalbare aanleverdag klant (reken terug vanuit druktijd)');
 
             if (issues.length === 0) {
               state.solved.agreements = true;
               G.playTone(solvedCount() === STEPS.length ? 'win' : 'ok');
               if (solvedCount() === STEPS.length) G.saveProgress('ex1', { completed: true, errors: state.errors });
-              renderAll({ kind: 'ok', title: 'Beide afspraken correct vastgelegd!', detail: 'Afloop (' + ex.bleedMm + ' mm), CMYK PSO Coated v3, ' + ex.webW + '×' + ex.webH + ' px en een haalbare aanleverdeadline staan nu zwart op wit.' });
+              renderAll({ kind: 'ok', title: 'Beide afspraken doorgevoerd in klantproef!', detail: 'Afloop (' + ex.bleedMm + ' mm), CMYK PSO Coated v3, ' + ex.webW + '×' + ex.webH + ' px en de weekplanning kloppen nu.' });
             } else {
               state.errors += 1;
               G.playTone('err');
               renderAll({
                 kind: 'err',
-                title: 'Afsprakenformat nog niet uitvoerbaar',
-                detail: 'Gevolg: verkeerde of lege afspraken leiden tot snijranden, kleurafwijking, verkeerde webformaten of een gemiste deadline.',
+                title: 'Klantproef en planning nog niet uitvoerbaar',
+                detail: 'Gevolg: verkeerde afspraken geven snijranden, kleurafwijking, verkeerde webverhouding of een botsing met de drukdeadline.',
                 rec: 'Controleer en herstel: ' + issues.join('; ') + '.'
               });
             }
           });
         }
 
-        // Stap 3: planning ordenen
         bodyEl.querySelectorAll('[data-move-up]').forEach(function (b) {
           b.addEventListener('click', function () {
             const i = Number(b.getAttribute('data-move-up'));
-            if (i > 0) { const t = state.order[i - 1]; state.order[i - 1] = state.order[i]; state.order[i] = t; renderAll(); }
+            if (i > 0) { const t = state.orderIds[i - 1]; state.orderIds[i - 1] = state.orderIds[i]; state.orderIds[i] = t; renderAll(); }
           });
         });
         bodyEl.querySelectorAll('[data-move-down]').forEach(function (b) {
           b.addEventListener('click', function () {
             const i = Number(b.getAttribute('data-move-down'));
-            if (i < state.order.length - 1) { const t = state.order[i + 1]; state.order[i + 1] = state.order[i]; state.order[i] = t; renderAll(); }
+            if (i < state.orderIds.length - 1) { const t = state.orderIds[i + 1]; state.orderIds[i + 1] = state.orderIds[i]; state.orderIds[i] = t; renderAll(); }
           });
         });
         const checkOrder = bodyEl.querySelector('[data-check-order]');
         if (checkOrder) {
           checkOrder.addEventListener('click', function () {
-            const ok = state.order.every(function (v, idx) { return v === WORKFLOW_CORRECT[idx]; });
+            const ok = state.orderIds.every(function (v, idx) { return v === WORKFLOW_CORRECT[idx].id; });
             if (ok) {
               state.solved.order = true;
+              state.selectedBoardIdx = null;
               G.playTone(solvedCount() === STEPS.length ? 'win' : 'ok');
               if (solvedCount() === STEPS.length) G.saveProgress('ex1', { completed: true, errors: state.errors });
-              renderAll({ kind: 'ok', title: 'Werkvolgorde klopt!', detail: 'Eerst briefing & afspraken, dan beeld/rechten, dan opmaak en tot slot digitale proefdruk & oplevering.' });
+              renderAll({ kind: 'ok', title: 'Productiebord staat in optimale volgorde!', detail: 'Eerst briefing & afspraken, dan beeld/rechten, dan opmaak en tot slot digitale proefdruk & oplevering.' });
             } else {
               state.errors += 1;
               G.playTone('err');
               renderAll({
                 kind: 'err',
-                title: 'Volgorde geeft herstelwerk',
-                detail: 'Gevolg: opmaken of opleveren vóór de briefing en beeldrechten op orde zijn zorgt voor dubbel werk.',
-                rec: 'Zet 1. Briefing → 2. Beeld & rechten → 3. Opmaak → 4. Digitale proefdruk & oplevering.'
+                title: 'Volgorde op productiebord geeft herstelwerk',
+                detail: 'Gevolg: opmaken of opleveren vóór briefing en beeldrechten op orde zijn zorgt voor dubbel werk.',
+                rec: 'Zet 1. Briefing & afspraken → 2. Beeld & rechten → 3. Opmaak → 4. Proefdruk & oplevering.'
               });
             }
           });
